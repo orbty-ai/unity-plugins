@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "status": "UNCLEAR",
+  "gap": "Outer JS linking identified; nested prebundles, embedded fonts and WASM still require reconciliation",
+  "components": [
+    {
+      "name": "jszip",
+      "packagePath": "node_modules/jszip",
+      "version": "3.10.2",
+      "files": [
+        {
+          "path": "node_modules/jszip/lib/index.js",
+          "sha256": "32bd1c5286b33626d1b34e07ab8d09d3d2f67152850b2e4ba6449d80d974db1b",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/base64.js",
+          "sha256": "5df6b73d9ed6c317c67835f3427d860c16fd93acf503eb471fd897167e747fdb",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/compressedObject.js",
+          "sha256": "b91f823d32f39cda4002bc0954993f20ffea6747d42109253b7d6347b4abb31b",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/compressions.js",
+          "sha256": "50e650a7eaf2a54ede299c12dfba30a362c7644e7c00df0d16ab3cf228bb77b0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/crc32.js",
+          "sha256": "63750f4131b1eabb545a4718c863af860184baf033c76851be282f1c7f5dcba9",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/defaults.js",
+          "sha256": "585eeeb04375fe7bd27e846d8941d26fd435efb36a87fba9ff137fd8b97880a6",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/external.js",
+          "sha256": "982fed36a600668223d1d0ce8c446f87ccd1f82634df18f206b4a2f4096e31c7",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/flate.js",
+          "sha256": "57f1452680cf7af6a9659de398d847dd1e870ea3a601662c498b073c640eb547",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/generate/ZipFileWorker.js",
+          "sha256": "907d84ea582def3954aade073444f398bef6edf1b931084da4a77bb4dc26c1c8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/generate/index.js",
+          "sha256": "19f13a6ff615464657aa5b8651e669950c633095cea37d3179a51d8c645adb3b",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/load.js",
+          "sha256": "7e3181c7669cfc584f29f3060cdf210021ec5c723c36af039fb5433de52d25da",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/nodejs/NodejsStreamInputAdapter.js",
+          "sha256": "dcf35c72168e825d2e634cfa13a289ba8c7a76da0584a39b785611d0d736ddd9",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/nodejs/NodejsStreamOutputAdapter.js",
+          "sha256": "cc88c3a8e6aa74262bd1ecc452ee8f78c48a16a0b6095d2f9df7500320957799",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/nodejsUtils.js",
+          "sha256": "763d0af1cde619da6d9cfbe1ee82e2e32d86349d8abe32613c7481e8143740e1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/object.js",
+          "sha256": "51f8d689e02f62837edeb449866238cf03df7d779d260d19a683abee27651273",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/readable-stream-browser.js",
+          "sha256": "ed51f0a96964f61d5700b6c681b055dd07e27140f1b719d2fe1c64fd14b506e0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/ArrayReader.js",
+          "sha256": "bb711509472587e8c88e8e311d5c86bde76528286793afbc6573c1ddd9674814",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/DataReader.js",
+          "sha256": "e8e0b4728ddc6fc3dbe5b449d87b884c4b3be99862bd1edf6a700ecfb3b3b247",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/NodeBufferReader.js",
+          "sha256": "1703f32f1cba687ac630690901848ab07a1b6a06b0e8fbe88a8ae6f5a67da84d",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/StringReader.js",
+          "sha256": "477a2e887eee11a56a50726152327b2a4d75d778f96463933197706e1ce90d59",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/Uint8ArrayReader.js",
+          "sha256": "198816389bc1c62b3ca7c5c6f5fdff1b076f83e5bd74b37ee5b504e6d7e155d9",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/reader/readerFor.js",
+          "sha256": "1eef5a73bba844922812893f9a7e01cfdb54072aae42f7ecf67c41dc925ea9cf",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/signature.js",
+          "sha256": "18e10348490604003a2480aea813a6e90eaaac26c050d559c281618b9aaded56",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/ConvertWorker.js",
+          "sha256": "ae1dc8573bab7e5be4a4cb9958201e3e763cb2f2392a04d9a8dc440d683042f0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/Crc32Probe.js",
+          "sha256": "8e186e5e0ab42fff35907666a90266420751613c28266e5809b7bfa2d55a3a9a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/DataLengthProbe.js",
+          "sha256": "638e65360b0fbe1f4e0b2628fd3a1782a4df59c477d454007fa52b1a2587b93f",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/DataWorker.js",
+          "sha256": "8203f14e856d33aa9afc272a576f169b29980e8da0ee0f633e6e5f23cfa48a3e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/GenericWorker.js",
+          "sha256": "ae76cecd1d728ca41dd6ae0665b258f442da64d9b25ff94785dcb80a501b8be1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/stream/StreamHelper.js",
+          "sha256": "aebc6518b4871d106e799f90139d55620d02e9413ef2a7b0f953a9cea7bda124",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/support.js",
+          "sha256": "7629a6ef610030595e4c2211249f487e44cfbe4b8299105d64b5491d87fd3a51",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/utf8.js",
+          "sha256": "5bdfe3666fe57640bc791b4d6d2fc00853f4d954596260138bf488054fa9df5a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/utils.js",
+          "sha256": "82538b268e385eabde80d549606ded6d31ec9af7afcf567c6ae708366abe8550",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/zipEntries.js",
+          "sha256": "0891a1a82e557c64a51893a5ad70dec76f6b5c91170047ab28617286c96c6ec7",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/zipEntry.js",
+          "sha256": "105b8cec00daa3852f92371b3898d6eab52eeb984113ba8958d09bce701e34df",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/jszip/lib/zipObject.js",
+          "sha256": "18871af92fac75d015ba7d4d3105c0746839ab089f78670cb86d76bfa53b1ce6",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE.markdown"
+      ]
+    },
+    {
+      "name": "docx-preview",
+      "packagePath": "node_modules/docx-preview",
+      "version": "0.4.1",
+      "files": [
+        {
+          "path": "node_modules/docx-preview/dist/docx-preview.mjs",
+          "sha256": "5da6bdce715a505f79e8a0fddb475406751d4b6ca67c2b0fe8edab2fbf76c0b8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "Apache-2.0",
+      "status": "UNCLEAR",
+      "gap": "Prebundled distribution is linked; its nested dependencies, fonts and WASM are not fully identified by the outer metafile",
+      "noticeFiles": [
+        "LICENSE"
+      ],
+      "sourceMaps": [
+        {
+          "path": "node_modules/docx-preview/dist/docx-preview.mjs.map",
+          "sha256": "edc54e8880ed1e24a80cee3dbc27c9616629748eee1d44a6e09f1ac74a045170",
+          "sources": [
+            {
+              "source": "../src/common/relationship.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/utils.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/common.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/parser/xml-parser.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/common/part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/font-table/fonts.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/font-table/font-table.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/common/content-types.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/common/open-xml-package.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/document-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/border.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/section.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/line-spacing.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/run.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/paragraph.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/numbering/numbering.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/numbering/numbering-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/styles/styles-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/dom.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/header-footer/elements.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/header-footer/parts.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/extended-props.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/extended-props-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/core-props.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/core-props-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/theme/theme.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/theme/theme-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/notes/elements.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/notes/parts.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/settings/settings.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/settings/settings-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/custom-props.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-props/custom-props-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/comments/comments-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/comments/comments-extended-part.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/word-document.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document/bookmarks.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/vml/vml.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/comments/elements.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/document-parser.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/javascript.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/html.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/html-renderer.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            },
+            {
+              "source": "../src/docx-preview.ts",
+              "sha256": null,
+              "status": "UNCLEAR",
+              "gap": "Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fflate",
+      "packagePath": "node_modules/fflate",
+      "version": "0.8.3",
+      "files": [
+        {
+          "path": "node_modules/fflate/esm/browser.js",
+          "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "MIT",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "immediate",
+      "packagePath": "node_modules/immediate",
+      "version": "3.0.6",
+      "files": [
+        {
+          "path": "node_modules/immediate/lib/browser.js",
+          "sha256": "a736ab3e296a0637d040603df55a5943d1f850e51c94f8595965c4875e307512",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "MIT",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "lie",
+      "packagePath": "node_modules/lie",
+      "version": "3.3.0",
+      "files": [
+        {
+          "path": "node_modules/lie/lib/browser.js",
+          "sha256": "512e8898e512d2029d12067b8e059a9733fe7e43d0ea98f532522d34582e3e59",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "MIT",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "license.md"
+      ]
+    },
+    {
+      "name": "pako",
+      "packagePath": "node_modules/pako",
+      "version": "1.0.11",
+      "files": [
+        {
+          "path": "node_modules/pako/index.js",
+          "sha256": "e7ec4e35d94d01a2e4ee5dca62b8fb08ac7411596edb54b398651f4eb563561d",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/deflate.js",
+          "sha256": "a19a5dee5ac13a5bec54c15629bcd3449a0a7f15410d0ab582c1efc797a01bb0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/inflate.js",
+          "sha256": "18b7dd3b012a1105f3280737107a5a6f32a97c7036849dba7bd1f1e54cda9f53",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/utils/common.js",
+          "sha256": "6e7878274f7e0f42e7cfb379933b447df3045b9139501f797ed29adf1affde14",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/utils/strings.js",
+          "sha256": "bf827ddd52c2e998196adb640ae1192f7dc49ce5e6e5926e86198feeb94542a8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/adler32.js",
+          "sha256": "99618eb68a96858148e2dd56f478aa7e4321c434f5f2ee6c57f59c0c568f0596",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/constants.js",
+          "sha256": "e0c4148ed267a27f03aba9f9a34cba4bade2090c0f12905907539e38c842abbc",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/crc32.js",
+          "sha256": "213f85e8b2e52e2cf6f7634897197400f7ddaed587274f160045f0b548ec21da",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/deflate.js",
+          "sha256": "4b9b71ae7f42e506fe1fb134f1c21b944ef2b7ef79667ba1fe59eb963c353d22",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/gzheader.js",
+          "sha256": "8fa0b4995cea477be96b8783a7d6c7cf5fec96765c2108c3bd52e77104bfdbd3",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/inffast.js",
+          "sha256": "b1beb3b55270e8338f23fc397132d179942d5866153ca4e9be264200b00c0d44",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/inflate.js",
+          "sha256": "d31799a23f2ae87f0c52d21241c92278b41d23bb5365b452f2706d41b00c4245",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/inftrees.js",
+          "sha256": "75f75d8ae4a7bed86f90a4a38f70c5d95e807515e9326801f9a073a7f2bf8bc7",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/messages.js",
+          "sha256": "eec5f5d6b8120ada9cd48a3ca0a253c64777906e835477b090e053434d38cf6c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/trees.js",
+          "sha256": "718adbbf68f4343bf17d61edffd9d0788a96a93e4e191d857459d95257e614cf",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/pako/lib/zlib/zstream.js",
+          "sha256": "5fa10c7a59ca99113cf92d1260e56cbd6282e15afa85dc8a0eb8e8d6d2321298",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "(MIT AND Zlib)",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "docx-preview",
+      "version": "0.4.1",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "immediate",
+      "version": "3.0.6",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.2",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "lie",
+      "version": "3.3.0",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "pako",
+      "version": "1.0.11",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.64.1",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    }
+  ],
+  "shippedFiles": [
+    {
+      "path": "editor/index.html",
+      "sha256": "480490c5de3b162c194f3f8e6deb00c6a6c7b45876a32a787220d813fc0a5d28"
+    }
+  ],
+  "licenceBanners": [],
+  "upstream": {
+    "version": "2.0.1",
+    "commit": "7052077d75e572688be3c7bc3d1e6826f88fc3ed",
+    "contentHash": "d47bf321918aa95c27643ef736d96ae6ccc98c62a59edb1d3ac8a67e89421492"
+  }
+}
