@@ -1,8 +1,14 @@
 name: Mirror official plugins
+run-name: Mirror official plugins - ${{ github.event_name }} - ${{ inputs.validation_id }}
 on:
   schedule:
     - cron: "23 6 * * *"
   workflow_dispatch:
+    inputs:
+      validation_id:
+        description: Optional identifier for this manual validation run
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
