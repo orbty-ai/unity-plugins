@@ -3,7 +3,7 @@
   "id": "unity-docx",
   "publisher": "orbty-ai",
   "name": "Word Document Viewer",
-  "version": "2.0.2-unity.1",
+  "version": "2.0.1-unity.1",
   "execution": "sandboxed-ui",
   "description": "Read Word (.docx) documents in Unity: page layout, find, tracked changes, comments, links and zoom.",
   "license": "MIT",
