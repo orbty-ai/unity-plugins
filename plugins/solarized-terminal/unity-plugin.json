@@ -21,7 +21,15 @@
     ]
   },
   "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Deterministic preview of the Solarized Dark terminal colors, showing a neutral command and its output."
+  },
   "screenshots": [
+    {
+      "path": "images/terminal.png",
+      "alt": "Deterministic preview of the Solarized Dark terminal colors, showing a neutral command and its output."
+    },
     {
       "path": "images/palette.png",
       "alt": "The 16 Solarized Dark terminal colours",
