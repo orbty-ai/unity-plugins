@@ -62,6 +62,11 @@ export function patchesFor(patches, pluginId, version) {
 
 export class PatchError extends Error {}
 
+export function requirePatchedBuilds(patches, builds) {
+  if (patches.length && (!builds.length || builds.some(b => b.mode !== "REBUILT_REPRODUCIBLE")))
+    throw new PatchError("PATCH_NOT_REBUILT: patched release requires successful reproducible builds");
+}
+
 function safeTarget(tree, rel) {
   if (path.isAbsolute(rel) || rel.includes("..") || rel.includes("\\") || isLegal(rel))
     throw new PatchError(`PATCH_DRIFTED unsafe target: ${rel}`);

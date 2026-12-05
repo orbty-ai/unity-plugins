@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  applySourcePatches, compareSourceVersions, explainRevisionFile, loadPatches, patchesFor, patchHash, verifyPatchedOutputs,
+  applySourcePatches, compareSourceVersions, explainRevisionFile, loadPatches, patchesFor, patchHash, requirePatchedBuilds, verifyPatchedOutputs,
 } from "./plugin-patches.mjs";
 
 const patch = (over = {}) => ({
@@ -102,4 +102,12 @@ test("patch definitions cannot omit outputs or target legal files and symlinks",
   fs.symlinkSync(outside, path.join(dir, "src"));
   assert.throws(() => applySourcePatches(dir,[patch()]), /symlink/);
   assert.equal(fs.readFileSync(path.join(outside,"a.css"),"utf8"),".x { display: none; }");
+});
+
+test("patched plugin requires a successful build, and bundle-only anchors do not count", () => {
+ assert.throws(() => requirePatchedBuilds([patch()], []), /PATCH_NOT_REBUILT/);
+ assert.throws(() => requirePatchedBuilds([patch()], [{mode:"FALLBACK"}]), /PATCH_NOT_REBUILT/);
+ assert.doesNotThrow(() => requirePatchedBuilds([patch()], [{mode:"REBUILT_REPRODUCIBLE"}]));
+ const dir = tree({"src/a.css":"drifted","out/index.html":".x { display: none; }"});
+ assert.throws(() => applySourcePatches(dir,[patch()]), /PATCH_DRIFTED/);
 });
