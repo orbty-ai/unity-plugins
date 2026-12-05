@@ -1,5 +1,3 @@
-# Unity Plugins
+# Nix Syntax
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
-
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Highlights `.nix` files. The TextMate grammar is from [nix-community/vscode-nix-ide](https://github.com/nix-community/vscode-nix-ide), vendored from [Unity PR #9198](https://github.com/stablyai/orca/pull/9198) at commit `f43575f8487615d15a78216c5e67a0dd3716dd38`. Its MIT license is included.
