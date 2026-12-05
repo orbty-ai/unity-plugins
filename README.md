@@ -1,5 +1,3 @@
-# Unity Plugins
+# VCL Syntax
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
-
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Highlights `.vcl` files: subroutines, Fastly and Varnish variables, functions, strings and comments. The TextMate grammar is from the MIT-licensed [fastly/vscode-fastly-vcl](https://github.com/fastly/vscode-fastly-vcl) at commit `0ef681c28164ec89e164a9800e8ff1dae1194c9e`, unchanged. Its license is in `syntaxes/vcl-LICENSE.txt`.
