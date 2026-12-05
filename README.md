@@ -1,5 +1,12 @@
-# Unity Plugins
+# Tokyo Night for Unity
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
+- Tokyo Night (dark)
+- Tokyo Night Storm (dark)
+- Tokyo Night Light (light)
 
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Choose a theme under Settings → Appearance; its terminal colors are offered alongside it.
+
+## Attribution
+
+Converted from the VS Code color theme [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) with `tools/import-vscode-theme` in
+[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
