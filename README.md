@@ -1,5 +1,16 @@
-# Unity Plugins
+# Solarized Light for Unity
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
+A warm cream application theme based on Ethan Schoonover's Solarized Light palette, with matching terminal colors.
 
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Select **Solarized Light** in Appearance settings for the app and in terminal theme settings
+for matching ANSI colors. Includes syntax colors for source files and Markdown.
+
+## Attribution
+
+Adapted for Unity from the [Solarized Light upstream project](https://ethanschoonover.com/solarized/).
+The Unity token mapping is maintained here; this is an unofficial port.
+Upstream MIT notices are included in [LICENSE](LICENSE).
+
+UI text, button blue, and low-contrast syntax shades are darkened for Unity's
+contrast checks. Sidebar hover uses a deeper cream to stay visible. The terminal
+uses the original Solarized ANSI palette.
