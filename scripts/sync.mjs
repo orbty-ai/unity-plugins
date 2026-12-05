@@ -358,6 +358,7 @@ async function convert(plugin, release, derived = null) {
     if(!audit) {const lock=(await files(tree)).find(p=>path.basename(p)==="package-lock.json");audit=lock?captureBundle(path.dirname(lock),tree):{schemaVersion:1,status:"UNCLEAR",gap:"No lockfile or original build linkage evidence",components:[],candidates:[],additional:[]};}
     const extra=audit.additional.join("\n\n---\n\n");delete audit.additional;
     audit.shippedFiles=(await files(tree)).filter(p=>/\.(html|wasm|woff2?|js|css)$/.test(p)&&!p.includes("/build/")).map(p=>({path:path.relative(tree,p),sha256:sha(fs.readFileSync(p))}));
+    audit.licenceBanners=audit.shippedFiles.filter(f=>/\.(html|js|css)$/.test(f.path)).map(f=>({path:f.path,banners:(fs.readFileSync(path.join(tree,f.path),"utf8").match(/\/\*![\s\S]*?\*\//g)??[]).map(text=>({text,sha256:sha(Buffer.from(text))}))})).filter(f=>f.banners.length);
     if(extra) {const name="UNITY_ADDITIONAL_LICENSES.txt";if(fs.existsSync(path.join(tree,name)))throw Error("Additional licence collision");fs.writeFileSync(path.join(tree,name),extra);noticeResult.added[name]=sha(Buffer.from(extra));}
     audit.upstream={version:release.version,commit:release.commit,contentHash:release.contentHash};
     write(path.join(tree,"bundle-components.json"),audit);

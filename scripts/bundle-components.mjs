@@ -33,6 +33,11 @@ export function captureBundle(cwd,tree,preservedNotice) {
     }
     const file=path.join(pkg,rel);
     if(fs.existsSync(file))component.files.push({path:'node_modules/'+name+'/'+rel,sha256:digest(safePackageRead(file)),evidence:'esbuild metafile bytesInOutput > 0'});
+    const mapFile=file+".map";
+    if(fs.existsSync(mapFile)) {
+      const bytes=safePackageRead(mapFile), map=JSON.parse(bytes);
+      (component.sourceMaps??=[]).push({path:"node_modules/"+name+"/"+rel+".map",sha256:digest(bytes),sources:(map.sources??[]).map((source,i)=>({source,sha256:typeof map.sourcesContent?.[i]==="string"?digest(Buffer.from(map.sourcesContent[i])):null,status:"UNCLEAR",gap:"Source map proves presence in the prebundle source map, not retained bytes after outer tree shaking or exact nested package version"}))});
+    }
     if(/(?:^|\/)dist\//.test(rel)) {component.status='UNCLEAR';component.gap='Prebundled distribution is linked; its nested dependencies, fonts and WASM are not fully identified by the outer metafile';}
   }
   const candidates=Object.entries(lock.packages??{}).filter(([p])=>p.includes('node_modules/')).map(([p,v])=>({name:p.split('node_modules/').at(-1),version:v.version,status:components.has(p.split('node_modules/').at(-1))?'LINKED':'UNCLEAR',gap:components.has(p.split('node_modules/').at(-1))?null:'Lock entry only; not proof of inclusion or exclusion from prebundled code'}));
