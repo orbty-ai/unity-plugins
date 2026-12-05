@@ -37,7 +37,11 @@ test('mirror patch: applies, drift and upstream fix are skipped and reported, re
       await write(path.join(upstream,'orca-catalog.json'),{...catalog,plugins:[plugin]});
       git(upstream,'add','.'); git(upstream,'commit','-qm','catalog '+version);
     };
+    await write(path.join(tree,"package.json"),{name:"patch-fixture",version:"1.0.0",scripts:{build:"node build.cjs"}});
+    await write(path.join(tree,"package-lock.json"),{name:"patch-fixture",version:"1.0.0",lockfileVersion:3,packages:{"":{name:"patch-fixture",version:"1.0.0"}}});
+    await fs.writeFile(path.join(tree,"build.cjs"),"require(\"node:fs\").copyFileSync(\"patch-target.css\",\"patch-output.css\");");
     const patchDef={id:'fixture-hint',plugin:'orbty-ai.unity-patch-fixture',fromVersion:'0.0.1',reason:'fixture',notice:'fixture-hint: patch-target.css keeps the hint in place.',
+      outputs:[{file:"patch-output.css",find:".hint[hidden] { display: none; }",replace:".hint[hidden] { visibility: hidden; }"}],
       edits:[{file:'patch-target.css',find:'.hint[hidden] { display: none; }',replace:'.hint[hidden] { visibility: hidden; }'}]};
     const setPatches=async patches=>{await write(path.join(mirror,'plugin-patches.json'),{about:'fixture',patches});git(mirror,'add','plugin-patches.json');git(mirror,'commit','-qm','fixture patches');};
     await setPatches([patchDef]);
