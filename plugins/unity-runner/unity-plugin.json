@@ -3,7 +3,7 @@
   "id": "unity-runner",
   "publisher": "orbty-ai",
   "name": "Unity Runner",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "execution": "sandboxed-ui",
   "description": "A tiny ocean escape. Jump icebergs and duck seabirds in a Chrome Dino-inspired runner starring Unity.",
   "license": "MIT",
