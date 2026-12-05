@@ -2,78 +2,40 @@
 // renders the document's text and posts full-text edits back (see build/README.md).
 // The baseline, version gating, `source` preservation and flush follow stablyai/orca#27413 by
 // Roughriver74, which first brought Excalidraw into Unity's editor.
-// Each entry (main.js, srcdoc/entry.js) adapts the frame first, then imports this file.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import './sandbox-shims.js'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   CaptureUpdateAction,
   Excalidraw,
   MainMenu,
   WelcomeScreen,
-  defaultLang,
   getNonDeletedElements,
   hashElementsVersion,
-  isElementLink,
-  languages,
   restore,
-  serializeAsJSON,
-  useHandleLibrary
+  serializeAsJSON
 } from '@excalidraw/excalidraw'
 import '@excalidraw/excalidraw/index.css'
 import { parseExcalidrawScene, withExcalidrawSceneSource } from './excalidraw-scene.js'
-import { libraryAdapter, libraryPersists, onLibraryStored } from './library-storage.js'
-import { canSaveFiles } from './unity-file-access.js'
 
 const EDIT_DEBOUNCE_MS = 250
-const EXTERNAL_LINK = /^(https?|mailto):/i
-// Why: Unity sends the theme just after the frame loads; past this, assume light rather than stay blank.
-const THEME_WAIT_MS = 1000
 
-/** Host APIs beyond the document. Read once Unity's hello has arrived, which can change them. */
-function readFeatures() {
-  return {
-    saveFiles: canSaveFiles(),
-    openLinks:
-      typeof window.weunity?.shell?.openExternal === 'function' &&
-      window.weunity.host?.has?.('shell.openExternal') !== false
-  }
+const UI_OPTIONS = {
+  canvasActions: {
+    // Why: the frame has no file system or downloads; Unity saves the document itself.
+    loadScene: false,
+    saveToActiveFile: false,
+    export: false,
+    saveAsImage: false,
+    toggleTheme: false,
+    changeViewBackgroundColor: true,
+    clearCanvas: true
+  },
+  tools: { image: true }
 }
 
-function uiOptions(features) {
-  return {
-    canvasActions: {
-      // Why: Unity owns the document and saves it; "Save to…" and image export write copies elsewhere.
-      loadScene: false,
-      saveToActiveFile: false,
-      export: features.saveFiles ? { saveFileToDisk: true } : false,
-      saveAsImage: features.saveFiles,
-      toggleTheme: false,
-      changeViewBackgroundColor: true,
-      clearCanvas: true
-    },
-    tools: { image: true }
-  }
-}
-
-/** The first of Unity's UI locale and the browser languages that Excalidraw has a translation for. */
-function pickLanguage() {
-  const codes = languages.map((language) => language.code)
-  const tags = [window.weunity?.locale, ...(navigator.languages ?? [navigator.language])]
-  for (const tag of tags.filter((tag) => typeof tag === 'string' && tag !== '')) {
-    const exact = codes.find((code) => code.toLowerCase() === tag.toLowerCase())
-    const base = tag.split('-')[0].toLowerCase()
-    const sameLanguage = codes.find((code) => code.split('-')[0].toLowerCase() === base)
-    if (exact ?? sameLanguage) {
-      return exact ?? sameLanguage
-    }
-  }
-  return defaultLang.code
-}
-
-/** 'dark' or 'light' once Unity has set the theme class, otherwise null. */
 function readTheme() {
-  const classes = document.documentElement.classList
-  return classes.contains('dark') ? 'dark' : classes.contains('light') ? 'light' : null
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
 /** Changes that reach the saved file; selection, scroll and zoom do not. */
@@ -92,73 +54,20 @@ function restoreScene(data) {
   return restore(data, null, null, { repairBindings: true })
 }
 
-const versionsOf = (elements) => new Map(elements.map((element) => [element.id, element.version]))
-
-/**
- * The outside scene with this canvas's unsent changes laid over it, or null when there are none.
- * `agreed` holds the element versions Unity last had from this canvas; anything else is unsent.
- */
-function mergeUnsent(scene, latest, agreed) {
-  const remote = versionsOf(scene.elements)
-  const unsent = latest.elements.filter(
-    (element) => agreed.get(element.id) !== element.version && remote.get(element.id) !== element.version
-  )
-  if (unsent.length === 0) {
-    return null
-  }
-  const byId = new Map(scene.elements.map((element) => [element.id, element]))
-  for (const element of unsent) {
-    byId.set(element.id, element)
-  }
-  return { ...scene, elements: [...byId.values()], files: { ...latest.files, ...scene.files } }
-}
-
 function useTheme() {
   const [theme, setTheme] = useState(readTheme)
   useEffect(() => {
-    const observer = new MutationObserver(() => setTheme((current) => readTheme() ?? current))
+    const observer = new MutationObserver(() => setTheme(readTheme()))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    const timer = window.setTimeout(() => setTheme((current) => current ?? 'light'), THEME_WAIT_MS)
-    return () => {
-      observer.disconnect()
-      window.clearTimeout(timer)
-    }
+    return () => observer.disconnect()
   }, [])
   return theme
 }
 
-function onLinkOpen(element, event, api, features) {
-  event.preventDefault()
-  const link = element.link
-  if (isElementLink(link)) {
-    api?.scrollToContent(link, { animate: true })
-  } else if (features.openLinks && EXTERNAL_LINK.test(link)) {
-    window.weunity.shell.openExternal(link).catch(() => {})
-  }
-}
-
-function PersistedLibrary({ api }) {
-  useHandleLibrary({ excalidrawAPI: api, adapter: libraryAdapter })
-  // Why: another tab's save would otherwise be overwritten by this tab's next one.
-  useEffect(() => onLibraryStored((libraryItems) => api.updateLibrary({ libraryItems })), [api])
-  return null
-}
-
 function App() {
   const theme = useTheme()
-  const ready = theme !== null
-  // Why after the theme: Unity's hello brings the theme together with its locale and host methods.
-  // Why only isolated: the single-file build carries English alone (build.mjs defines __EDITOR_FRAME__).
-  const language = useMemo(
-    () => (ready && __EDITOR_FRAME__ === 'guest' ? pickLanguage() : defaultLang.code),
-    [ready]
-  )
-  const features = useMemo(() => (ready ? readFeatures() : { saveFiles: false, openLinks: false }), [ready])
-  const options = useMemo(() => uiOptions(features), [features])
   const [view, setView] = useState({ status: 'waiting' })
   const apiRef = useRef(null)
-  // useHandleLibrary needs the API as state; the document session reads the ref.
-  const [api, setApi] = useState(null)
   // Mutable editing session; message handlers and onChange read it without re-rendering.
   const session = useRef({
     source: undefined,
@@ -172,10 +81,6 @@ function App() {
     version: null,
     latest: null,
     lastPosted: null,
-    // Element versions Unity has from this canvas, so an outside change keeps what was not sent yet.
-    agreed: new Map(),
-    // An outside change was merged with unsent changes, which must be sent once it has loaded.
-    sendAfterLoad: false,
     timer: undefined,
     mounts: 0
   })
@@ -201,24 +106,15 @@ function App() {
       }
       s.baseline = next
       s.lastPosted = next
-      const sent = versionsOf(s.latest.elements)
       return window.weunity.document
         .applyEdit({ baseVersion: s.documentVersion, content: { kind: 'text', text: next } })
-        .then(
-          () => {
-            s.agreed = sent
-          },
-          (error) => {
-            // Unity kept its text: forget what this canvas last sent, so the next change sends the
-            // whole scene again (a conflict also brings the newer document, which merges it).
-            s.baseline = ''
-            s.lastPosted = null
-            // Why rethrow: a save waiting on this flush must fail rather than write the older text.
-            throw error
-          }
-        )
+        .catch(() => {
+          // Unity kept its text: forget what this canvas last sent, so the next change sends the
+          // whole scene again (a conflict also brings the newer document, which reloads the canvas).
+          s.baseline = ''
+          s.lastPosted = null
+        })
     }
-    const flushQuietly = () => flush()?.catch(() => {})
 
     s.onChange = (elements, appState, files) => {
       if (appState.isLoading) {
@@ -229,15 +125,7 @@ function App() {
       if (s.awaitingBaseline) {
         s.awaitingBaseline = false
         s.version = version
-        if (s.sendAfterLoad) {
-          // The merged scene differs from Unity's text by the unsent changes: send it.
-          s.sendAfterLoad = false
-          s.baseline = ''
-          s.timer = window.setTimeout(flushQuietly, EDIT_DEBOUNCE_MS)
-        } else {
-          s.baseline = serialize(s.latest)
-          s.agreed = versionsOf(elements)
-        }
+        s.baseline = serialize(s.latest)
         return
       }
       if (version === s.version) {
@@ -248,7 +136,7 @@ function App() {
         return
       }
       window.clearTimeout(s.timer)
-      s.timer = window.setTimeout(flushQuietly, EDIT_DEBOUNCE_MS)
+      s.timer = window.setTimeout(flush, EDIT_DEBOUNCE_MS)
     }
 
     const loadDocument = (text, readOnly) => {
@@ -260,8 +148,6 @@ function App() {
         setView((current) => (current.status === 'ready' ? { ...current, readOnly } : current))
         return
       }
-      // Why: strokes made since the last edit (or refused with it) must survive an outside change.
-      const unsent = api && !s.readOnly && !readOnly && s.baseline !== null ? s.latest : null
       window.clearTimeout(s.timer)
       s.timer = undefined
       s.baseline = null
@@ -277,11 +163,7 @@ function App() {
         return
       }
       s.source = parsed.source
-      const outside = restoreScene(parsed.data)
-      const merged = unsent ? mergeUnsent(outside, unsent, s.agreed) : null
-      const scene = merged ?? outside
-      s.agreed = versionsOf(outside.elements)
-      s.sendAfterLoad = merged !== null
+      const scene = restoreScene(parsed.data)
       s.awaitingBaseline = true
       if (api) {
         api.addFiles(Object.values(scene.files))
@@ -314,28 +196,15 @@ function App() {
         loadDocument(doc.content.text, doc.readOnly === true)
       }
     }
-    // Why: closing the tab or hiding the frame may come before the debounce fires.
-    const onHide = () => {
-      if (document.visibilityState === 'hidden') {
-        flushQuietly()
-      }
-    }
-    window.addEventListener('pagehide', flushQuietly)
-    document.addEventListener('visibilitychange', onHide)
     // Unity waits for the returned promise before it saves.
     const subscriptions = [
       window.weunity.document.onDidChange(onDocument),
       window.weunity.on('editor.flush', () => flush())
     ]
-    return () => {
-      window.removeEventListener('pagehide', flushQuietly)
-      document.removeEventListener('visibilitychange', onHide)
-      subscriptions.forEach((subscription) => subscription.dispose())
-    }
+    return () => subscriptions.forEach((subscription) => subscription.dispose())
   }, [])
 
-  // Why: mounting before the theme is known would flash a light canvas in a dark Unity.
-  if (view.status === 'waiting' || !ready) {
+  if (view.status === 'waiting') {
     return null
   }
   if (view.status === 'error') {
@@ -347,52 +216,38 @@ function App() {
     )
   }
   return (
-    <>
-      {libraryPersists && api && <PersistedLibrary api={api} />}
-      <Excalidraw
-        key={view.mountKey}
-        initialData={view.initialData}
-        excalidrawAPI={(next) => {
-          apiRef.current = next
-          setApi(next)
-        }}
-        onChange={(elements, appState, files) => session.current.onChange?.(elements, appState, files)}
-        onLinkOpen={(element, event) => onLinkOpen(element, event, apiRef.current, features)}
-        validateEmbeddable={false}
-        aiEnabled={false}
-        theme={theme}
-        langCode={language}
-        viewModeEnabled={view.readOnly}
-        UIOptions={options}
-      >
-        <MainMenu>
-          {features.saveFiles && <MainMenu.DefaultItems.Export />}
-          {features.saveFiles && <MainMenu.DefaultItems.SaveAsImage />}
-          <MainMenu.DefaultItems.SearchMenu />
-          <MainMenu.DefaultItems.Help />
-          <MainMenu.DefaultItems.ClearCanvas />
-          <MainMenu.Separator />
-          <MainMenu.DefaultItems.ChangeCanvasBackground />
-        </MainMenu>
-        <WelcomeScreen>
-          <WelcomeScreen.Hints.ToolbarHint />
-          <WelcomeScreen.Hints.MenuHint>
-            {features.saveFiles ? 'Export, search, help and canvas background' : 'Search, help and canvas background'}
-          </WelcomeScreen.Hints.MenuHint>
-          <WelcomeScreen.Hints.HelpHint />
-          <WelcomeScreen.Center>
-            <WelcomeScreen.Center.Logo />
-            <WelcomeScreen.Center.Heading>Pick a tool and start drawing</WelcomeScreen.Center.Heading>
-          </WelcomeScreen.Center>
-        </WelcomeScreen>
-      </Excalidraw>
-    </>
+    <Excalidraw
+      key={view.mountKey}
+      initialData={view.initialData}
+      excalidrawAPI={(api) => {
+        apiRef.current = api
+      }}
+      onChange={(elements, appState, files) => session.current.onChange?.(elements, appState, files)}
+      onLinkOpen={(_element, event) => event.preventDefault()}
+      validateEmbeddable={false}
+      aiEnabled={false}
+      theme={theme}
+      viewModeEnabled={view.readOnly}
+      UIOptions={UI_OPTIONS}
+    >
+      <MainMenu>
+        <MainMenu.DefaultItems.SearchMenu />
+        <MainMenu.DefaultItems.Help />
+        <MainMenu.DefaultItems.ClearCanvas />
+        <MainMenu.Separator />
+        <MainMenu.DefaultItems.ChangeCanvasBackground />
+      </MainMenu>
+      <WelcomeScreen>
+        <WelcomeScreen.Hints.ToolbarHint />
+        <WelcomeScreen.Hints.MenuHint>Search, help and canvas background</WelcomeScreen.Hints.MenuHint>
+        <WelcomeScreen.Hints.HelpHint />
+        <WelcomeScreen.Center>
+          <WelcomeScreen.Center.Logo />
+          <WelcomeScreen.Center.Heading>Pick a tool and start drawing</WelcomeScreen.Center.Heading>
+        </WelcomeScreen.Center>
+      </WelcomeScreen>
+    </Excalidraw>
   )
 }
 
-// Why the flag: index.html falls back to the inlined editor, or a message, when none has started.
-if (!window.unityExcalidrawStarted) {
-  window.unityExcalidrawStarted = true
-  createRoot(document.getElementById('root')).render(<App />)
-  window.dispatchEvent(new Event('unity-excalidraw-started'))
-}
+createRoot(document.getElementById('root')).render(<App />)
