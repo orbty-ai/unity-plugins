@@ -30,5 +30,10 @@
     "path": "images/cover.png",
     "alt": "A Prisma model and enum with highlighted keywords, scalar types, attributes and functions"
   },
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Prisma syntax preview in the Unity editor with a neutral sample file."
+    }
+  ]
 }
