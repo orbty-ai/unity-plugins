@@ -272,6 +272,7 @@ async function convert(plugin, release) {
       .map((i) => i.path.slice(mappedPluginPath.length + 1)),
   );
   console.log("ART", plugin.id, release.version);
+  const replacedManifestArt = new Map();
   // Only exact reviewed original hashes for this plugin may receive local Unity art.
   for (const file of await files(tree)) {
     if (!/\.png$/i.test(file)) continue;
@@ -281,6 +282,7 @@ async function convert(plugin, release) {
     if (!replacement) continue;
     await fsp.writeFile(file, replacement.bytes);
     const rel = path.relative(tree, file).replaceAll("\\", "/");
+    replacedManifestArt.set(rel, replacement);
     for (const image of [record.images?.cover, record.images?.icon, ...(record.images?.screenshots ?? [])].filter(Boolean)) {
       if (image.path === mappedPluginPath + "/" + rel && image.sha256 === originalDigest) {
         image.sha256 = replacement.sha256;
@@ -289,6 +291,15 @@ async function convert(plugin, release) {
         image.alt = replacement.alt;
       }
     }
+  }
+  if (replacedManifestArt.size) {
+    const manifestFile = path.join(tree, "unity-plugin.json");
+    const manifest = read(manifestFile);
+    for (const image of [manifest.cover, manifest.icon, ...(manifest.screenshots ?? [])].filter(Boolean)) {
+      const replacement = replacedManifestArt.get(image.path);
+      if (replacement) { image.alt = replacement.alt; delete image.caption; }
+    }
+    write(manifestFile, manifest);
   }
   const omitted = await removeArt(tree, id, declaredArt, artOrigins);
   console.log("BUILD", plugin.id, release.version);

@@ -165,7 +165,7 @@
     "id": "A020",
     "plugin": "orbty-ai.unity-material-icons",
     "path": "art/orbty-ai.unity-material-icons/dark.png",
-    "sha256": "fbfc055c0d56485f7ab8df8459af8ca012cd9f1e50dd87af2a1d8751d768bae0",
+    "sha256": "ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47",
     "width": 1600,
     "height": 1000,
     "alt": "Dark file explorer preview using Material Icons icons."
@@ -174,7 +174,7 @@
     "id": "A021",
     "plugin": "orbty-ai.unity-material-icons",
     "path": "art/orbty-ai.unity-material-icons/light.png",
-    "sha256": "722d671694464ad63ac9cfd2bca323942a7a2d77559b8e1a3bd49b8504efe380",
+    "sha256": "36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8",
     "width": 1600,
     "height": 1000,
     "alt": "Light file explorer preview using Material Icons (Light) icons."
@@ -201,7 +201,7 @@
     "id": "A024",
     "plugin": "orbty-ai.unity-minimal-icons",
     "path": "art/orbty-ai.unity-minimal-icons/cover.png",
-    "sha256": "aaf17ddbb834f9da7d248b4360d263281e578a2ccb96a9575c13b14c6dfb5421",
+    "sha256": "83b665e0f6b8e96d521b7c429430cae538adf9b90cec69950d7bb32b4ecf3681",
     "width": 1600,
     "height": 1000,
     "alt": "Dark file explorer preview using Minimal icons."
@@ -210,7 +210,7 @@
     "id": "A025",
     "plugin": "orbty-ai.unity-minimal-icons",
     "path": "art/orbty-ai.unity-minimal-icons/explorer.png",
-    "sha256": "4fbd8c0c5d97df85fc525d784b91acb5028fb293e5fab671683247d0f675b4bb",
+    "sha256": "aee38662dcc8640f86f003d3988f1e5719db271b004f33915c39d034029744c4",
     "width": 1600,
     "height": 1000,
     "alt": "Light file explorer preview using Minimal icons."
@@ -417,7 +417,7 @@
     "id": "A054",
     "plugin": "orbty-ai.unity-vscode-default-themes",
     "path": "art/orbty-ai.unity-vscode-default-themes/vs-code-light.png",
-    "sha256": "c3fa9c892307409606602690411012269a86cf72f0736090b83b3d67905c02f5",
+    "sha256": "e3de453d8217c1ac5a1654c650eb9645f06d84a29b5435bc530efb7728d8d793",
     "width": 1600,
     "height": 1000,
     "alt": "VS Code Light+ theme preview showing a TypeScript editor and file explorer."

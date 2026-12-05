@@ -45,6 +45,11 @@ jobs:
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer
         run: node scripts/validate.mjs
+      - name: Prove sync idempotence
+        run: |
+          before=$(git rev-parse HEAD)
+          node scripts/sync.mjs
+          test "$before" = "$(git rev-parse HEAD)"
       - name: Independent provenance, legal bytes and PNG evidence
         if: inputs.dry_run == true
         env:
