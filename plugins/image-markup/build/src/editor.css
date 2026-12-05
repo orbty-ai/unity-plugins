@@ -142,7 +142,7 @@ button:disabled {
   color: var(--muted-fg);
 }
 
-.primary {
+.action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -150,9 +150,20 @@ button:disabled {
   padding: 0 10px;
   margin-left: 4px;
   border-radius: 6px;
+  font-weight: 500;
+}
+
+.action[hidden] {
+  display: none;
+}
+
+.action:not(.primary):not(:disabled):hover {
+  background: var(--accent);
+}
+
+.primary {
   background: var(--primary);
   color: var(--primary-fg);
-  font-weight: 500;
 }
 
 .primary:not(:disabled):hover {
@@ -171,7 +182,10 @@ button:disabled {
 }
 
 .save-hint[hidden] {
-  display: none;
+  /* Unity mirror patch image-markup-toolbar-no-reflow (orbty-ai/unity#64): keep the hint's place so
+     the toolbar never reflows (and the canvas never jumps) on the first stroke. */
+  display: inline;
+  visibility: hidden;
 }
 
 .stage {
