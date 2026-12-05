@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-material-icons",
+  "publisher": "orbty-ai",
+  "name": "Material Icon Theme for Unity",
+  "version": "1.2.0",
+  "execution": "data",
+  "description": "Colorful file and folder icons from Material Icon Theme for about 450 common file types and names and 19 common folders, with a variant for light themes.",
+  "license": "MIT",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/material-icons",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "material",
+        "title": "Material Icons",
+        "path": "icons/theme.json"
+      },
+      {
+        "id": "material-light",
+        "title": "Material Icons (Light)",
+        "path": "icons/theme-light.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
