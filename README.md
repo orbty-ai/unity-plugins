@@ -1,5 +1,3 @@
-# Unity Plugins
+# LaTeX Syntax
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
-
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Highlights `.tex`, `.ltx`, and `.sty` files. The LaTeX and TeX TextMate grammars are from Shiki's `@shikijs/langs` 4.5.0, derived from [VS Code's MIT-licensed grammars](https://github.com/microsoft/vscode/tree/main/extensions/latex). The TeX grammar is included as a dependency. Embedded languages whose grammars are not included may remain plain.
