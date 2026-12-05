@@ -16833,8 +16833,8 @@
   ],
   "licenceBanners": [],
   "upstream": {
-    "version": "2.4.0",
-    "commit": "469fa0b143d9adb9971e194b97ee36830b8d7675",
-    "contentHash": "a6ee3bf821d2b653f0e5889272c8add13a83fa8192101bc6763041464dad4d57"
+    "version": "2.3.1",
+    "commit": "7052077d75e572688be3c7bc3d1e6826f88fc3ed",
+    "contentHash": "4c2f85d182ce1ab193110cc18a028c6763f14c2103831c6eb4af0d489205c116"
   }
 }
