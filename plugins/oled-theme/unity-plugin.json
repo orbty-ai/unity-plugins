@@ -37,6 +37,10 @@
       "path": "images/workspace.png",
       "alt": "Unity OLED on the editor, terminal and file tree, separated by thin dark grey lines",
       "caption": "Editor and terminal"
+    },
+    {
+      "path": "images/palette.png",
+      "alt": "Preview of the Unity OLED theme with a file tree and highlighted TypeScript sample and terminal color palette."
     }
   ]
 }
