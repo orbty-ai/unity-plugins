@@ -49,7 +49,11 @@ jobs:
         run: |
           before=$(git rev-parse HEAD)
           node scripts/sync.mjs
-          test "$before" = "$(git rev-parse HEAD)"
+          if ! test "$before" = "$(git rev-parse HEAD)"; then
+            git diff --stat "$before" HEAD
+            git diff "$before" HEAD -- sync-report.json
+            exit 1
+          fi
       - name: Independent provenance, legal bytes and PNG evidence
         if: inputs.dry_run == true
         env:

@@ -450,7 +450,7 @@ try {
       const preserve = record => {
         const p=Object.values(previous.releases).find(p=>p.id===derivedRunner.plugin && p.record.version===record.version && p.record.commit===record.commit && p.record.contentHash===record.contentHash);
         if(!p)throw Error('Missing immutable Runner provenance');
-        const r=structuredClone(p); delete r.tree; delete r.catalogArt; r.record=structuredClone(record); report.plugins.push(r.report); return r;
+        const r=structuredClone(p); delete r.tree; delete r.catalogArt; r.record=structuredClone(record); report.plugins.push(r.report); report.omittedImages.push(...(r.omittedArt??[])); return r;
       };
       if(isRunner && frozen) {
         const releases=frozen.releases.map(preserve);
