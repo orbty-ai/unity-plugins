@@ -26,7 +26,7 @@ export function applyNotices(tree,plugin,all,table,root) {
   }
   const apache=all.filter(isLegal).filter(p=>fs.readFileSync(p,'utf8').includes('Apache License'));
   if(apache.length) {
-    write('UNITY_MODIFICATIONS_NOTICE.txt','Modifications by the Unity mirror\n\nThe conversion changes product identifiers, API names and file names. The Apache-licensed components identified in the following preserved upstream notices are redistributed in modified bundled form where included in converted bundles. This does not claim ownership of those components.\n\n'+apache.map(p=>'- '+path.relative(tree,p)).join('\n')+'\n');
+    write('UNITY_MODIFICATIONS_NOTICE.txt','Modifications by the Unity mirror\n\nThe conversion changes product identifiers, API names and file names. The Apache-licensed components identified in the following preserved upstream notices are redistributed in modified bundled form where included in converted bundles. This does not claim ownership of those components.\n\n'+apache.map(p=>'- '+path.relative(tree,p)+': '+((fs.readFileSync(p,'utf8').match(/^.*@[^\s]+.*Apache.*$/gm)??['Component attribution and source revision preserved in this notice']).join('; '))).join('\n')+'\n');
   }
   return {added,changes};
 }

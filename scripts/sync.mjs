@@ -613,6 +613,27 @@ try {
         releases: emitted,
       });
   }
+  // Revalidate every emitted pin, including legacy releases and Runner bypasses.
+  for(const plugin of output.plugins)for(const release of plugin.releases) {
+    const p=Object.values(provenance.releases).find(p=>p.id===plugin.id&&p.record.version===release.version&&p.record.commit===release.commit&&p.record.contentHash===release.contentHash);
+    if(!p)throw Error("Missing legal provenance");
+    const upstreamRepo=path.join(temp,"upstream");
+    let snapshot=p.legalSnapshot;
+    const exists=await exec("git",["-C",upstreamRepo,"cat-file","-e",p.upstream.commit]).then(()=>true,()=>false);
+    if(exists) {
+      const names=git("-C",upstreamRepo,"ls-tree","-r","--name-only",p.upstream.commit,"--",p.source.path).split("\n").filter(Boolean);
+      const entries=names.filter(legal).map(n=>[n.slice(p.source.path.length+1),execFileSync("git",["-C",upstreamRepo,"show",p.upstream.commit+":"+n],{maxBuffer:100*1024*1024})]);
+      const manifest=JSON.parse(git("-C",upstreamRepo,"show",p.upstream.commit+":"+p.source.path+"/orca-plugin.json"));
+      snapshot=legalSnapshot(entries,manifest.license);
+      if(p.legalSnapshot&&!isDeepStrictEqual(snapshot,p.legalSnapshot))throw Error("Stored legal evidence differs from upstream");
+      p.legalSnapshot=snapshot;
+    }
+    if(!snapshot)throw Error("Upstream legal evidence unavailable");
+    const names=git("ls-tree","-r","--name-only",release.commit,"--",plugin.source.path).split("\n").filter(Boolean);
+    const entries=names.filter(legal).map(n=>[n.slice(plugin.source.path.length+1),execFileSync("git",["show",release.commit+":"+n],{maxBuffer:100*1024*1024})]);
+    const manifest=JSON.parse(git("show",release.commit+":"+plugin.source.path+"/unity-plugin.json"));
+    verifyLegal(snapshot,entries,manifest.license,p.addedNotices??{});
+  }
   const parsed = c.catalog.pluginCatalogSchema.parse(output);
   if (
     parsed.plugins.length !== output.plugins.length ||
@@ -664,7 +685,7 @@ try {
   const rootLicense=fs.readFileSync("LICENSE","utf8");if(!rootLicense.startsWith(scope))fs.writeFileSync("LICENSE",scope+"\n\n"+rootLicense);
   write("licence-status.json",{releases:output.plugins.flatMap(plugin=>plugin.releases.map(release=>{const p=Object.values(provenance.releases).find(p=>p.id===plugin.id&&p.record.version===release.version&&p.record.commit===release.commit);return {plugin:plugin.id,version:release.version,commit:release.commit,status:p?.bundleStatus?.status??(bundlePlugins.has(path.basename(plugin.source.path))?"UNCLEAR_LEGACY_PIN":"NOT_APPLICABLE"),gap:p?.bundleStatus?.gap??(bundlePlugins.has(path.basename(plugin.source.path))?"Immutable legacy release predates bundle inventory":null)};}))});
   git("add","LICENSE","licence-status.json");
-  writeArtNotice(output,provenance,artReplacements,derivedRunner);
+  writeArtNotice(output,provenance,artReplacements,derivedRunner,path.join(temp,"upstream"));
   git("add","art/NOTICE.md");
   git(
     "add",

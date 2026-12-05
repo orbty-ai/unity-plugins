@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {digest} from './legal-integrity.mjs';
-const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});
-export function writeArtNotice(catalog,provenance,replacements,runner) {
+const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024,stdio:['ignore','pipe','pipe']});
+export function writeArtNotice(catalog,provenance,replacements,runner,upstreamRepo) {
   const rows=new Map();
   const add=(hash,origin,holder,license)=>{
     const row=rows.get(hash)??{origin:new Set(),holder,license};row.origin.add(origin);rows.set(hash,row);
@@ -13,7 +13,10 @@ export function writeArtNotice(catalog,provenance,replacements,runner) {
     const names=git('ls-tree','-r','--name-only',release.commit,plugin.source.path).toString().trim().split('\n').filter(n=>/\.(png|svg|jpe?g|gif|webp|ico|icns|avif)$/i.test(n));
     for(const name of names) {
       const hash=digest(git('show',release.commit+':'+name));
-      const origin=`${plugin.id}@${release.version}:${name} (mirror ${release.commit}; upstream ${p?.upstream.commit??'UNKNOWN'})`;
+      let unchanged=false;
+      const source=p.source.path+name.slice(plugin.source.path.length);
+      try {unchanged=digest(git("-C",upstreamRepo,"show",p.upstream.commit+":"+source))===hash;}catch{}
+      const origin=`${known.has(hash)?"UNITY_RENDER_OR_CAPTURE":unchanged?"UPSTREAM_IDENTICAL":"UNCLEAR_ORIGIN"}: ${plugin.id}@${release.version}:${name} (mirror ${release.commit}; upstream ${p?.upstream.commit??'UNKNOWN'})`;
       const replacement=known.get(hash);
       add(hash,origin,replacement?'Unity rendering; depicted third-party material belongs to its authors':'Not independently established','See plugin and component notices; no independent artwork grant established');
     }
