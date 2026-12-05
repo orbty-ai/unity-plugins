@@ -68,6 +68,10 @@ A vocabulary change that alters bytes of an already-listed release produces a `n
 
 The v1 index uses immutable root-export commits (its schema forbids monorepo paths). Publication includes those commits as parents so all pins remain reachable. V2 uses normal mirror commits with source paths.
 
+## Mirror patches
+
+A few plugins carry reviewed source patches applied after the rename and before the rebuild (`plugin-patches.json`). A patch that no longer fits a new upstream release skips that release with a reported reason; it never guesses and never publishes half-patched. See PATCHES.md for the rules, the current patches and how to retire one.
+
 ## Review probes and limits
 
 Dry runs additionally exercise local upstream fixtures (new plugin/release, corrupt hash, revocation, unchanged rerun and rewritten history), compare every license/notice file and license value with upstream, run Image Markup container tests in isolation, and require release content hashes to match current main. For an intentional new release, review the reported differences before changing that equality gate. These upstream-dependent review probes do not gate scheduled ingestion: cached, verified mirror releases remain available after upstream loses historical objects. New uncached unavailable pins are skipped and reported.

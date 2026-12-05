@@ -7,7 +7,9 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { runBuild } from './sandbox-build.mjs';
 import { loadGenericRename } from '../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs';
-import { explainByRenames, loadRenameRevisions } from './rename-revisions.mjs';
+import { loadRenameRevisions } from './rename-revisions.mjs';
+import { explainRevisionFile, loadPatches, patchHash } from './plugin-patches.mjs';
+const patchDefinitions=loadPatches(JSON.parse(await fs.readFile('plugin-patches.json','utf8')));
 const renameRevisions=loadRenameRevisions(JSON.parse(await fs.readFile('rename-revisions.json','utf8')),loadGenericRename());
 const renamed=[];
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});
@@ -58,7 +60,9 @@ try {
           const rel=name.slice(plugin.source.path.length+1);
           if(!(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices)) {
             // Outside version and notice files, only a reviewed vocabulary change (rename-revisions.json) may differ.
-            const used=explainByRenames(execFileSync('git',['show',base.commit+':'+name],{maxBuffer:1<<28}),execFileSync('git',['show',release.commit+':'+name],{maxBuffer:1<<28}),renameRevisions);
+            // Patches named in provenance must be the reviewed definitions, byte for byte (id and hash).
+            const recorded=(p.patches??[]).map(r=>{const d=patchDefinitions.find(x=>x.id===r.id);assert.ok(d&&patchHash(d)===r.hash,'Unreviewed or changed patch: '+r.id);return d;});
+            const used=explainRevisionFile(execFileSync('git',['show',base.commit+':'+name],{maxBuffer:1<<28}),execFileSync('git',['show',release.commit+':'+name],{maxBuffer:1<<28}),rel,renameRevisions,recorded);
             assert.ok(used,'Unjustified revision path: '+rel);
             renamed.push({id:plugin.id,version:release.version,path:rel,revisions:used});
             continue;
@@ -70,7 +74,7 @@ try {
             assert.deepEqual(after,before,'Non-notice semantic change: '+rel);
           }
         }
-        changes.push({id:plugin.id,version:release.version,paths,reason:renamed.some(r=>r.id===plugin.id&&r.version===release.version)?'mirror notices and reviewed vocabulary revisions':'mirror notices'});
+        changes.push({id:plugin.id,version:release.version,paths,reason:renamed.some(r=>r.id===plugin.id&&r.version===release.version)?'mirror notices and reviewed vocabulary revisions or patches':'mirror notices'});
       } else {
         assert.equal(plugin.id,derived.plugin,'Unexpected new plugin release');
         assert.equal(release.version,derived.version);
@@ -123,5 +127,5 @@ try {
   await runBuild(path.join(latest,'build'),'node',['--test','test/container.test.mjs','test/image-markup-fixed-width.test.mjs'],{cwd:path.join(latest,'build'),maxBuffer:4*1024*1024});
   const markupRoundTrip={version:installed.version,commit:installed.commit,result:'PASS'};
   console.log(JSON.stringify({verified,contentChanges:changes,vocabularyRevisions:renamed,markupRoundTrip,pngRoundTrip:'PASS'},null,2));
-  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices' || x.reason==='mirror notices and reviewed vocabulary revisions'),'Only approved-art plugins may change');
+  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices' || x.reason==='mirror notices and reviewed vocabulary revisions or patches'),'Only approved-art plugins may change');
 } finally { await fs.rm(temp,{recursive:true,force:true}); }
