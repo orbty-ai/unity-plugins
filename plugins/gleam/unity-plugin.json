@@ -3,7 +3,7 @@
   "id": "unity-gleam",
   "publisher": "orbty-ai",
   "name": "Gleam Language",
-  "version": "1.0.0",
+  "version": "1.0.1-unity.1",
   "execution": "data",
   "description": "Syntax highlighting, comment toggling and bracket matching for Gleam files.",
   "license": "MIT AND Apache-2.0",

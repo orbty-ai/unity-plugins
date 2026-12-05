@@ -1,0 +1,5 @@
+Modifications by the Unity mirror
+
+The conversion changes product identifiers, API names and file names. The Apache-licensed components identified in the following preserved upstream notices are redistributed in modified bundled form where included in converted bundles. This does not claim ownership of those components.
+
+- syntaxes/gleam-LICENSE.txt: Component attribution and source revision preserved in this notice
