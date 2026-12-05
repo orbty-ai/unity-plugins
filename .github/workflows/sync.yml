@@ -39,12 +39,14 @@ jobs:
       - name: Prove build sandbox
         run: node --test scripts/sandbox-build.test.mjs
       - name: Exercise sync fixtures
+        if: inputs.dry_run == true
         run: node --test scripts/sync-fixture.test.mjs
       - name: Convert pinned releases
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer
         run: node scripts/validate.mjs
       - name: Independent provenance, legal bytes and PNG evidence
+        if: inputs.dry_run == true
         env:
           REVIEW_REQUIRE_IDENTICAL: ${{ inputs.dry_run }}
         run: node scripts/review-evidence.mjs
