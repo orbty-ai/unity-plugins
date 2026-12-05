@@ -162,6 +162,8 @@ async function build(dir) {
           .map((p) => [path.relative(dir, p), sha(fs.readFileSync(p))]),
       );
       await runBuild(dir, "npm", ["run", "build"], { cwd, maxBuffer: 16 * 1024 * 1024 });
+      if ((await files(dir)).length !== built.size)
+        throw Error("Build is not reproducible: file set changed");
       for (const [rel, hash] of built)
         if (sha(fs.readFileSync(path.join(dir, rel))) !== hash)
           throw Error("Build is not reproducible: " + rel);
@@ -213,6 +215,10 @@ async function convert(plugin, release) {
   const originalHash = await upstreamHasher.hashPluginTree(tree);
   if (!originalHash.ok || originalHash.hash !== release.contentHash)
     throw Error("Pinned upstream contentHash mismatch");
+  const originalLicense = read(path.join(tree, "orca-plugin.json")).license;
+  const originalLegal = new Map(
+    (await files(tree)).filter(legal).map((p) => [mapper.mapPath(path.relative(tree, p)), fs.readFileSync(p)]),
+  );
   await transform(tree);
   const id = mapper.mapText(plugin.id);
   const record = mapJSON(release);
@@ -254,6 +260,11 @@ async function convert(plugin, release) {
   const omitted = await removeArt(tree, id, declaredArt, artOrigins);
   const builds = await build(tree);
   const manifest = read(path.join(tree, "unity-plugin.json"));
+  if (JSON.stringify(manifest.license) !== JSON.stringify(originalLicense))
+    throw Error("Build changed manifest license");
+  for (const [rel, bytes] of originalLegal)
+    if (!bytes.equals(await fsp.readFile(path.join(tree, rel))))
+      throw Error("Build changed legal file: " + rel);
   c.manifest.pluginManifestSchema.parse(manifest);
   // Unknown product-shaped residues fail closed, while legal bytes and third-party identities stay intact.
   for (const file of await files(tree)) {
