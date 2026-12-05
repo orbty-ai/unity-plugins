@@ -57,7 +57,13 @@ The intake currently accepts only the official repository. To add community inta
 
 ## Fixed-width formats
 
-The shared vocabulary records PNG `orCA → unTY`, pending PNG `orCp → unTp`, and fixed-width JPEG `ORCA-MARKUP → UNTY-MARKUP`. These preserve byte counts and PNG property bits. Legacy file compatibility is intentionally not provided. Image Markup's converted container tests verify write/read round trips.
+The shared vocabulary records PNG `orCA → unTY`, pending PNG `orCp → unTp`, and fixed-width JPEG signatures `ORCA-MARKUP\0 → UNTY-MARKUP\0` and `ORCA-PENDING\0 → UNTY-PENDING\0`. Each such entry declares `fixedWidth: true`; the vocabulary refuses to load one that changes the byte width, a letter's case (PNG property bits) or any other byte. Legacy file compatibility is intentionally not provided.
+
+The rule is general: while converting, every string literal that looks like a fixed-width identifier (it holds a NUL byte, or is four ASCII letters in a case no word uses, like `orCA`) and that the mapping would reshape fails that release (`Fixed-width identifier changes shape`), so a new upstream signature cannot be widened silently; it needs a reviewed `fixedWidth` entry in the product's `generic-rename.json`, then a vendor refresh.
+
+A vocabulary change that alters bytes of an already-listed release produces a `next-patch-unity` mirror revision (old pins stay). `rename-revisions.json` lists each reviewed change (exact byte substitution, backing vocabulary entry, issue, reason); the review gate accepts a revision file outside version and notice files only when it equals its base with those substitutions applied. Review dry runs also copy `scripts/image-markup-fixed-width.test.mjs` into the Image Markup release Unity installs and run it with the plugin's own container tests in the build sandbox: names at their original widths, save/reopen/stand-in note/clear round trips byte for byte.
+
+`UNITY-PENDING → UNTY-PENDING` (issue orbty-ai/unity#65) changes Image Markup 2.0.0 and 2.0.1. Effect on existing files: PNG files and JPEG markup segments are unchanged. Only a JPEG saved while it still carried an unsaved stand-in's note, written by an earlier mirror release (the note-only stand-in is used when the image with its markup exceeds the editor's document cap, about 64 MiB), keeps an APP9 segment the new release does not recognise: it opens as a plain image (the flattened picture with markup burned in; no pixels lost), its markup is no longer editable, and the note segment stays in the file. No other saved form changes.
 
 
 The v1 index uses immutable root-export commits (its schema forbids monorepo paths). Publication includes those commits as parents so all pins remain reachable. V2 uses normal mirror commits with source paths.

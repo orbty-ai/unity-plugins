@@ -6,6 +6,10 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { runBuild } from './sandbox-build.mjs';
+import { loadGenericRename } from '../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs';
+import { explainByRenames, loadRenameRevisions } from './rename-revisions.mjs';
+const renameRevisions=loadRenameRevisions(JSON.parse(await fs.readFile('rename-revisions.json','utf8')),loadGenericRename());
+const renamed=[];
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});
 const catalog=JSON.parse(await fs.readFile('unity-catalog.json','utf8'));
 const baseline=JSON.parse(git('show','origin/main:unity-catalog.json'));
@@ -52,7 +56,13 @@ try {
         const paths=git('diff','--name-only',base.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
         for(const name of paths) {
           const rel=name.slice(plugin.source.path.length+1);
-          assert.ok(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices,'Unjustified revision path: '+rel);
+          if(!(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices)) {
+            // Outside version and notice files, only a reviewed vocabulary change (rename-revisions.json) may differ.
+            const used=explainByRenames(execFileSync('git',['show',base.commit+':'+name],{maxBuffer:1<<28}),execFileSync('git',['show',release.commit+':'+name],{maxBuffer:1<<28}),renameRevisions);
+            assert.ok(used,'Unjustified revision path: '+rel);
+            renamed.push({id:plugin.id,version:release.version,path:rel,revisions:used});
+            continue;
+          }
           if(rel==='unity-plugin.json' || rel.endsWith('.tmLanguage.json')) {
             const before=JSON.parse(git('show',base.commit+':'+name)),after=JSON.parse(git('show',release.commit+':'+name));
             if(rel==='unity-plugin.json'){assert.equal(after.version,release.version);delete before.version;delete after.version;}
@@ -60,7 +70,7 @@ try {
             assert.deepEqual(after,before,'Non-notice semantic change: '+rel);
           }
         }
-        changes.push({id:plugin.id,version:release.version,paths,reason:'mirror notices'});
+        changes.push({id:plugin.id,version:release.version,paths,reason:renamed.some(r=>r.id===plugin.id&&r.version===release.version)?'mirror notices and reviewed vocabulary revisions':'mirror notices'});
       } else {
         assert.equal(plugin.id,derived.plugin,'Unexpected new plugin release');
         assert.equal(release.version,derived.version);
@@ -101,6 +111,17 @@ try {
   }
   const markup=path.resolve('plugins/image-markup');
   await runBuild(markup,'node',['--test','build/test/container.test.mjs'],{cwd:markup,maxBuffer:4*1024*1024});
-  console.log(JSON.stringify({verified,contentChanges:changes,pngRoundTrip:'PASS'},null,2));
-  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices'),'Only approved-art plugins may change');
+  // The Image Markup release Unity installs today: its own container tests plus the fixed-width round trip.
+  const markupPlugin=catalog.plugins.find(p=>p.id==='orbty-ai.unity-image-markup');
+  const hostVersion=JSON.parse(await fs.readFile('vendor/sources.json','utf8')).hostVersion;
+  const contracts=(await import('../vendor/contracts.cjs')).default;
+  const installed=contracts.catalog.selectPluginCatalogRelease(markupPlugin.releases,hostVersion);
+  const latest=path.join(temp,'image-markup-latest');
+  await fs.mkdir(latest,{recursive:true});
+  execFileSync('tar',['-x','-C',latest,'--strip-components',String(markupPlugin.source.path.split('/').length)],{input:git('archive',installed.commit,markupPlugin.source.path)});
+  await fs.copyFile('scripts/image-markup-fixed-width.test.mjs',path.join(latest,'build/test/image-markup-fixed-width.test.mjs'));
+  await runBuild(path.join(latest,'build'),'node',['--test','test/container.test.mjs','test/image-markup-fixed-width.test.mjs'],{cwd:path.join(latest,'build'),maxBuffer:4*1024*1024});
+  const markupRoundTrip={version:installed.version,commit:installed.commit,result:'PASS'};
+  console.log(JSON.stringify({verified,contentChanges:changes,vocabularyRevisions:renamed,markupRoundTrip,pngRoundTrip:'PASS'},null,2));
+  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices' || x.reason==='mirror notices and reviewed vocabulary revisions'),'Only approved-art plugins may change');
 } finally { await fs.rm(temp,{recursive:true,force:true}); }
