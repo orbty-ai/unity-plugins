@@ -1,5 +1,11 @@
-# Unity Plugins
+# Night Owl for Unity
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
+- Night Owl (dark)
+- Night Owl Light (light)
 
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Choose a theme under Settings → Appearance; its terminal colors are offered alongside it.
+
+## Attribution
+
+Converted from the VS Code color theme [Night Owl](https://github.com/sdras/night-owl-vscode-theme) with `tools/import-vscode-theme` in
+[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
