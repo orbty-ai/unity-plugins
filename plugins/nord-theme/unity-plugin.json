@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-nord-theme",
+  "publisher": "orbty-ai",
+  "name": "Nord for Unity",
+  "version": "2.1.0",
+  "execution": "data",
+  "description": "A cool, low-contrast application theme inspired by arctic colors.",
+  "license": "MIT",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/nord-theme",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "nord",
+        "title": "Nord",
+        "path": "themes/nord.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "screenshots": []
+}
