@@ -5,6 +5,10 @@ test('preserves notices including COPYRIGHT and refuses alterations, omissions a
   const entries=[['LICENSE',Buffer.from('MIT')],['sub/COPYRIGHT',Buffer.from('Author')]];
   const snapshot=legalSnapshot(entries,'MIT');
   verifyLegal(snapshot,entries,'MIT');
+  const absent=legalSnapshot(entries,undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(absent)),absent);
+  verifyLegal(absent,entries,undefined);
+  assert.throws(()=>verifyLegal(absent,entries,null),/license changed/);
   assert.throws(()=>verifyLegal(snapshot,entries.slice(0,1),'MIT'),/altered or dropped/);
   assert.throws(()=>verifyLegal(snapshot,[entries[0],['sub/COPYRIGHT',Buffer.from('Other')]],'MIT'),/altered or dropped/);
   assert.throws(()=>verifyLegal(snapshot,entries,'ISC'),/license changed/);

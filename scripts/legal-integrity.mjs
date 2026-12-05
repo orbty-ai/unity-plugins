@@ -5,7 +5,7 @@ export const isLegal = p => /licen[cs]e|notice|copying|authors|copyright/i.test(
 export const digest = b => crypto.createHash('sha256').update(b).digest('hex');
 export const ownedNames = new Set(['THIRD_PARTY_NOTICES.txt', 'UNITY_MODIFICATIONS_NOTICE.txt', 'UNITY_ADDITIONAL_LICENSES.txt']);
 export function legalSnapshot(entries, license) {
-  return {license, files:Object.fromEntries(entries.filter(([p])=>isLegal(p)).map(([p,b])=>[p,digest(b)]))};
+  return {...(license===undefined?{}:{license}), files:Object.fromEntries(entries.filter(([p])=>isLegal(p)).map(([p,b])=>[p,digest(b)]))};
 }
 export function verifyLegal(snapshot, entries, license, additions = {}) {
   assert.deepEqual(license,snapshot.license,'Manifest license changed');

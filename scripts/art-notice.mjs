@@ -25,8 +25,16 @@ export function writeArtNotice(catalog,provenance,replacements,runner,upstreamRe
       add(hash,`${plugin.id}@${release.version}:${image.path}`,known.has(hash)?'Unity rendering/capture; depicted third-party material belongs to its authors':'Not independently established','No separate artwork licence asserted');
     }
   }
-  for(const [kind,hash] of [['source icon.icns',runner.artwork.icnsSha256],['derived raster used in Runner',runner.artwork.sha256]])
+  for(const [kind,hash] of [['source icon.icns',runner.artwork.icnsSha256],['intermediate 1024px raster used to generate Runner pixels',runner.artwork.sha256]])
     add(hash,`${kind}; ${runner.artwork.repository}@${runner.artwork.commit}:${runner.artwork.source}`,'orbty-ai / ZENTEK; original artwork; owner confirmation 2026-12-05','Owner confirmed original artwork and use; no additional licence inferred');
+  const runtime=Object.values(JSON.parse(fs.readFileSync('plugin-asset-replacements.json'))).find(r=>r.target==='src/game.js'&&r.plugin===runner.plugin);
+  if(runtime) {
+    const bytes=fs.readFileSync(runtime.path);if(digest(bytes)!==runtime.sha256)throw Error('Runner artwork container changed');
+    add(runtime.sha256,`${runtime.path} -> Runner ${runner.version}:src/game.js`,'Embedded Unity icon only: orbty-ai / ZENTEK, owner confirmation 2026-12-05; surrounding game retains upstream authorship','Preserved MIT applies to game code; no claim to third-party artwork');
+    const match=bytes.toString().match(/const UNITY_APP_ICON = new Uint8Array\(\[([\d,\s]+)\]\)/);
+    if(!match)throw Error('Runner embedded icon not found');
+    add(digest(Buffer.from(match[1].split(',').map(Number))),'Runner src/game.js:UNITY_APP_ICON; exact shipped RGBA bytes','orbty-ai / ZENTEK; original artwork; owner confirmation 2026-12-05','Derived from confirmed original Unity icon');
+  }
   fs.mkdirSync('art',{recursive:true});
   fs.writeFileSync('art/NOTICE.md','This file records provenance and permissions for artwork shipped by the Unity plugin catalog. Software licenses do not by themselves establish ownership of depicted third-party logos or screenshots.\n\nGenerated from every listed plugin pin and catalog image. A preserved image is not evidence of independent authorship. Unity renders/captures do not transfer ownership of depicted palettes, logos or icons.\n\n| ID / SHA-256 | ORIGIN | HOLDER / EVIDENCE | LICENCE |\n|---|---|---|---|\n'+[...rows].sort(([a],[b])=>a.localeCompare(b)).map(([h,r])=>`| ${h} | ${[...r.origin].sort().join('<br>')} | ${r.holder} | ${r.license} |`).join('\n')+'\n');
 }
