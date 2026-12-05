@@ -1,10 +1,5 @@
-# Unity Plugins
+# Godot Syntax
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
+Highlights GDScript (`.gd`), Godot text scenes and resources (`.tscn`, `.tres`, `.escn`), project settings and metadata (`.godot`, `.import`, `.remap`, `.gdextension`), and shaders (`.gdshader`, `.gdshaderinc`).
 
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
-
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+The GDScript and resource grammars are from the MIT-licensed [Godot VS Code plugin](https://github.com/godotengine/godot-vscode-plugin), vendored from [Unity PR #20454](https://github.com/stablyai/orca/pull/20454) at commit `079777ea0df7782b3c6ea80c7cb2a43590efe3cd`. The shader grammar is from the same upstream project at `145a0f0ad5a6c726b27b18b517c217a5e1bfa91c`. Its license is included.
