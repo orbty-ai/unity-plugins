@@ -453,6 +453,22 @@ try {
     const emitted = [];
     for (const r of releases) {
       if (r.tree) {
+        // A cache revision must not move immutable pins whose converted record/bytes did not change.
+        const withoutCommit = ({commit, ...record}) => record;
+        const stable = Object.values(previous.releases).find(p =>
+          p.id === r.id &&
+          p.upstream?.commit === r.upstream.commit &&
+          p.upstream?.contentHash === r.upstream.contentHash &&
+          JSON.stringify(withoutCommit(p.record)) === JSON.stringify(withoutCommit(r.record)));
+        if (stable) {
+          delete r.tree;
+          delete r.catalogArt;
+          r.record = structuredClone(stable.record);
+          provenance.releases[r.key] = r;
+          report.plugins.push(r.report);
+        }
+      }
+      if (r.tree) {
         for (const art of r.catalogArt) {
           await fsp.mkdir(path.dirname(art.target), { recursive: true });
           await fsp.copyFile(art.local, art.target);

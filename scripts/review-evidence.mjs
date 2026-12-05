@@ -23,6 +23,7 @@ try {
   git('clone','--quiet','https://github.com/stablyai/orca-plugins.git',path.join(temp,'upstream'));
   for(const plugin of catalog.plugins) {
     assert.ok(plugin.id.startsWith('orbty-ai.unity-'));
+    if(!artPlugins.has(plugin.id)) assert.deepEqual(plugin,baseline.plugins.find(x=>x.id===plugin.id),'Non-art catalog entry changed: '+plugin.id);
     for(const release of plugin.releases) {
       for(const image of [release.images?.cover,release.images?.icon,...(release.images?.screenshots??[])].filter(Boolean)) {
         const bytes=await fs.readFile(image.path);
