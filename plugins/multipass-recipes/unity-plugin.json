@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-multipass-recipes",
+  "publisher": "orbty-ai",
+  "name": "Multipass VM Recipes",
+  "version": "2.0.1",
+  "execution": "declarative",
+  "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
+  "license": "MIT",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/multipass-recipes",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "contributes": {
+    "vmRecipes": [
+      {
+        "path": "recipes/ubuntu-lts.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The Multipass Ubuntu LTS recipe with its create, suspend, resume and destroy commands"
+  },
+  "screenshots": []
+}
