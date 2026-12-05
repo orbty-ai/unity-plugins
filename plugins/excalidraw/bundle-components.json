@@ -16346,8 +16346,8 @@
       "sha256": "f8f900580d2abd05a80347abd7257fcc235456c844ca6cc9aef9d3346cdfa739"
     },
     {
-      "path": "editor/assets/editor-LHO6BPMB.js",
-      "sha256": "4e65ce222f6265dda29a0ff1e2b0e8b65f867dedb6d7f945f8c5e503fc76238b"
+      "path": "editor/assets/editor-IAXFOZNV.js",
+      "sha256": "b252ec4ed71409cda69e1edf124498b58bd5aff68948c8ff91b6ea7bd3aa8e2e"
     },
     {
       "path": "editor/assets/editor-P4BVLLXF.css",
@@ -16819,17 +16819,17 @@
     },
     {
       "path": "editor/image.html",
-      "sha256": "6ed74f42c6ea8dd023630e50841bc50d43043154ec1dd06f40b6fcc938303ca5"
+      "sha256": "1e38efce0d9deaca57410d5893e4916e6e71bad19fcfb548880f4f3e4640a719"
     },
     {
       "path": "editor/index.html",
-      "sha256": "433d07e51783c4fbc1b4723d6dc020be2c698d1cf92bb7cc120d8a4bb87dbad1"
+      "sha256": "f3894d913b520624340aa00e2f2834f5aaa2d5c0f8485af79897e10be1937b5d"
     }
   ],
   "licenceBanners": [],
   "upstream": {
-    "version": "2.3.0",
-    "commit": "91ac97f004a0869cf8d1afe550fc66ff0b8c1e43",
-    "contentHash": "0021d2487d5fb04e76f14fd7a35f744bec0169b361e4bcdc6ad06fbc84ccdb71"
+    "version": "2.2.0",
+    "commit": "71ea8a25892ef52edfb53671540d5dca7425388e",
+    "contentHash": "c73e9cb1412077d61cb2d4ab4fd746f8d01928082023941aef585e03dcd31674"
   }
 }

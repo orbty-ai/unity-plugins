@@ -1,37 +1,15 @@
 // Draws the picture of an `.excalidraw.svg` or `.excalidraw.png` drawing as Excalidraw exports it,
-// keeping the file's export options (its look): scale, background and dark mode. Excalidraw keeps
-// none of them in the scene, so they are read from the picture itself, unless the person picked
-// others for this file (`scene.look`). A file without a picture yet gets the last look picked.
+// keeping the file's export options: its scale, background and dark mode. Excalidraw keeps none
+// of them in the scene, so they are read from the picture itself.
 import { MIME_TYPES, exportToBlob, exportToSvg, getCommonBounds, getNonDeletedElements, restoreElements } from '@excalidraw/excalidraw'
-import { notePngLook, readNotedPngLook, readPngScene, readPngSize, readSvgLook } from './excalidraw-image.js'
+import { readPngScene, readPngSize, readSvgLook } from './excalidraw-image.js'
 import { parseExcalidrawScene } from './excalidraw-scene.js'
 
 // Excalidraw's DEFAULT_EXPORT_PADDING and its export dialog's scales.
 const PADDING = 10
-export const SCALES = [1, 2, 3]
-/** Excalidraw's export defaults, for a new file until the person picks a look. */
-const DEFAULT_LOOK = Object.freeze({ scale: 1, background: true, dark: false })
-const LOOK_KEY = 'unity-excalidraw-picture-look'
-
-const isLook = (look) =>
-  SCALES.includes(look?.scale) && typeof look.background === 'boolean' && typeof look.dark === 'boolean'
-
-/** The look a new picture gets: the last one picked in any file (kept like the library). */
-function newLook() {
-  try {
-    const look = JSON.parse(localStorage.getItem(LOOK_KEY))
-    return isLook(look) ? look : DEFAULT_LOOK
-  } catch {
-    return DEFAULT_LOOK
-  }
-}
-
-/** Keeps `look` for the pictures of new files too. */
-export function rememberLook(look) {
-  try {
-    localStorage.setItem(LOOK_KEY, JSON.stringify(look))
-  } catch {}
-}
+const SCALES = [1, 2, 3]
+/** How a new, empty file is drawn: Excalidraw's export defaults. */
+const DEFAULT_LOOK = { scale: 1, background: true, dark: false }
 
 // Why by identity: a PNG's look takes decoding it, and each picture keeps its look.
 const pngLooks = new WeakMap()
@@ -50,10 +28,6 @@ function pixelOf(source) {
 
 /** A PNG export's look: its scale from its size and scene, background and dark mode from a corner. */
 async function readPngLook(bytes) {
-  const noted = readNotedPngLook(bytes)
-  if (noted) {
-    return noted
-  }
   const { width } = readPngSize(bytes)
   let scale = DEFAULT_LOOK.scale
   let viewBackgroundColor = '#ffffff'
@@ -83,13 +57,9 @@ async function readPngLook(bytes) {
   return { scale, background, dark: background && distance > 96 }
 }
 
-/** How the scene's picture is drawn: as picked for this file, as its picture was, or as new. */
-export function lookOf(scene) {
-  if (isLook(scene.look)) {
-    return Promise.resolve(scene.look)
-  }
+function lookOf(scene) {
   if (!scene.image) {
-    return Promise.resolve(newLook())
+    return Promise.resolve(DEFAULT_LOOK)
   }
   if (scene.format === 'svg') {
     return Promise.resolve(readSvgLook(scene.image))
@@ -128,7 +98,7 @@ export async function drawPicture(scene) {
     exportPadding: PADDING,
     getDimensions: (width, height) => ({ width: width * look.scale, height: height * look.scale, scale: look.scale })
   })
-  const image = notePngLook(new Uint8Array(await blob.arrayBuffer()), look)
+  const image = new Uint8Array(await blob.arrayBuffer())
   pngLooks.set(image, Promise.resolve(look))
   return image
 }
