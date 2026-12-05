@@ -19,7 +19,7 @@ export async function runBuild(root, command, args, options) {
     '--mount', `type=bind,source=${root},target=/plugin`,
     '--workdir', path.posix.join('/plugin', relative),
     image, command, ...args,
-  ], { maxBuffer: options.maxBuffer });
+  ], { maxBuffer: options.maxBuffer, ...(process.env.UNITY_SYNC_SOURCE === 'community' ? {timeout:120000} : {}) });
   } finally {
     // An execFile buffer error may kill the Docker client while its container
     // still writes staging files. Do not restore/publish until it is stopped.

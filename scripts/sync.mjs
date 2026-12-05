@@ -183,6 +183,7 @@ async function build(dir) {
       results.push({ path: path.relative(dir, cwd), mode: "REBUILT_REPRODUCIBLE" });
     } catch (e) {
       if (e.fatalSandboxCleanup) throw e;
+      if (community) throw e;
       await fsp.rm(dir, { recursive: true, force: true });
       await fsp.cp(backup, dir, { recursive: true });
       results.push({
