@@ -14,10 +14,13 @@ On the shared development Mac, use `node scripts/run-local.mjs scripts/sync.mjs`
 The public GitHub Actions workflow runs daily at 06:23 UTC and via **Actions → Mirror official plugins → Run workflow**, or:
 
 ```sh
-gh workflow run sync.yml -R orbty-ai/unity-plugins
+# Validation only (default); may run on a review branch
+gh workflow run sync.yml -R orbty-ai/unity-plugins -f dry_run=true
+# Publish, only from main
+gh workflow run sync.yml -R orbty-ai/unity-plugins --ref main -f dry_run=false
 ```
 
-It uses a standard public Ubuntu runner and the repository's built-in token only for the final push. The conversion/build step has no GitHub token and checkout does not retain credentials. No private-repository token or paid runner is needed.
+Conversion runs in a read-only-permission job with checkout credentials disabled. Upstream build commands run inside disposable, digest-pinned Node containers: only the staging tree is mounted, no runner environment/home/socket is passed, the root filesystem is read-only and capabilities are dropped. A separate runner receives the validated Git bundle and a write token; it fetches/pushes Git objects without checking out or executing artifact code. All actions are pinned by SHA. No private-repository token or paid runner is needed.
 
 ## Integrity and publication
 
@@ -58,3 +61,9 @@ The shared vocabulary records PNG `orCA → unTY`, pending PNG `orCp → unTp`, 
 
 
 The v1 index uses immutable root-export commits (its schema forbids monorepo paths). Publication includes those commits as parents so all pins remain reachable. V2 uses normal mirror commits with source paths.
+
+## Review probes and limits
+
+Dry runs additionally exercise local upstream fixtures (new plugin/release, corrupt hash, revocation, unchanged rerun and rewritten history), compare every license/notice file and license value with upstream, run Image Markup container tests in isolation, and require release content hashes to match current main. For an intentional new release, review the reported differences before changing that equality gate. These upstream-dependent review probes do not gate scheduled ingestion: cached, verified mirror releases remain available after upstream loses historical objects. New uncached unavailable pins are skipped and reported.
+
+The service harness verifies discovery, approval and content registration. For sandboxed UI plugins, approval does not execute their editor frame; it is not an end-to-end UI activation certificate.
