@@ -39,8 +39,11 @@ fs.writeFileSync('community-report.json',JSON.stringify({plugins:statuses,omitte
 fs.writeFileSync('community-shards.json',JSON.stringify(shards,null,2)+'\n');
 git('add','community-snapshot.json','community-snapshot.sha256','community-report.json','community-shards.json');
 const before = git('rev-parse','HEAD');
-const next = git('commit-tree',git('write-tree'),'-p',before,...parents.flatMap(p=>['-p',p]),'-m','Publish validated community snapshot');
-git('update-ref','HEAD',next,before);
+// Shard bookkeeping can change while the validated snapshot remains identical.
+if (git('diff','--cached','--name-only','--','community-snapshot.json','community-report.json')) {
+  const next = git('commit-tree',git('write-tree'),'-p',before,...parents.flatMap(p=>['-p',p]),'-m','Publish validated community snapshot');
+  git('update-ref','HEAD',next,before);
+}
 git('gc');
 const packed = Number(git('count-objects','-v').match(/size-pack: (\d+)/)[1])*1024;
 if(packed > 800*1024*1024) throw Error('Mirror exceeds 800 MiB packed safety budget: '+packed);

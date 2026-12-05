@@ -22,13 +22,15 @@ export function configuredSource(name = 'official') {
 }
 
 export function validateInputPin(config, plugin, release) {
+  if (!/^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$/.test(plugin.id))
+    throw new Error('Unsafe plugin identity');
   if (plugin.source.url !== config.inputRepository)
     throw new Error('Unconfigured source repository');
   if (!/^[a-f0-9]{40}$/.test(release.commit)) throw new Error('Unsafe commit');
   if (!/^[a-f0-9]{64}$/.test(release.contentHash)) throw new Error('Unsafe content hash');
   const treePath = plugin.source.path;
   if (treePath !== undefined && (!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(treePath)
-    || treePath.split('/').some(segment => segment === '.' || segment === '..')))
+    || treePath.split('/').some(segment => segment === '.' || segment === '..' || segment.startsWith('-'))))
     throw new Error('Unsafe source path');
   return { commit: release.commit, path: treePath ?? '' };
 }

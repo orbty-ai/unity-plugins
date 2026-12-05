@@ -392,6 +392,11 @@ async function convert(plugin, release) {
 }
 try {
   git("clone", "--quiet", ...(community ? ["--depth=1", "--filter=blob:none", "--sparse"] : []), process.env.UNITY_SYNC_FIXTURE_UPSTREAM ?? official, path.join(temp, "upstream"));
+  if (community && process.env.UPSTREAM_COMMIT) {
+    if (!/^[a-f0-9]{40}$/.test(process.env.UPSTREAM_COMMIT)) throw Error("Invalid catalog pin");
+    git("-C", path.join(temp, "upstream"), "fetch", "--depth=1", "origin", process.env.UPSTREAM_COMMIT);
+    git("-C", path.join(temp, "upstream"), "checkout", "--detach", process.env.UPSTREAM_COMMIT);
+  }
   report.upstream = git("-C", path.join(temp, "upstream"), "rev-parse", "HEAD");
   const catalog = read(path.join(temp, "upstream", "orca-catalog.json"));
   const response = (community || process.env.UNITY_SYNC_FIXTURE_KILLS) ? null : await fetch("https://orca.dev/plugins/kill-list.json", {
