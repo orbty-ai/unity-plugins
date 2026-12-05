@@ -1,10 +1,12 @@
-# Unity Plugins
+# One Dark Pro for Unity
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
+- One Dark Pro (dark)
+- One Dark Pro Flat (dark)
+- One Dark Pro Darker (dark)
 
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+Choose a theme under Settings → Appearance; its terminal colors are offered alongside it.
 
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+## Attribution
+
+Converted from the VS Code color theme [One Dark Pro](https://github.com/Binaryify/OneDark-Pro) with `tools/import-vscode-theme` in
+[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
