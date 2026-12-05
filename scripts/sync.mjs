@@ -396,11 +396,21 @@ async function convert(plugin, release, derived = null) {
   const listed=currentCatalog.plugins.find(p=>p.id===id)?.releases.find(r=>r.version===record.version);
   if(listed && listed.contentHash!==hashed.hash) {
     if(derived)throw Error("Existing derived release bytes changed");
-    const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
-    const version=mirrorVersion(release.version,used); used.add(version);
-    mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json"))};
-    manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
-    hashed=await c.hash.hashPluginTree(tree);
+    let reused=false;
+    for(const candidate of currentCatalog.plugins.find(p=>p.id===id)?.releases??[]) {
+      const evidence=Object.values(previous.releases).find(p=>p.id===id&&p.record.commit===candidate.commit&&p.record.version===candidate.version&&p.upstream.commit===release.commit&&p.upstream.contentHash===release.contentHash&&p.mirrorRevision);
+      if(!evidence)continue;
+      manifest.version=candidate.version;write(path.join(tree,"unity-plugin.json"),manifest);
+      const candidateHash=await c.hash.hashPluginTree(tree);
+      if(candidateHash.ok&&candidateHash.hash===candidate.contentHash){record.version=candidate.version;hashed=candidateHash;mirrorRevision=evidence.mirrorRevision;reused=true;break;}
+    }
+    if(!reused) {
+      const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
+      const version=mirrorVersion(release.version,used); used.add(version);
+      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json"))};
+      manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
+      hashed=await c.hash.hashPluginTree(tree);
+    }
   }
   if (!hashed.ok) throw Error(hashed.error);
   record.contentHash = hashed.hash;
