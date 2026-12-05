@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { applyReplacement } from "./art-replacements.mjs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -34,6 +35,8 @@ const cleanError = (e) =>
     .replace(/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}/g, "<stage>");
 const artReview = read("image-review.json");
 const imageTextByHash = new Map();
+const artReplacements = read("art-replacements.json");
+const replacementHashes = new Set(Object.values(artReplacements).map(x => x.sha256));
 const revision =
   sha(fs.readFileSync(new URL(import.meta.url))) +
   ":" + sha(fs.readFileSync(new URL("./sandbox-build.mjs", import.meta.url))) +
@@ -42,7 +45,9 @@ const revision =
   ":" +
   read("vendor/sources.json").bundleHash +
   ":" +
-  sha(fs.readFileSync("image-review.json"));
+  sha(fs.readFileSync("image-review.json")) + ":" +
+  sha(fs.readFileSync("art-replacements.json")) + ":" +
+  sha(fs.readFileSync("scripts/art-replacements.mjs"));
 const legal = (p) => /(?:licen[cs]e|notice|copying|authors)/i.test(path.basename(p));
 async function files(dir) {
   return (
@@ -106,7 +111,7 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
         const relPath = path.relative(dir, p).replaceAll("\\", "/");
         const reviewReason =
           artReview.omitted[digest] ??
-          (catalogArtPaths.has(relPath) && !artReview.approved.includes(digest)
+          (catalogArtPaths.has(relPath) && !artReview.approved.includes(digest) && !replacementHashes.has(digest)
             ? "Unreviewed catalog artwork; omitted pending owner review"
             : null);
         let stdout = "";
@@ -267,6 +272,24 @@ async function convert(plugin, release) {
       .map((i) => i.path.slice(mappedPluginPath.length + 1)),
   );
   console.log("ART", plugin.id, release.version);
+  // Only exact reviewed original hashes for this plugin may receive local Unity art.
+  for (const file of await files(tree)) {
+    if (!/\.png$/i.test(file)) continue;
+    const bytes = await fsp.readFile(file);
+    const originalDigest = sha(bytes);
+    const replacement = applyReplacement({ bytes, plugin: id, replacements: artReplacements, root });
+    if (!replacement) continue;
+    await fsp.writeFile(file, replacement.bytes);
+    const rel = path.relative(tree, file).replaceAll("\\", "/");
+    for (const image of [record.images?.cover, record.images?.icon, ...(record.images?.screenshots ?? [])].filter(Boolean)) {
+      if (image.path === mappedPluginPath + "/" + rel && image.sha256 === originalDigest) {
+        image.sha256 = replacement.sha256;
+        image.width = replacement.width;
+        image.height = replacement.height;
+        image.alt = replacement.alt;
+      }
+    }
+  }
   const omitted = await removeArt(tree, id, declaredArt, artOrigins);
   console.log("BUILD", plugin.id, release.version);
   const builds = await build(tree);
