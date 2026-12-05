@@ -1,10 +1,3 @@
-# Unity Plugins
+# LaTeX Syntax
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
-
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
-
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+Highlights `.tex`, `.ltx`, and `.sty` files. The LaTeX and TeX TextMate grammars are from Shiki's `@shikijs/langs` 4.5.0, derived from [VS Code's MIT-licensed grammars](https://github.com/microsoft/vscode/tree/main/extensions/latex). The TeX grammar is included as a dependency. Embedded languages whose grammars are not included may remain plain.
