@@ -1,0 +1,5 @@
+Mirror patches by the Unity mirror
+
+This release differs from the upstream release beyond the identifier rename. The following reviewed patches were applied to its source before it was rebuilt (see PATCHES.md in https://github.com/orbty-ai/unity-plugins):
+
+- sqlite-browser-narrow-layout: build/src/page.css gains a max-width 520px rule (narrower sidebar, flexible search, row count hidden) so the grid and Export CSV stay usable in a narrow editor; editor/index.html rebuilt.
