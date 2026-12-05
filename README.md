@@ -1,5 +1,3 @@
-# Unity Plugins
+# Taxi Timesheets Syntax
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
-
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Highlights [Taxi](https://github.com/sephii/taxi) timesheet files (`.tks`): project aliases, durations, descriptions and comments. The TextMate grammar is from the MIT-licensed [LeBenLeBen/taxi-syntax-highlighting](https://github.com/LeBenLeBen/taxi-syntax-highlighting) at commit `3df8cbceec3c917b4930946e4f0ba73939906882`, unchanged. Its license is in `syntaxes/taxi-LICENSE.txt`.
