@@ -582,7 +582,7 @@ try {
       report.omittedImages.map((i) => [i.plugin + ":" + i.path + ":" + i.shows, i]),
     ).values(),
   ];
-  report.plugins.sort((a, b) => a.id.localeCompare(b.id));
+  report.plugins.sort((a, b) => a.id.localeCompare(b.id) || a.version.localeCompare(b.version));
   report.omittedImages.sort((a, b) => (a.plugin + a.path).localeCompare(b.plugin + b.path));
   write("sync-report.json", report);
   const rootExportParents = legacyMarketplace(output);
