@@ -3,9 +3,9 @@
   "id": "unity-minimal-icons",
   "publisher": "orbty-ai",
   "name": "Unity Minimal Icons",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "execution": "data",
-  "description": "A compact monochrome icon theme for common source files.",
+  "description": "A compact, mostly monochrome icon theme for common source files, C++, assembly and compiled binaries.",
   "license": "MIT",
   "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/minimal-icons",
   "engines": {
@@ -21,5 +21,14 @@
     ]
   },
   "capabilities": [],
-  "screenshots": []
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Dark file explorer preview using Minimal icons."
+  },
+  "screenshots": [
+    {
+      "path": "images/explorer.png",
+      "alt": "Light file explorer preview using Minimal icons."
+    }
+  ]
 }
