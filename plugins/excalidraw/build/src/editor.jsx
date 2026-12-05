@@ -1,8 +1,6 @@
-// Unity custom editor for .excalidraw files, and for .excalidraw.svg and .excalidraw.png images that
-// embed their scene (editor/image.html). Unity owns the buffer, dirty state and saving; the
-// document session (scene-sync.js) sends the canvas's changes and merges outside ones, and an
-// image's picture is drawn again after each change (picture-sync.js; see build/README.md).
-// `source` preservation and the load baseline follow stablyai/orca#27413 by
+// Unity custom editor for .excalidraw files. Unity owns the buffer, dirty state and saving; the
+// document session (scene-sync.js) sends the canvas's changes and merges outside ones (see
+// build/README.md). `source` preservation and the load baseline follow stablyai/orca#27413 by
 // Roughriver74, which first brought Excalidraw into Unity's editor. main.js imports this file.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -21,15 +19,11 @@ import {
   useHandleLibrary
 } from '@excalidraw/excalidraw'
 import '@excalidraw/excalidraw/index.css'
-import { SAVED_APP_STATE, editedScene, openSceneSession, pickSavedAppState } from './scene-sync.js'
-import { syncPicture } from './picture-sync.js'
-import { drawPicture } from './picture-render.js'
+import { SAVED_APP_STATE, openSceneSession, pickSavedAppState } from './scene-sync.js'
 import { libraryAdapter, onLibraryStored } from './library-storage.js'
 import { canSaveFiles } from './unity-file-access.js'
 
 const EXTERNAL_LINK = /^(https?|mailto):/i
-/** Set by image.html: the document is an .excalidraw.svg or .excalidraw.png picture. */
-const IMAGE = document.documentElement.dataset.document === 'image'
 
 /** Host APIs beyond the document. Read once Unity's hello has arrived, which can change them. */
 function readFeatures() {
@@ -115,7 +109,7 @@ function PersistedLibrary({ api }) {
   return null
 }
 
-function App({ doc, picture, onApi }) {
+function App({ doc }) {
   const theme = useTheme()
   // Read once: the session started after Unity's hello brought the locale and host methods.
   const [language] = useState(pickLanguage)
@@ -155,8 +149,7 @@ function App({ doc, picture, onApi }) {
     const version = appState.isLoading ? shown.current : sceneVersion(elements, appState, files)
     // Why: Excalidraw normalizes a scene as it loads; that is not an edit, so it only sets the mark.
     if (shown.current !== undefined && version !== shown.current) {
-      doc.change(editedScene(doc.value, { elements, appState: pickSavedAppState(appState), files }))
-      picture?.schedule()
+      doc.change({ elements, appState: pickSavedAppState(appState), files, source: doc.value.source })
     }
     shown.current = version
   }
@@ -164,8 +157,8 @@ function App({ doc, picture, onApi }) {
   if (view.scene.error) {
     return (
       <div className="unity-excalidraw-message" role="alert">
-        Cannot display this file as an Excalidraw drawing: {view.scene.error}.
-        {view.scene.format === 'json' && ' Switch to Source to fix it.'}
+        Cannot display this file as an Excalidraw drawing: {view.scene.error}. Switch to Source to
+        fix it.
       </div>
     )
   }
@@ -178,7 +171,6 @@ function App({ doc, picture, onApi }) {
         excalidrawAPI={(next) => {
           apiRef.current = next
           setApi(next)
-          onApi(next)
         }}
         onChange={onChange}
         onLinkOpen={(element, event) => onLinkOpen(element, event, apiRef.current, features)}
@@ -214,20 +206,6 @@ function App({ doc, picture, onApi }) {
   )
 }
 
-let api = null
-// Before the session, so a save is timed from its start (see picture-sync.js).
-const picture = IMAGE
-  ? syncPicture({
-      render: drawPicture,
-      onError: (error) => {
-        console.error(error)
-        api?.setToast({ message: `Couldn't update the picture in this file: ${error.message}`, closable: true })
-      }
-    })
-  : null
 // Why after the session: it starts once Unity's hello brought the theme, so a dark Unity never shows
 // a light canvas.
-openSceneSession(serialize, { image: IMAGE, timing: picture?.timing }).then((doc) => {
-  picture?.attach(doc)
-  createRoot(document.getElementById('root')).render(<App doc={doc} picture={picture} onApi={(next) => (api = next)} />)
-})
+openSceneSession(serialize).then((doc) => createRoot(document.getElementById('root')).render(<App doc={doc} />))
