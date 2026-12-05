@@ -1,10 +1,3 @@
-# Unity Plugins
+# Nix Syntax
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
-
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
-
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+Highlights `.nix` files. The TextMate grammar is from [nix-community/vscode-nix-ide](https://github.com/nix-community/vscode-nix-ide), vendored from [Unity PR #9198](https://github.com/stablyai/orca/pull/9198) at commit `f43575f8487615d15a78216c5e67a0dd3716dd38`. Its MIT license is included.
