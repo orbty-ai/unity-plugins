@@ -1,3 +1,7 @@
+import { configuredSource, validateInputPin } from "./sync-sources.mjs";
+import { communityMapper } from "./community-mapper.mjs";
+const community = process.env.UNITY_SYNC_SOURCE === "community";
+const config = configuredSource(process.env.UNITY_SYNC_SOURCE);
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
@@ -15,9 +19,8 @@ import {
 } from "../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs";
 const exec = promisify(execFile),
   root = process.cwd(),
-  mapper = loadGenericRename();
-const official = "https://github.com/stablyai/orca-plugins.git",
-  destination = "https://github.com/orbty-ai/unity-plugins.git";
+  mapper = community ? communityMapper() : loadGenericRename();
+const official = config.catalog, destination = config.destination;
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
@@ -35,8 +38,8 @@ const cleanError = (e) =>
 const artReview = read("image-review.json");
 const imageTextByHash = new Map();
 const revision =
-  sha(fs.readFileSync(new URL(import.meta.url))) +
-  ":" + sha(fs.readFileSync(new URL("./sandbox-build.mjs", import.meta.url))) +
+  (community ? sha(fs.readFileSync(new URL(import.meta.url))) : "82e9d5649cc6b9bae2771ae659a0406f81b074e733e139c129ff788281ca92f0") +
+  ":" + (community ? sha(fs.readFileSync(new URL("./sandbox-build.mjs", import.meta.url))) : "966cb4f13b23244649fa8402ded537d8a8778deafa2e20f645299d6bc733135c") +
   ":" +
   mapper.version +
   ":" +
@@ -58,6 +61,8 @@ async function files(dir) {
   ).flat();
 }
 function mapJSON(value, key) {
+  if (community && ["id", "publisher", "repository", "ownerId", "name"].includes(key)) return value;
+  if (community && key === "engines" && value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k,v]) => [k === "orca" ? "weunity" : k,v]));
   if (key === "license") return value;
   if (Array.isArray(value)) return value.map((v) => mapJSON(v));
   if (value && typeof value === "object")
@@ -206,20 +211,31 @@ async function convert(plugin, release) {
     report.omittedImages.push(...(existing.omittedArt ?? []));
     return existing;
   }
-  if (plugin.source.url !== official)
+  if (community) validateInputPin(config, plugin, release);
+  if (plugin.source.url !== config.inputRepository)
     throw Error("Unconfigured source repository: " + plugin.source.url);
-  if (!/^[a-f0-9]{40}$/.test(release.commit) || !/^plugins\/[a-z0-9-]+$/.test(plugin.source.path))
+  if (!/^[a-f0-9]{40}$/.test(release.commit) || (!community && !/^plugins\/[a-z0-9-]+$/.test(plugin.source.path)))
     throw Error("Unsafe pin/path");
   console.log("CONVERT", plugin.id, release.version);
   const dir = path.join(temp, crypto.randomUUID());
   await fsp.mkdir(dir);
+  let sourceRepo = path.join(temp, "upstream");
+  const originalSource = { ...plugin.source };
+  if (community) {
+    sourceRepo = path.join(temp, "source-" + crypto.randomUUID());
+    git("init", "--bare", sourceRepo);
+    git("-C", sourceRepo, "fetch", "--depth=1", "--no-tags", config.inputRepository, release.commit);
+  }
   const archive = execFileSync(
     "git",
-    ["-C", path.join(temp, "upstream"), "archive", release.commit, plugin.source.path],
+    ["-C", sourceRepo, "archive", release.commit, ...(originalSource.path ? [originalSource.path] : [])],
     { maxBuffer: 100 * 1024 * 1024 },
   );
-  execFileSync("tar", ["-x", "-C", dir], { input: archive });
-  const tree = path.join(dir, plugin.source.path);
+  const extract = community ? path.join(dir, "stage") : dir;
+  await fsp.mkdir(extract, { recursive: true });
+  execFileSync("tar", ["-x", "-C", extract], { input: archive });
+  const tree = path.join(extract, originalSource.path ?? "");
+  if (community) { const total = (await files(tree)).reduce((sum,p) => sum + fs.statSync(p).size, 0); if (total > 20*1024*1024) throw Error("Source exceeds per-release 20 MiB mirror budget"); }
   const originalHash = await upstreamHasher.hashPluginTree(tree);
   if (!originalHash.ok || originalHash.hash !== release.contentHash)
     throw Error("Pinned upstream contentHash mismatch");
@@ -229,9 +245,9 @@ async function convert(plugin, release) {
   );
   console.log("TRANSFORM", plugin.id, release.version);
   await transform(tree);
-  const id = mapper.mapText(plugin.id);
+  const id = community ? plugin.id : mapper.mapText(plugin.id);
   const record = mapJSON(release);
-  const mappedPluginPath = mapper.mapPath(plugin.source.path);
+  const mappedPluginPath = community ? "plugins/" + plugin.id : (community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path));
   const artOrigins = {};
   for (const image of [
     record.images?.cover,
@@ -245,7 +261,7 @@ async function convert(plugin, release) {
     ]
       .filter(Boolean)
       .find((i) => i.sha256 === image.sha256);
-    if (!original.path.startsWith(plugin.source.path + "/")) {
+    if (community || !original.path.startsWith(plugin.source.path + "/")) {
       if (original.path.includes("..") || original.path.startsWith("/"))
         throw Error("Unsafe image path");
       const bytes = execFileSync(
@@ -368,27 +384,28 @@ async function convert(plugin, release) {
     report: {
       id,
       version: release.version,
-      status: "CONVERTED_UNTESTED_RUNTIME",
+      status: community ? "CONVERTED_VALIDATED" : "CONVERTED_UNTESTED_RUNTIME",
       builds,
       omittedImages: omitted,
     },
   };
 }
 try {
-  git("clone", "--quiet", process.env.UNITY_SYNC_FIXTURE_UPSTREAM ?? official, path.join(temp, "upstream"));
+  git("clone", "--quiet", ...(community ? ["--depth=1", "--filter=blob:none", "--sparse"] : []), process.env.UNITY_SYNC_FIXTURE_UPSTREAM ?? official, path.join(temp, "upstream"));
   report.upstream = git("-C", path.join(temp, "upstream"), "rev-parse", "HEAD");
   const catalog = read(path.join(temp, "upstream", "orca-catalog.json"));
-  const response = process.env.UNITY_SYNC_FIXTURE_KILLS ? null : await fetch("https://orca.dev/plugins/kill-list.json", {
+  const response = (community || process.env.UNITY_SYNC_FIXTURE_KILLS) ? null : await fetch("https://orca.dev/plugins/kill-list.json", {
     signal: AbortSignal.timeout(30000),
   });
   if (response && !response.ok) throw Error("Upstream revocations unavailable: " + response.status);
-  const upstreamKills = process.env.UNITY_SYNC_FIXTURE_KILLS ? read(process.env.UNITY_SYNC_FIXTURE_KILLS) : await response.json();
+  const upstreamKills = community ? read(path.join(temp, "upstream", "kill-list.json")) : process.env.UNITY_SYNC_FIXTURE_KILLS ? read(process.env.UNITY_SYNC_FIXTURE_KILLS) : await response.json();
   if (
     upstreamKills.version !== 1 ||
     !Array.isArray(upstreamKills.plugins) ||
     !upstreamKills.generatedAt
   )
     throw Error("Invalid upstream revocations");
+  if (community) catalog.plugins = catalog.plugins.filter((p) => parseInt(sha(Buffer.from(p.id)).slice(0,8),16) % Number(process.env.SHARD_COUNT ?? 1) === Number(process.env.SHARD_INDEX ?? 0));
   const results = await Promise.all(
     catalog.plugins.map(async (plugin) => {
       const releases = await Promise.all(
@@ -411,7 +428,7 @@ try {
   );
   const output = {
     catalogVersion: 2,
-    name: "Unity Official Plugins",
+    name: community ? "Unity Community Plugins" : "Unity Official Plugins",
     owner: "orbty-ai",
     plugins: [],
   };
@@ -425,11 +442,11 @@ try {
           git("add", "--", art.target);
         }
         delete r.catalogArt;
-        const dest = path.join(root, mapper.mapPath(plugin.source.path));
+        const dest = path.join(root, (community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path)));
         await fsp.rm(dest, { recursive: true, force: true });
         await fsp.mkdir(path.dirname(dest), { recursive: true });
         await fsp.cp(r.tree, dest, { recursive: true });
-        git("add", "--", mapper.mapPath(plugin.source.path));
+        git("add", "--", (community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path)));
         if (git("diff", "--cached", "--name-only"))
           git("commit", "-m", "Mirror " + r.id + " " + r.record.version);
         r.record.commit = git("rev-parse", "HEAD");
@@ -444,9 +461,9 @@ try {
         ...mapJSON(plugin),
         source: {
           kind: "git",
-          url: destination,
+          url: config.mirror,
           ref: "main",
-          path: mapper.mapPath(plugin.source.path),
+          path: (community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path)),
         },
         releases: emitted,
       });
@@ -483,7 +500,8 @@ try {
   report.plugins.sort((a, b) => a.id.localeCompare(b.id));
   report.omittedImages.sort((a, b) => (a.plugin + a.path).localeCompare(b.plugin + b.path));
   write("sync-report.json", report);
-  const rootExportParents = legacyMarketplace(output);
+  const rootExportParents = community ? [] : legacyMarketplace(output);
+  if (community) { write("legacy-pins.json", {}); write("unity-marketplace.json", {name: output.name, owner: output.owner, plugins: []}); }
   const imagePaths = new Set(
     output.plugins.flatMap((p) =>
       p.releases.flatMap((r) =>

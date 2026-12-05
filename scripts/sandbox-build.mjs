@@ -13,6 +13,7 @@ export async function runBuild(root, command, args, options) {
   try { return await exec('docker', [
     'run', '--name', name, '--rm', '--init', '--read-only', '--cap-drop=ALL',
     '--security-opt=no-new-privileges', '--pids-limit=512',
+    ...(process.env.UNITY_SYNC_SOURCE === 'community' && !(command === 'npm' && args[0] === 'ci') ? ['--network=none'] : []),
     '--user', `${process.getuid()}:${process.getgid()}`,
     '--tmpfs', '/tmp:rw,nosuid,nodev', '--env', 'HOME=/tmp',
     '--mount', `type=bind,source=${root},target=/plugin`,
