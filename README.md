@@ -1,5 +1,17 @@
-# Unity Plugins
+# VS Code Default Themes for Unity
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
+- VS Code Dark+ (dark)
+- VS Code Dark Modern (dark)
+- VS Code Light+ (light)
+- VS Code Light Modern (light)
 
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Choose a theme under Settings → Appearance.
+
+## Attribution
+
+Converted from the VS Code color theme [Default Themes](https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults) with `tools/import-vscode-theme` in
+[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
+
+Visual Studio Code is a trademark of Microsoft Corporation. This port is unofficial and not
+endorsed by Microsoft. VS Code's terminal colors are not part of these themes, so Unity's default
+terminal colors apply.
