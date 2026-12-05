@@ -1,10 +1,3 @@
-# Unity Plugins
+# Taxi Timesheets Syntax
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
-
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
-
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+Highlights [Taxi](https://github.com/sephii/taxi) timesheet files (`.tks`): project aliases, durations, descriptions and comments. The TextMate grammar is from the MIT-licensed [LeBenLeBen/taxi-syntax-highlighting](https://github.com/LeBenLeBen/taxi-syntax-highlighting) at commit `3df8cbceec3c917b4930946e4f0ba73939906882`, unchanged. Its license is in `syntaxes/taxi-LICENSE.txt`.
