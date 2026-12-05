@@ -442,6 +442,36 @@
       "omittedImages": []
     },
     {
+      "id": "orbty-ai.unity-image-markup",
+      "version": "2.0.1-unity.1",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": [],
+      "patches": [
+        "image-markup-toolbar-no-reflow"
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-image-markup",
+      "version": "2.0.2-unity.1",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": [],
+      "patches": [
+        "image-markup-toolbar-no-reflow"
+      ]
+    },
+    {
       "id": "orbty-ai.unity-jsp",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
@@ -869,6 +899,21 @@
     },
     {
       "id": "orbty-ai.unity-sqlite-browser",
+      "version": "2.0.1-unity.2",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": [],
+      "patches": [
+        "sqlite-browser-narrow-layout"
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-sqlite-browser",
       "version": "2.0.2-unity.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [
@@ -878,6 +923,21 @@
         }
       ],
       "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-sqlite-browser",
+      "version": "2.0.2-unity.2",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": [],
+      "patches": [
+        "sqlite-browser-narrow-layout"
+      ]
     },
     {
       "id": "orbty-ai.unity-systemd",
