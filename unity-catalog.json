@@ -398,8 +398,8 @@
       "releases": [
         {
           "version": "2.0.1",
-          "commit": "112bdbc355352993898fb65809bf285ba51bf6e5",
-          "contentHash": "e1f6b4262c806e43b276c49ef08ca9a65e03db50e92ef14e01547a59b2e98bca",
+          "commit": "4506aae5ea1df72193b665876eed2ce5e34ac82d",
+          "contentHash": "be5aa2396aabcc3a21a7850706ebfe8e77a23e583496a0b5d18d4e14b1bb8c2e",
           "execution": "declarative",
           "minimumUnity": "1.4.245",
           "name": "Multipass VM Recipes",
@@ -417,14 +417,22 @@
               "width": 1600,
               "height": 1000
             },
-            "screenshots": []
+            "screenshots": [
+              {
+                "path": "assets/7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45.png",
+                "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
+                "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
           },
           "license": "MIT"
         },
         {
           "version": "2.0.0",
-          "commit": "e31fefd726fa98279f3ba7db32a17fa7e4f19e36",
-          "contentHash": "24af6b4cbff45696620bd64f0dfd46518178c3b9e464dd1562a60425ea567c51",
+          "commit": "c59fe814b9d254d1085f92d4061618c7f414be48",
+          "contentHash": "c90c5f47c3939d0924b040ce1c3a1e0f4fff0ca71c7e091707008551dd4e1d0c",
           "execution": "declarative",
           "minimumUnity": "1.4.245",
           "types": [
@@ -446,7 +454,15 @@
               "width": 1600,
               "height": 1000
             },
-            "screenshots": []
+            "screenshots": [
+              {
+                "path": "assets/7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45.png",
+                "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
+                "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
           }
         }
       ]
@@ -2365,8 +2381,8 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
-          "contentHash": "35b79b71e3f41a0262986e345f91763c4dd4f3463c2970cfe09e61d4c8eb4715",
+          "commit": "1a9f7619cd57536ef171716f29a5c705e1e24415",
+          "contentHash": "e26013c1e63b036d5852b8b374f859fd8fa7623439602012380bfbe000bc0197",
           "execution": "data",
           "minimumUnity": "1.4.245",
           "name": "Taxi Timesheets Syntax",
@@ -2381,7 +2397,15 @@
             "tks"
           ],
           "license": "MIT",
-          "images": {}
+          "images": {
+            "cover": {
+              "path": "assets/9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4.png",
+              "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions.",
+              "sha256": "9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4",
+              "width": 1600,
+              "height": 1000
+            }
+          }
         }
       ]
     },
@@ -2401,8 +2425,8 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
-          "contentHash": "a2f1c27d1c92f60a728712fc48676cb34b4bdf43cd6b6dcce55bf261938d5687",
+          "commit": "1da488bcbcbff91f24aa32efec8d008d22ca4e2c",
+          "contentHash": "e9154465630d7afe9737bd7807f27b025941f1d769d3283089d463c1766e0da0",
           "execution": "data",
           "minimumUnity": "1.4.245",
           "name": "HTTP Request Files",
@@ -2422,7 +2446,15 @@
             "rest"
           ],
           "license": "MIT",
-          "images": {}
+          "images": {
+            "cover": {
+              "path": "assets/8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33.png",
+              "alt": "Unity editor highlighting a neutral HTTP request to a local sample server.",
+              "sha256": "8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33",
+              "width": 1600,
+              "height": 1000
+            }
+          }
         }
       ]
     },
@@ -3212,8 +3244,8 @@
         },
         {
           "version": "1.0.0",
-          "commit": "0225086495395a977208859c01c87762c30e64d8",
-          "contentHash": "d499ef6928ef2916b2b12f255065ee6afb54909e3583bf3a3682c1490a8749f7",
+          "commit": "e726cb6f7bd3448c9763cefbadd7e36baacd15dd",
+          "contentHash": "fce8bfcecad039d599c9a0afd38b8b7a0e194b28a98bf2a7befaddffd665ef06",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.245",
           "name": "SQLite Browser",
@@ -3238,7 +3270,22 @@
           ],
           "license": "MIT",
           "images": {
-            "screenshots": []
+            "cover": {
+              "path": "assets/735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71.png",
+              "alt": "SQLite Browser in Unity displaying three invented measurements from a read-only sample database.",
+              "sha256": "735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46.png",
+                "alt": "SQLite Browser in Unity filtering the sample measurements table to the alpha row.",
+                "sha256": "5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
           }
         }
       ]

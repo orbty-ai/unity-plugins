@@ -105,5 +105,8 @@
   "ecdd2a82fe013cbef0105ac5ebef1c32ef2b55ce:plugins/github-vscode-theme": "f890e85af48b3fddfb6d2bcfcea19dfb85cb505f",
   "cd1314538fc27793f88a8d414d03c10b2181e0d1:plugins/ayu-theme": "e4750ba2f2bd409b3144dad639999cf1b8e7ec5a",
   "06dda875e7c599e4fc62c9083b168491da2e6e47:plugins/night-owl-theme": "69414acaf5de5327fd560b452630844d1f7cfcf0",
-  "44bb3e54e885f196496f58917509c87c1df45bb9:plugins/vscode-default-themes": "4f3f767d37f4dbca98ec5ab38d0f9ff68e4228f8"
+  "44bb3e54e885f196496f58917509c87c1df45bb9:plugins/vscode-default-themes": "4f3f767d37f4dbca98ec5ab38d0f9ff68e4228f8",
+  "4506aae5ea1df72193b665876eed2ce5e34ac82d:plugins/multipass-recipes": "c0e50cd0a1c694b495763e5899ee30a00fb51bb0",
+  "1a9f7619cd57536ef171716f29a5c705e1e24415:plugins/taxi": "294eba1765a7d5ffa865f9131eca151a76231b8b",
+  "1da488bcbcbff91f24aa32efec8d008d22ca4e2c:plugins/http": "2d88160b1e2e0647ea1d9ea94e6e190431c34fca"
 }

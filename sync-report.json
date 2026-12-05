@@ -233,9 +233,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/f9cb212c983d4ebc5a3a62e8290b11c1f105048616c2ed8258e0b749f060bc90.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-image-markup",
@@ -367,18 +365,14 @@
       "version": "2.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/session.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-multipass-recipes",
       "version": "2.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/session.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-night-owl-theme",
@@ -618,10 +612,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/c724bb03167fb308b71e40e24da08d0451d368a6f73679f67fc16a1614aa798d.png",
-        "catalog-images/d67d50ea182604fed2673c5faf856ae8c30a143bc5659ba74f061644bf65d4cf.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-systemd",
@@ -635,9 +626,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-tokyo-night-theme",
@@ -677,16 +666,6 @@
   ],
   "omittedImages": [
     {
-      "plugin": "orbty-ai.unity-http",
-      "path": "assets/orca-http/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-multipass-recipes",
-      "path": "plugins/multipass-recipes/images/session.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
       "plugin": "orbty-ai.unity-runner",
       "path": "assets/orca-runner/cover.png",
       "shows": "Upstream Orca Runner whale mascot screenshot; awaiting Unity art"
@@ -695,21 +674,6 @@
       "plugin": "orbty-ai.unity-runner",
       "path": "assets/orca-runner/orca-run-cover.png",
       "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-sqlite-browser",
-      "path": "assets/orca-sqlite-browser/filter.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-sqlite-browser",
-      "path": "assets/orca-sqlite-browser/tracks.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-taxi",
-      "path": "assets/orca-taxi/cover.png",
-      "shows": "Screenshot contains orca_plugins project text"
     }
   ],
   "upstream": "1329848789e35eb24ccf1dc946cc360da0dac465"
