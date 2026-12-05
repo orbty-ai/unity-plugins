@@ -20,6 +20,16 @@ import {
 const exec = promisify(execFile),
   root = process.cwd(),
   mapper = community ? communityMapper() : loadGenericRename();
+// Bound conversion staging resources; test runner concurrency is unchanged.
+let activeConversions = 0;
+const conversionQueue = [];
+async function scheduledConvert(plugin, release) {
+  if (!community) return convert(plugin, release);
+  if (activeConversions >= 4) await new Promise(resolve => conversionQueue.push(resolve));
+  activeConversions++;
+  try { return await convert(plugin, release); }
+  finally { activeConversions--; conversionQueue.shift()?.(); }
+}
 const official = config.catalog, destination = config.destination;
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -61,7 +71,8 @@ async function files(dir) {
   ).flat();
 }
 function mapJSON(value, key) {
-  if (community && ["id", "publisher", "repository", "ownerId", "name"].includes(key)) return value;
+  if (community && ["id", "publisher", "repository", "ownerId", "name", "author", "authors", "maintainers", "homepage", "bugs", "funding"].includes(key)) return value;
+  if (community && ['description', 'alt'].includes(key) && typeof value === 'string') return mapper.mapText(value).replace(/\bOrca\b/g, 'Unity');
   if (community && key === "engines" && value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k,v]) => [k === "orca" ? "weunity" : k,v]));
   if (key === "license") return value;
   if (Array.isArray(value)) return value.map((v) => mapJSON(v));
@@ -417,7 +428,7 @@ try {
       const releases = await Promise.all(
         plugin.releases.map(async (release) => {
           try {
-            return await convert(plugin, release);
+            return await scheduledConvert(plugin, release);
           } catch (e) {
             report.plugins.push({
               id: plugin.id,

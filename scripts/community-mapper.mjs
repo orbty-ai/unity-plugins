@@ -1,3 +1,4 @@
+import {segments} from '../vendor/scripts/unity/upstream-sync/port/generic-rename-lexer.mjs';
 // Replace exact host contracts only. Never globally rename third-party names.
 export function communityMapper() {
   const mapText = text => text
@@ -12,9 +13,13 @@ export function communityMapper() {
   return {
     version: 'community-contracts-1', mapText,
     mapPath: p => p.replace(/(^|\/)orca-plugin\.json$/, '$1unity-plugin.json'),
-    mapBytes: (_p, bytes) => {
+    mapBytes: (p, bytes) => {
       if (bytes.includes(0)) return { bytes };
-      return { bytes: Buffer.from(mapText(bytes.toString('utf8'))) };
+      let text=mapText(bytes.toString('utf8'));
+      // The parameter name and protocol object key are host identifiers, not
+      // third-party strings. Preserve literals, comments and module identities.
+      if (/\.(?:[cm]?[jt]sx?)$/.test(p)) text=segments(text).map(s=>s.kind==='code' ? s.text.replace(/\borca\b/g,'weunity') : s.text).join('');
+      return { bytes: Buffer.from(text) };
     },
     residuals: text => ({ found: /\b(?:window|globalThis)\.orca\b|\borca\/(?:host|testing)\b|\borca:\/\/|(?:spawn|exec|execFile)(?:Sync)?\s*\(\s*["']orca["']|\bORCA_(?:DIR|CLI_COMMAND|STATE_DIR)\b/.test(text)
       ? [{ word: 'Unconverted runtime API' }] : [] }),
