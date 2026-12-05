@@ -10,11 +10,14 @@ const catalog=JSON.parse(await fs.readFile('unity-catalog.json','utf8'));
 const baseline=JSON.parse(git('show','origin/main:unity-catalog.json'));
 if (process.env.REVIEW_REQUIRE_IDENTICAL === 'true') {
   const keys=c=>c.plugins.flatMap(p=>p.releases.map(r=>p.id+'@'+r.version)).sort();
-  assert.deepEqual(keys(catalog),keys(baseline),'A baseline plugin/release was dropped or unexpectedly added');
+  const expected=keys(baseline); if(!expected.includes('orbty-ai.unity-runner@1.2.4'))expected.push('orbty-ai.unity-runner@1.2.4');
+  assert.deepEqual(keys(catalog),expected.sort(),'A baseline plugin/release was dropped or unexpectedly added');
 }
+const derived=JSON.parse(await fs.readFile('derived-runner-release.json','utf8'));
+const assetReplacements=JSON.parse(await fs.readFile('plugin-asset-replacements.json','utf8'));
 const provenance=Object.values(JSON.parse(await fs.readFile('provenance.json','utf8')).releases);
 const replacements=JSON.parse(await fs.readFile('art-replacements.json','utf8'));
-const artHashes=new Set(Object.values(replacements).map(x=>x.sha256));
+const artHashes=new Set(Object.values(replacements).flatMap(x=>[x.sha256,x.catalogOverride?.sha256].filter(Boolean)));
 const baselineReplacements=JSON.parse(git('show','origin/main:art-replacements.json'));
 const artPlugins=new Set(Object.entries(replacements).filter(([hash,entry])=>JSON.stringify(entry)!==JSON.stringify(baselineReplacements[hash])).map(([,entry])=>entry.plugin));
 const artwork=JSON.parse(await fs.readFile('image-review.json','utf8'));
@@ -24,7 +27,7 @@ try {
   git('clone','--quiet','https://github.com/stablyai/orca-plugins.git',path.join(temp,'upstream'));
   for(const plugin of catalog.plugins) {
     assert.ok(plugin.id.startsWith('orbty-ai.unity-'));
-    if(!artPlugins.has(plugin.id)) assert.deepEqual(plugin,baseline.plugins.find(x=>x.id===plugin.id),'Non-art catalog entry changed: '+plugin.id);
+    if(!artPlugins.has(plugin.id) && plugin.id!==derived.plugin) assert.deepEqual(plugin,baseline.plugins.find(x=>x.id===plugin.id),'Non-art catalog entry changed: '+plugin.id);
     for(const release of plugin.releases) {
       for(const image of [release.images?.cover,release.images?.icon,...(release.images?.screenshots??[])].filter(Boolean)) {
         const bytes=await fs.readFile(image.path);
@@ -35,23 +38,30 @@ try {
       const p=provenance.find(p=>p.id===plugin.id && p.record.commit===release.commit && p.record.contentHash===release.contentHash);
       assert.ok(p,`Missing provenance ${plugin.id}@${release.version}`);
       const old=baseline.plugins.find(x=>x.id===plugin.id)?.releases.find(x=>x.version===release.version);
-      if(old?.contentHash!==release.contentHash) {
-        assert.ok(artPlugins.has(plugin.id),'Non-art plugin changed: '+plugin.id);
-        assert.ok(old,'Unexpected new release');
-        const paths=git('diff','--name-only',old.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
+      if(old) {
+        assert.equal(release.contentHash,old.contentHash,'Listed release body mutated');
+        assert.equal(release.commit,old.commit,'Listed release pin mutated');
+        const strip=({images,...rest})=>rest;
+        assert.deepEqual(strip(release),strip(old),'Listed release metadata mutated');
+      } else {
+        assert.equal(plugin.id,derived.plugin,'Unexpected new plugin release');
+        assert.equal(release.version,derived.version);
+        const base=baseline.plugins.find(x=>x.id===plugin.id).releases.find(x=>x.version===derived.sourceVersion);
+        const paths=git('diff','--name-only',base.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
         for(const changed of paths) {
-          if(changed===plugin.source.path+'/unity-plugin.json') {
-            const before=JSON.parse(git('show',old.commit+':'+changed)), after=JSON.parse(git('show',release.commit+':'+changed));
-            for(const m of [before,after]) for(const k of ['cover','icon','screenshots'])delete m[k];
-            assert.deepEqual(after,before,'Non-art manifest field changed: '+changed);
+          const rel=changed.slice(plugin.source.path.length+1);
+          if(rel==='unity-plugin.json') {
+            const before=JSON.parse(git('show',base.commit+':'+changed)),after=JSON.parse(git('show',release.commit+':'+changed));
+            assert.equal(after.version,derived.version);assert.equal(after.description,derived.description);
+            delete before.version;delete before.description;delete after.version;delete after.description;
+            assert.deepEqual(after,before);
           } else {
-            assert.ok(changed.endsWith('.png'),'Non-art file changed: '+changed);
-            const bytes=git('show',release.commit+':'+changed);
-            const hash=crypto.createHash('sha256').update(bytes).digest('hex');
-            assert.ok(Object.values(replacements).some(r=>r.plugin===plugin.id && r.sha256===hash),'Unreviewed art bytes: '+changed);
+            const bytes=git('show',release.commit+':'+changed),hash=crypto.createHash('sha256').update(bytes).digest('hex');
+            assert.ok(Object.entries(assetReplacements).some(([original,r])=>derived.assetHashes.includes(original) && r.plugin===plugin.id && r.target===rel && r.sha256===hash),'Unreviewed runtime file: '+changed);
           }
         }
-        changes.push({id:plugin.id,version:release.version,before:old.contentHash,after:release.contentHash,paths});
+        assert.deepEqual(paths.map(p=>p.slice(plugin.source.path.length+1)).sort(),['panel/index.html','src/game.js','unity-plugin.json']);
+        changes.push({id:plugin.id,version:release.version,before:base.contentHash,after:release.contentHash,paths});
       }
       const names=git('-C',path.join(temp,'upstream'),'ls-tree','-r','--name-only',p.upstream.commit,p.source.path).toString().trim().split('\n');
       for(const source of names.filter(n=>/(?:licen[cs]e|notice|copying|authors)/i.test(path.basename(n)))) {
@@ -69,5 +79,5 @@ try {
   const markup=path.resolve('plugins/image-markup');
   await runBuild(markup,'node',['--test','build/test/container.test.mjs'],{cwd:markup,maxBuffer:4*1024*1024});
   console.log(JSON.stringify({verified,contentChanges:changes,pngRoundTrip:'PASS'},null,2));
-  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>artPlugins.has(x.id)),'Only approved-art plugins may change');
+  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin),'Only approved-art plugins may change');
 } finally { await fs.rm(temp,{recursive:true,force:true}); }

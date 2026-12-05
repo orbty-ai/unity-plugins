@@ -1,0 +1,14 @@
+{
+  "2318d68506265d5ab0871fb3b048be8c07680eb033b5666b837689881b87481b": {
+    "plugin": "orbty-ai.unity-runner",
+    "target": "src/game.js",
+    "path": "art/orbty-ai.unity-runner/runtime-game.js",
+    "sha256": "cfa0280d9e69098d4738fc232ba9988dd3ab1e83ae74b6954cdd2fe6588fba9a"
+  },
+  "065dac0a78e9bae016106b49bac4d77a6a7f345210b7814fea61d5d7530cad62": {
+    "plugin": "orbty-ai.unity-runner",
+    "target": "panel/index.html",
+    "path": "art/orbty-ai.unity-runner/runtime-index.html",
+    "sha256": "e07b067b0e53e8b086af9723c137bc2abb2761cfd2de0f7e8f5e53f5d4f15b31"
+  }
+}

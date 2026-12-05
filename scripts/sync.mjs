@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { assetReplacement, catalogOverrides } from "./plugin-asset-replacements.mjs";
 import { applyReplacement } from "./art-replacements.mjs";
 import fsp from "node:fs/promises";
 import path from "node:path";
@@ -37,6 +38,8 @@ const cleanError = (e) =>
 const artReview = read("image-review.json");
 const imageTextByHash = new Map();
 const artReplacements = read("art-replacements.json");
+const assetReplacements = read("plugin-asset-replacements.json");
+const derivedRunner = read("derived-runner-release.json");
 const replacementHashes = new Set(Object.values(artReplacements).map(x => x.sha256));
 const revision =
   sha(fs.readFileSync(new URL(import.meta.url))) +
@@ -48,7 +51,10 @@ const revision =
   ":" +
   sha(fs.readFileSync("image-review.json")) + ":" +
   sha(fs.readFileSync("art-replacements.json")) + ":" +
-  sha(fs.readFileSync("scripts/art-replacements.mjs"));
+  sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
+  sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
+  sha(fs.readFileSync("derived-runner-release.json")) + ":" +
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs"));
 const legal = (p) => /(?:licen[cs]e|notice|copying|authors)/i.test(path.basename(p));
 async function files(dir) {
   return (
@@ -204,8 +210,9 @@ async function build(dir) {
   }
   return results;
 }
-async function convert(plugin, release) {
-  const key = [plugin.id, release.version, release.commit, release.contentHash, revision].join(":");
+async function convert(plugin, release, derived = null) {
+  const outputVersion = derived?.version ?? release.version;
+  const key = [plugin.id, outputVersion, release.commit, release.contentHash, revision].join(":");
   const existing = provenance.releases[key];
   if (existing) {
     report.plugins.push(existing.report);
@@ -234,9 +241,21 @@ async function convert(plugin, release) {
     (await files(tree)).filter(legal).map((p) => [mapper.mapPath(path.relative(tree, p)), fs.readFileSync(p)]),
   );
   console.log("TRANSFORM", plugin.id, release.version);
+  const originalFiles = new Map((await files(tree)).map(p => [mapper.mapPath(path.relative(tree,p)), sha(fs.readFileSync(p))]));
   await transform(tree);
+  if(derived) {
+    const applied=[];
+    for(const [target,originalHash] of originalFiles) {
+      const bytes=assetReplacement({originalHash,plugin:derived.plugin,target,replacements:assetReplacements,root});
+      if(bytes) { await fsp.writeFile(path.join(tree,target),bytes); applied.push(originalHash); }
+    }
+    if(!isDeepStrictEqual(applied.sort(), [...derived.assetHashes].sort())) throw Error('Derived runtime assets missing or changed; owner review required');
+    const file=path.join(tree,'unity-plugin.json'), manifest=read(file);
+    manifest.version=derived.version; manifest.description=derived.description; write(file,manifest);
+  }
   const id = mapper.mapText(plugin.id);
   const record = mapJSON(release);
+  if(derived) record.version=derived.version;
   const mappedPluginPath = mapper.mapPath(plugin.source.path);
   const artOrigins = {};
   for (const image of [
@@ -402,7 +421,7 @@ async function convert(plugin, release) {
     },
     report: {
       id,
-      version: release.version,
+      version: outputVersion,
       status: "CONVERTED_UNTESTED_RUNTIME",
       builds,
       omittedImages: omitted,
@@ -426,6 +445,22 @@ try {
     throw Error("Invalid upstream revocations");
   const results = await Promise.all(
     catalog.plugins.map(async (plugin) => {
+      const isRunner = mapper.mapText(plugin.id)===derivedRunner.plugin;
+      const frozen = currentCatalog.plugins.find(p=>p.id===derivedRunner.plugin);
+      const preserve = record => {
+        const p=Object.values(previous.releases).find(p=>p.id===derivedRunner.plugin && p.record.version===record.version && p.record.commit===record.commit && p.record.contentHash===record.contentHash);
+        if(!p)throw Error('Missing immutable Runner provenance');
+        const r=structuredClone(p); delete r.tree; delete r.catalogArt; r.record=structuredClone(record); report.plugins.push(r.report); return r;
+      };
+      if(isRunner && frozen) {
+        const releases=frozen.releases.map(preserve);
+        const source=plugin.releases.find(r=>r.version===derivedRunner.sourceVersion && r.commit===derivedRunner.sourceCommit && r.contentHash===derivedRunner.sourceContentHash);
+        if(!source)throw Error('Pinned Runner base unavailable');
+        if(!releases.some(r=>r.record.version===derivedRunner.version)) releases.unshift(await convert(plugin,source,derivedRunner));
+        for(const release of plugin.releases) if(!frozen.releases.some(r=>r.version===release.version))
+          report.plugins.push({id:plugin.id,version:release.version,status:'SKIPPED',reason:'New Runner source requires exact-hash mascot review and a new version'});
+        return {plugin,releases};
+      }
       const releases = await Promise.all(
         plugin.releases.map(async (release) => {
           try {
@@ -489,6 +524,21 @@ try {
         provenance.releases[r.key] = r;
         report.plugins.push(r.report);
       }
+      const overlays=catalogOverrides(r.record,r.id,artReplacements,root);
+      if(r.id===derivedRunner.plugin && r.record.version===derivedRunner.version && Object.keys(derivedRunner.catalogImages).length) {
+        r.record.images=structuredClone(derivedRunner.catalogImages);
+        for(const image of [r.record.images.cover,...(r.record.images.screenshots??[])].filter(Boolean)) {
+          const entry=Object.values(artReplacements).find(e=>e.plugin===r.id && e.catalogOnly && e.sha256===image.sha256);
+          if(!entry)throw Error('Unreviewed Runner catalog image');
+          const bytes=fs.readFileSync(entry.path);
+          if(sha(bytes)!==image.sha256)throw Error('Runner catalog image hash mismatch');
+          overlays.push({local:entry.path,target:image.path});
+        }
+      }
+      for(const art of overlays) {
+        await fsp.mkdir(path.dirname(art.target),{recursive:true}); await fsp.copyFile(art.local,art.target); git('add','--',art.target);
+      }
+      if(provenance.releases[r.key]) provenance.releases[r.key].record=structuredClone(r.record);
       emitted.push(r.record);
     }
     if (emitted.length)
