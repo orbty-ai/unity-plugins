@@ -1,5 +1,10 @@
 # Unity Plugins
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
+Official Unity plugin mirror, synchronized daily from pinned upstream releases.
 
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
+- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
+- `kill-list.json`: converted upstream revocations.
+- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+
+See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.

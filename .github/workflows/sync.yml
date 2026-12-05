@@ -1,0 +1,46 @@
+name: Mirror official plugins
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: plugin-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Configure commits
+        run: |
+          git config user.name 'Unity Plugin Sync'
+          git config user.email 'unity-plugin-sync@users.noreply.github.com'
+      - name: Verify generated contracts
+        run: node scripts/check-vendor.mjs
+      - name: Convert pinned releases
+        run: node scripts/sync.mjs
+      - name: Validate published pins with real Unity installer
+        run: node scripts/validate.mjs
+      - name: Summary
+        if: always()
+        run: |
+          if test -f sync-report.json; then
+            printf '\n\x60\x60\x60json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat sync-report.json >> "$GITHUB_STEP_SUMMARY"
+            printf '\n\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Publish validated catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main
