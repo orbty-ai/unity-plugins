@@ -5,12 +5,16 @@ on:
     - cron: "23 6 * * *"
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: Validate without publishing
+        type: boolean
+        default: true
       validation_id:
         description: Optional identifier for this manual validation run
         required: false
         type: string
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: plugin-sync
   cancel-in-progress: false
@@ -18,11 +22,11 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
@@ -32,6 +36,8 @@ jobs:
           git config user.email 'unity-plugin-sync@users.noreply.github.com'
       - name: Verify generated contracts
         run: node scripts/check-vendor.mjs
+      - name: Prove build sandbox
+        run: node --test scripts/sandbox-build.test.mjs
       - name: Convert pinned releases
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer
@@ -44,9 +50,35 @@ jobs:
             cat sync-report.json >> "$GITHUB_STEP_SUMMARY"
             printf '\n\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Export validated history
+        run: git bundle create /tmp/catalog.bundle HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: validated-catalog
+          path: /tmp/catalog.bundle
+          retention-days: 3
+  publish:
+    needs: sync
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.dry_run == false)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: validated-catalog
+          path: /tmp/catalog-artifact
+      # Consume Git objects only; never checkout or execute artifact code.
       - name: Publish validated catalog
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git bundle verify /tmp/catalog-artifact/catalog.bundle
+          git fetch /tmp/catalog-artifact/catalog.bundle HEAD
+          git merge-base --is-ancestor HEAD FETCH_HEAD
           gh auth setup-git
-          git push origin HEAD:main
+          git push origin FETCH_HEAD:main

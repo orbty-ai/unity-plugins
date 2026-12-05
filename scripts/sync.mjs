@@ -5,6 +5,7 @@ import os from "node:os";
 import crypto from "node:crypto";
 import { execFileSync, execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { runBuild } from "./sandbox-build.mjs";
 import c from "../vendor/contracts.cjs";
 import { legacyMarketplace } from "./legacy-marketplace.mjs";
 import upstreamHasher from "../vendor/upstream-hash.cjs";
@@ -149,17 +150,17 @@ async function build(dir) {
     try {
       if (!fs.existsSync(path.join(cwd, "package-lock.json")))
         throw Error("No npm lockfile; reproducible install unavailable");
-      await exec("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
+      await runBuild(dir, "npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
         cwd,
         maxBuffer: 8 * 1024 * 1024,
       });
-      await exec("npm", ["run", "build"], { cwd, maxBuffer: 16 * 1024 * 1024 });
+      await runBuild(dir, "npm", ["run", "build"], { cwd, maxBuffer: 16 * 1024 * 1024 });
       const built = new Map(
         (await files(dir))
           .filter((p) => !p.includes("/node_modules/"))
           .map((p) => [path.relative(dir, p), sha(fs.readFileSync(p))]),
       );
-      await exec("npm", ["run", "build"], { cwd, maxBuffer: 16 * 1024 * 1024 });
+      await runBuild(dir, "npm", ["run", "build"], { cwd, maxBuffer: 16 * 1024 * 1024 });
       for (const [rel, hash] of built)
         if (sha(fs.readFileSync(path.join(dir, rel))) !== hash)
           throw Error("Build is not reproducible: " + rel);
@@ -177,9 +178,9 @@ async function build(dir) {
     }
   }
   if (!packages.length && fs.existsSync(path.join(dir, "scripts/build.mjs"))) {
-    await exec(process.execPath, ["scripts/build.mjs"], { cwd: dir, maxBuffer: 4 * 1024 * 1024 });
+    await runBuild(dir, "node", ["scripts/build.mjs"], { cwd: dir, maxBuffer: 4 * 1024 * 1024 });
     const before = await c.hash.hashPluginTree(dir);
-    await exec(process.execPath, ["scripts/build.mjs"], { cwd: dir, maxBuffer: 4 * 1024 * 1024 });
+    await runBuild(dir, "node", ["scripts/build.mjs"], { cwd: dir, maxBuffer: 4 * 1024 * 1024 });
     const after = await c.hash.hashPluginTree(dir);
     if (!before.ok || !after.ok || before.hash !== after.hash)
       throw Error("Standalone build not reproducible");
