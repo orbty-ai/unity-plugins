@@ -26,5 +26,14 @@
     ]
   },
   "capabilities": [],
-  "screenshots": []
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Gleam syntax preview in the Unity editor with a neutral sample file."
+  },
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Gleam syntax preview in the Unity editor with a neutral sample file."
+    }
+  ]
 }
