@@ -70,8 +70,7 @@ export function reduceSelection(selection, action, grid) {
     case 'sheetStart':
       return place(0, 0)
     case 'sheetEnd':
-      // The last used cell, as Excel's Ctrl+End; an editable grid runs past it.
-      return place(Math.max(0, (grid.usedRows ?? grid.rowCount) - 1), Math.max(0, (grid.usedColumns ?? grid.columnCount) - 1))
+      return place(lastRow, lastColumn)
     case 'cell':
       return place(action.r, action.c)
     case 'row': {
