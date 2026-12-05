@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-matlab",
+  "publisher": "orbty-ai",
+  "name": "MATLAB Syntax",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Syntax highlighting, comment toggling and bracket matching for MATLAB .m files.",
+  "license": "MIT AND BSD-2-Clause",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/matlab",
+  "engines": {
+    "weunity": ">=1.4.246"
+  },
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "matlab",
+        "title": "MATLAB",
+        "scopeName": "source.matlab",
+        "path": "syntaxes/matlab.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".m"
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "A MATLAB function with an arguments block, loops, comments and a format string highlighted"
+  }
+}
