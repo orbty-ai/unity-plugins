@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-solarized-terminal",
+  "publisher": "orbty-ai",
+  "name": "Solarized Terminal",
+  "version": "2.0.0",
+  "execution": "data",
+  "description": "Solarized Dark terminal colors packaged for Unity.",
+  "license": "MIT",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/solarized-terminal",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "contributes": {
+    "terminalThemes": [
+      {
+        "id": "solarized-dark",
+        "title": "Solarized Dark",
+        "path": "terminal/solarized-dark.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "screenshots": [
+    {
+      "path": "images/palette.png",
+      "alt": "The 16 Solarized Dark terminal colours",
+      "caption": "Palette"
+    }
+  ]
+}
