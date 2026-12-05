@@ -2,6 +2,7 @@ import {bundlePlugins,captureBundle} from "./bundle-components.mjs";
 import {writeArtNotice} from "./art-notice.mjs";
 import {applyNotices} from "./mirror-notices.mjs";
 import {mirrorVersion} from "./mirror-version.mjs";
+import {applySourcePatches, loadPatches, patchesFor, verifyPatchedOutputs} from "./plugin-patches.mjs";
 import fs from "node:fs";
 import {isLegal, legalSnapshot, verifyLegal} from "./legal-integrity.mjs";
 import { assetReplacement, catalogOverrides } from "./plugin-asset-replacements.mjs";
@@ -46,6 +47,7 @@ const artReplacements = read("art-replacements.json");
 const assetReplacements = read("plugin-asset-replacements.json");
 const derivedRunner = read("derived-runner-release.json");
 const bundleAudits=new Map();
+const pluginPatches=loadPatches(read("plugin-patches.json"));
 const noticeTable=read("added-notices.json");
 for(const entry of Object.values(noticeTable))if(sha(fs.readFileSync(entry.path))!==entry.sha256)throw Error("Notice table bytes changed");
 const allocatedVersions=new Map(currentCatalog.plugins.map(p=>[p.id,new Set(p.releases.map(r=>r.version))]));
@@ -63,7 +65,7 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"))+":"+sha(fs.readFileSync("plugin-patches.json"))+":"+sha(fs.readFileSync("scripts/plugin-patches.mjs"));
 const legal = isLegal;
 async function files(dir) {
   return (
@@ -359,10 +361,15 @@ async function convert(plugin, release, derived = null) {
     write(manifestFile, manifest);
   }
   const omitted = await removeArt(tree, id, declaredArt, artOrigins);
+  // Reviewed mirror-side source patches (plugin-patches.json): all or nothing, before the rebuild.
+  const patchPlan=patchesFor(pluginPatches,id,release.version);
+  const patchRecords=applySourcePatches(tree,patchPlan.apply);
+  if(patchRecords.length)console.log("PATCHED", plugin.id, release.version, patchRecords.map(r=>r.id).join(","));
   console.log("BUILD", plugin.id, release.version);
   const builds = await build(tree);
   console.log("BUILT", plugin.id, release.version);
-  const noticeResult=applyNotices(tree,path.basename(plugin.source.path),await files(tree),noticeTable,root);
+  verifyPatchedOutputs(tree,patchPlan.apply,patchRecords);
+  const noticeResult=applyNotices(tree,path.basename(plugin.source.path),await files(tree),noticeTable,root,patchPlan.apply.map(p=>p.notice));
   if(bundlePlugins.has(path.basename(plugin.source.path))) {
     let audit=bundleAudits.get(tree);
     if(!audit) {const lock=(await files(tree)).find(p=>path.basename(p)==="package-lock.json");audit=lock?captureBundle(path.dirname(lock),tree):{schemaVersion:1,status:"UNCLEAR",gap:"No lockfile or original build linkage evidence",components:[],candidates:[],additional:[]};}
@@ -416,7 +423,7 @@ async function convert(plugin, release, derived = null) {
     if(!reused) {
       const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
       const version=mirrorVersion(release.version,used); used.add(version);
-      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json")),mappingVersion:mapper.version,renameRevisionsHash:sha(fs.readFileSync("rename-revisions.json"))};
+      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json")),mappingVersion:mapper.version,renameRevisionsHash:sha(fs.readFileSync("rename-revisions.json")),...(patchRecords.length?{patches:patchRecords.map(r=>({id:r.id,hash:r.hash}))}:{})};
       manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
       hashed=await c.hash.hashPluginTree(tree);
     }
@@ -480,6 +487,9 @@ async function convert(plugin, release, derived = null) {
     legalSnapshot: legalEvidence,
     addedNotices: noticeResult.added,
     mirrorRevision,
+    // Differs from upstream beyond the rename: the reviewed patches by id and hash, with file hashes.
+    ...(patchRecords.length?{patches:patchRecords}:{}),
+    ...(patchPlan.retired.length?{retiredPatches:patchPlan.retired.map(p=>p.id)}:{}),
     bundleStatus:fs.existsSync(path.join(tree,"bundle-components.json"))?read(path.join(tree,"bundle-components.json")):null,
     tree,
     id,
@@ -498,6 +508,8 @@ async function convert(plugin, release, derived = null) {
       status: "CONVERTED_UNTESTED_RUNTIME",
       builds,
       omittedImages: omitted,
+      ...(patchRecords.length?{patches:patchRecords.map(r=>r.id)}:{}),
+      ...(patchPlan.retired.length?{retiredPatches:patchPlan.retired.map(p=>p.id)}:{}),
     },
   };
 }
