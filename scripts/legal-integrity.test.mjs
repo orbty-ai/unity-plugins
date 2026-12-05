@@ -18,3 +18,15 @@ test('preserves notices including COPYRIGHT and refuses alterations, omissions a
   assert.throws(()=>verifyLegal(snapshot,entries,'MIT',{'UNITY_ADDITIONAL_LICENSES.txt':digest(notice)}),/altered or dropped/);
   verifyLegal(snapshot,entries,'MIT');
 });
+
+test("independent review: added notice mutations and arbitrary allowlist paths",()=>{
+ const entries=[["LICENSE",Buffer.from("upstream unchanged")]];
+ const snap=legalSnapshot(entries,"MIT"), good=Buffer.from("author attribution");
+ const name="UNITY_ADDITIONAL_LICENSES.txt", additions={[name]:digest(good)};
+ verifyLegal(snap,[...entries,[name,good]],"MIT",additions);
+ assert.throws(()=>verifyLegal(snap,[...entries,[name,Buffer.from("changed")]],"MIT",additions),/altered or dropped/);
+ assert.throws(()=>verifyLegal(snap,entries,"MIT",additions),/altered or dropped/);
+ for(const bad of ["evil.js","nested/UNITY_ADDITIONAL_LICENSES.txt","../NOTICE","NOTICE"])
+  assert.throws(()=>verifyLegal(snap,[...entries,[bad,good]],"MIT",{[bad]:digest(good)}),/Unrecognized mirror notice/);
+ verifyLegal(snap,[...entries,[name,good]],"MIT",additions);
+});
