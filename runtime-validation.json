@@ -2,33 +2,306 @@
   "productCommit": "8857c71d2cfa2b2304e9f97a6e9674911e23e3f2",
   "results": [
     {
+      "id": "orbty-ai.unity-ayu-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-catppuccin-theme",
+      "version": "1.0.0",
+      "commit": "ed35e938de2851f16f03b7f156024eb3768f9432",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-docx",
+      "version": "2.0.1",
+      "commit": "58eeb800a539558c5aca48f2e136a6fe05d35451",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-dracula-theme",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-dusk-ember",
+      "version": "1.1.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-erlang",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.5.0",
+      "commit": "b7339afe4574c95357a2075566c7f4adecf94448",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-github-light-theme",
+      "version": "1.0.2",
+      "commit": "a3ac663083fb933fdcb70861eae6d753cccb0081",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-github-vscode-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-gleam",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-godot",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-gruvbox-theme",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-haskell",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-http",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
       "id": "orbty-ai.unity-image-markup",
       "version": "2.0.1",
-      "commit": "7e55487954f44caf599faffbcc2c0a87ccac0364",
-      "status": "CONVERTED_VALIDATED",
-      "evidence": "real installer, immutable hash, PluginService discovery/consent/activation, PNG/JPEG container round-trip tests"
+      "commit": "6b2579170b4aca43be08314a174262ec1e81af35",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration, PNG/JPEG container round-trip tests"
     },
     {
       "id": "orbty-ai.unity-jsp",
       "version": "1.0.0",
-      "commit": "ab3c293571de302819ad8c791e92b15ede58c8b3",
-      "status": "CONVERTED_VALIDATED",
-      "evidence": "real installer, immutable hash, PluginService discovery/consent/activation"
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-julia",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-latex",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-material-icons",
+      "version": "1.2.0",
+      "commit": "556ef3d7d866c9a29c9d0bf8718ee4252b77991e",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-matlab",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
     },
     {
       "id": "orbty-ai.unity-midnight-theme",
       "version": "2.1.1",
-      "commit": "3063be661d96aabc70e39454298f326c5bf75b23",
-      "status": "CONVERTED_VALIDATED",
-      "evidence": "real installer, immutable hash, PluginService discovery/consent/activation"
+      "commit": "17a5242802a79fe66e22172777ff2514b2a71a66",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-minimal-icons",
+      "version": "2.1.0",
+      "commit": "1b94907eb4012f5bf3cd63b58dd24d3d11adfb53",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-multipass-recipes",
+      "version": "2.0.1",
+      "commit": "112bdbc355352993898fb65809bf285ba51bf6e5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-night-owl-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-nix",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-nord-theme",
+      "version": "2.1.0",
+      "commit": "17a5242802a79fe66e22172777ff2514b2a71a66",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-ocaml",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-oled-theme",
+      "version": "1.1.1",
+      "commit": "17a5242802a79fe66e22172777ff2514b2a71a66",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-one-dark-pro-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-prisma",
+      "version": "1.0.0",
+      "commit": "36471c470aa1c2082d4f128fdf695e436c3e46fe",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-qml",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-rose-pine-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-runner",
+      "version": "1.2.3",
+      "commit": "e4751589493559be6131add922d6bcdcd6659983",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-solarized-light-theme",
+      "version": "1.0.1",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-solarized-terminal",
+      "version": "2.0.0",
+      "commit": "765016d852f37377ead364479e56df1e47f00f4e",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-spreadsheet",
+      "version": "2.0.2",
+      "commit": "72ef1e8557c52b790624c9bca4efe9b2f2cf4206",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
     },
     {
       "id": "orbty-ai.unity-sqlite-browser",
       "version": "2.0.1",
-      "commit": "970575de606ec6e88b3bd41418f8252b75005228",
-      "status": "CONVERTED_VALIDATED",
-      "evidence": "real installer, immutable hash, PluginService discovery/consent/activation"
+      "commit": "e6fa056d360fb5d0571bd930a680c380b1ffb218",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-systemd",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-taxi",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-tokyo-night-theme",
+      "version": "1.0.0",
+      "commit": "0225086495395a977208859c01c87762c30e64d8",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-vcl",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-vhdl",
+      "version": "1.0.0",
+      "commit": "fc971b3750efd3e68eec43d7c9e50a79c5c286c5",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
+    },
+    {
+      "id": "orbty-ai.unity-vscode-default-themes",
+      "version": "1.0.1",
+      "commit": "68abbae6d483900625138da663d4695d3ac3b93d",
+      "status": "SERVICE_APPROVED",
+      "evidence": "real installer, immutable hash, PluginService discovery/consent/contribution registration"
     }
   ],
-  "limits": "No owner profile or Electron app launched. Service activation tested; desktop frame rendering and user interactions are not covered."
+  "limits": "No owner profile or Electron app launched. Service discovery, consent and contribution registration tested; desktop frame rendering and user interactions are not covered."
 }

@@ -8,7 +8,8 @@ import { promisify } from "node:util";
 import c from "../vendor/contracts.cjs";
 const exec = promisify(execFile);
 const product = path.resolve(process.argv[2] ?? "../unity-plugin-sync");
-const require = createRequire(path.join(product, "package.json"));
+const toolchain = path.resolve(process.argv[3] ?? product);
+const require = createRequire(path.join(toolchain, "package.json"));
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), "unity-plugin-activation-"));
 const catalog = JSON.parse(await fs.readFile("unity-catalog.json", "utf8"));
 const results = [];
@@ -16,6 +17,7 @@ try {
   require("esbuild").buildSync({
     entryPoints: [path.join(product, "src/main/plugins/plugin-service.ts")],
     bundle: true,
+    nodePaths: [path.join(toolchain, "node_modules")],
     platform: "node",
     format: "cjs",
     outfile: path.join(temp, "service.cjs"),
@@ -24,8 +26,8 @@ try {
   });
   const { PluginService } = require(path.join(temp, "service.cjs"));
   await Promise.all(
-    ["midnight-theme", "jsp", "sqlite-browser", "image-markup"].map(async (suffix) => {
-      const entry = catalog.plugins.find((p) => p.id === "orbty-ai.unity-" + suffix);
+    catalog.plugins.map(async (entry) => {
+      const suffix = entry.id.replace("orbty-ai.unity-", "");
       assert.ok(entry, "Missing required sample " + suffix);
       const release = entry.releases[0],
         base = path.join(temp, suffix);
@@ -83,9 +85,9 @@ try {
           id: entry.id,
           version: release.version,
           commit: release.commit,
-          status: "CONVERTED_VALIDATED",
+          status: "SERVICE_APPROVED",
           evidence:
-            "real installer, immutable hash, PluginService discovery/consent/activation" +
+            "real installer, immutable hash, PluginService discovery/consent/contribution registration" +
             (suffix === "image-markup" ? ", PNG/JPEG container round-trip tests" : ""),
         });
       } finally {
@@ -103,13 +105,13 @@ try {
         }).trim(),
         results,
         limits:
-          "No owner profile or Electron app launched. Service activation tested; desktop frame rendering and user interactions are not covered.",
+          "No owner profile or Electron app launched. Service discovery, consent and contribution registration tested; desktop frame rendering and user interactions are not covered.",
       },
       null,
       2,
     ) + "\n",
   );
-  console.log("Real installation and activation passed: " + results.length);
+  console.log("Real installation and service approval passed: " + results.length);
 } finally {
   await fs.rm(temp, { recursive: true, force: true });
 }
