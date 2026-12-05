@@ -108,5 +108,6 @@
   "44bb3e54e885f196496f58917509c87c1df45bb9:plugins/vscode-default-themes": "4f3f767d37f4dbca98ec5ab38d0f9ff68e4228f8",
   "4506aae5ea1df72193b665876eed2ce5e34ac82d:plugins/multipass-recipes": "c0e50cd0a1c694b495763e5899ee30a00fb51bb0",
   "1a9f7619cd57536ef171716f29a5c705e1e24415:plugins/taxi": "294eba1765a7d5ffa865f9131eca151a76231b8b",
-  "1da488bcbcbff91f24aa32efec8d008d22ca4e2c:plugins/http": "2d88160b1e2e0647ea1d9ea94e6e190431c34fca"
+  "1da488bcbcbff91f24aa32efec8d008d22ca4e2c:plugins/http": "2d88160b1e2e0647ea1d9ea94e6e190431c34fca",
+  "424a9fea7c1128f3101b151bc7b81defd513e3c0:plugins/unity-runner": "0072f3e9dc64e2db0747302ee29bda045ca43814"
 }
