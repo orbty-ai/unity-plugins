@@ -1,3 +1,5 @@
+import {bundlePlugins,captureBundle} from "./bundle-components.mjs";
+import {writeArtNotice} from "./art-notice.mjs";
 import {applyNotices} from "./mirror-notices.mjs";
 import {mirrorVersion} from "./mirror-version.mjs";
 import fs from "node:fs";
@@ -43,7 +45,9 @@ const imageTextByHash = new Map();
 const artReplacements = read("art-replacements.json");
 const assetReplacements = read("plugin-asset-replacements.json");
 const derivedRunner = read("derived-runner-release.json");
+const bundleAudits=new Map();
 const noticeTable=read("added-notices.json");
+for(const entry of Object.values(noticeTable))if(sha(fs.readFileSync(entry.path))!==entry.sha256)throw Error("Notice table bytes changed");
 const allocatedVersions=new Map(currentCatalog.plugins.map(p=>[p.id,new Set(p.releases.map(r=>r.version))]));
 const replacementHashes = new Set(Object.values(artReplacements).map(x => x.sha256));
 const revision =
@@ -59,7 +63,7 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"));
 const legal = isLegal;
 async function files(dir) {
   return (
@@ -171,7 +175,13 @@ async function build(dir) {
     const legalBytes = new Map(
       (await files(dir)).filter(legal).map((p) => [path.relative(dir, p), fs.readFileSync(p)]),
     );
+    let instrumented=null;
     try {
+      const script=path.join(cwd,"build.mjs");
+      if(bundlePlugins.has(path.basename(dir)) && fs.existsSync(script)) {
+        const original=fs.readFileSync(script,"utf8");
+        if(/const result = await build/.test(original)) {instrumented={script,original};fs.appendFileSync(script,"\nwriteFileSync(path.join(HERE, \".unity-bundle-meta.json\"), JSON.stringify(result.metafile));\n");}
+      }
       if (!fs.existsSync(path.join(cwd, "package-lock.json")))
         throw Error("No npm lockfile; reproducible install unavailable");
       await runBuild(dir, "npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
@@ -190,10 +200,14 @@ async function build(dir) {
       for (const [rel, hash] of built)
         if (sha(fs.readFileSync(path.join(dir, rel))) !== hash)
           throw Error("Build is not reproducible: " + rel);
+      if(bundlePlugins.has(path.basename(dir)))bundleAudits.set(dir,captureBundle(cwd,dir,legalBytes.get("THIRD_PARTY_NOTICES.txt")?.toString()??""));
+      if(instrumented)fs.writeFileSync(instrumented.script,instrumented.original);
+      await fsp.rm(path.join(cwd,".unity-bundle-meta.json"),{force:true});
       await fsp.rm(path.join(cwd, "node_modules"), { recursive: true, force: true });
       for (const [rel, bytes] of legalBytes) await fsp.writeFile(path.join(dir, rel), bytes);
       results.push({ path: path.relative(dir, cwd), mode: "REBUILT_REPRODUCIBLE" });
     } catch (e) {
+      bundleAudits.delete(dir);
       if (e.fatalSandboxCleanup) throw e;
       await fsp.rm(dir, { recursive: true, force: true });
       await fsp.cp(backup, dir, { recursive: true });
@@ -339,6 +353,15 @@ async function convert(plugin, release, derived = null) {
   const builds = await build(tree);
   console.log("BUILT", plugin.id, release.version);
   const noticeResult=applyNotices(tree,path.basename(plugin.source.path),await files(tree),noticeTable,root);
+  if(bundlePlugins.has(path.basename(plugin.source.path))) {
+    let audit=bundleAudits.get(tree);
+    if(!audit) {const lock=(await files(tree)).find(p=>path.basename(p)==="package-lock.json");audit=lock?captureBundle(path.dirname(lock),tree):{schemaVersion:1,status:"UNCLEAR",gap:"No lockfile or original build linkage evidence",components:[],candidates:[],additional:[]};}
+    const extra=audit.additional.join("\n\n---\n\n");delete audit.additional;
+    audit.shippedFiles=(await files(tree)).filter(p=>/\.(html|wasm|woff2?|js|css)$/.test(p)&&!p.includes("/build/")).map(p=>({path:path.relative(tree,p),sha256:sha(fs.readFileSync(p))}));
+    if(extra) {const name="UNITY_ADDITIONAL_LICENSES.txt";if(fs.existsSync(path.join(tree,name)))throw Error("Additional licence collision");fs.writeFileSync(path.join(tree,name),extra);noticeResult.added[name]=sha(Buffer.from(extra));}
+    audit.upstream={version:release.version,commit:release.commit,contentHash:release.contentHash};
+    write(path.join(tree,"bundle-components.json"),audit);
+  }
   const manifest = read(path.join(tree, "unity-plugin.json"));
   verifyLegal(legalEvidence,await Promise.all((await files(tree)).filter(legal).map(async p=>[path.relative(tree,p),await fsp.readFile(p)])),manifest.license,noticeResult.added);
   if (JSON.stringify(manifest.license) !== JSON.stringify(originalLicense))
@@ -350,7 +373,7 @@ async function convert(plugin, release, derived = null) {
   // Unknown product-shaped residues fail closed, while legal bytes and third-party identities stay intact.
   for (const file of await files(tree)) {
     const rel = path.relative(tree, file);
-    if (legal(rel)) continue;
+    if (legal(rel) || rel==="bundle-components.json") continue;
     const text = textOf(rel, await fsp.readFile(file));
     if (text !== null) {
       const found = mapper.residuals(text, rel).found;
@@ -436,6 +459,7 @@ async function convert(plugin, release, derived = null) {
     legalSnapshot: legalEvidence,
     addedNotices: noticeResult.added,
     mirrorRevision,
+    bundleStatus:fs.existsSync(path.join(tree,"bundle-components.json"))?read(path.join(tree,"bundle-components.json")):null,
     tree,
     id,
     record,
@@ -636,6 +660,12 @@ try {
       if (!imagePaths.has(file.replaceAll("\\", "/"))) await fsp.unlink(file);
     git("add", "--", "assets");
   }
+  const scope="This license applies only to original orbty-ai contributions. Mirrored plugins, third-party components and artwork remain subject to their respective licenses and copyright notices. No ownership of third-party material is claimed.";
+  const rootLicense=fs.readFileSync("LICENSE","utf8");if(!rootLicense.startsWith(scope))fs.writeFileSync("LICENSE",scope+"\n\n"+rootLicense);
+  write("licence-status.json",{releases:output.plugins.flatMap(plugin=>plugin.releases.map(release=>{const p=Object.values(provenance.releases).find(p=>p.id===plugin.id&&p.record.version===release.version&&p.record.commit===release.commit);return {plugin:plugin.id,version:release.version,commit:release.commit,status:p?.bundleStatus?.status??(bundlePlugins.has(path.basename(plugin.source.path))?"UNCLEAR_LEGACY_PIN":"NOT_APPLICABLE"),gap:p?.bundleStatus?.gap??(bundlePlugins.has(path.basename(plugin.source.path))?"Immutable legacy release predates bundle inventory":null)};}))});
+  git("add","LICENSE","licence-status.json");
+  writeArtNotice(output,provenance,artReplacements,derivedRunner);
+  git("add","art/NOTICE.md");
   git(
     "add",
     "legacy-pins.json",

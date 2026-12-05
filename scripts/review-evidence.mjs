@@ -53,6 +53,12 @@ try {
         for(const name of paths) {
           const rel=name.slice(plugin.source.path.length+1);
           assert.ok(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices,'Unjustified revision path: '+rel);
+          if(rel==='unity-plugin.json' || rel.endsWith('.tmLanguage.json')) {
+            const before=JSON.parse(git('show',base.commit+':'+name)),after=JSON.parse(git('show',release.commit+':'+name));
+            if(rel==='unity-plugin.json'){assert.equal(after.version,release.version);delete before.version;delete after.version;}
+            else {const stem=path.basename(rel,'.tmLanguage.json');assert.equal(after.comment,[before.comment,`Modified from the upstream grammar; see the adjacent ${stem}-LICENSE.txt for the source revision and description of changes.`].filter(Boolean).join('\n'));delete before.comment;delete after.comment;}
+            assert.deepEqual(after,before,'Non-notice semantic change: '+rel);
+          }
         }
         changes.push({id:plugin.id,version:release.version,paths,reason:'mirror notices'});
       } else {
