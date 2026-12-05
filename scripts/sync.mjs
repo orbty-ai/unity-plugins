@@ -371,6 +371,8 @@ async function convert(plugin, release, derived = null) {
   console.log("BUILD", plugin.id, release.version);
   const builds = await build(tree);
   console.log("BUILT", plugin.id, release.version);
+  if (patchRecords.length && (!builds.length || builds.some(b => b.mode !== "REBUILT_REPRODUCIBLE")))
+    throw Error("PATCH_NOT_REBUILT: patched release requires successful reproducible builds");
   verifyPatchedOutputs(tree,patchPlan.apply,patchRecords);
   const noticeResult=applyNotices(tree,path.basename(plugin.source.path),await files(tree),noticeTable,root,patchPlan.apply.map(p=>p.notice));
   if(bundlePlugins.has(path.basename(plugin.source.path))) {

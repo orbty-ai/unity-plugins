@@ -91,3 +91,15 @@ test("the review gate explains a revision file only by recorded renames and patc
   assert.equal(explainRevisionFile(before, Buffer.concat([after, Buffer.from(" ")]), "out/index.html", renames, [p]), null);
   assert.equal(explainRevisionFile(before, after, "other.html", renames, [p]), null);
 });
+
+test("patch definitions cannot omit outputs or target legal files and symlinks", () => {
+  for (const file of ["LICENSE", "NOTICE.txt", "../outside", "/tmp/outside"]) {
+    assert.throws(() => loadPatches({patches:[patch({edits:[{file,find:"a",replace:"b"}]})]}), /unsafe/);
+  }
+  assert.throws(() => loadPatches({patches:[patch({outputs:[]})]}), /needs outputs/);
+  const outside = tree({"a.css":".x { display: none; }"});
+  const dir = tree({});
+  fs.symlinkSync(outside, path.join(dir, "src"));
+  assert.throws(() => applySourcePatches(dir,[patch()]), /symlink/);
+  assert.equal(fs.readFileSync(path.join(outside,"a.css"),"utf8"),".x { display: none; }");
+});

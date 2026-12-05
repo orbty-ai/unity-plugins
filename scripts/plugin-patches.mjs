@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { isLegal } from "./legal-integrity.mjs";
 
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const count = (text, needle) => text.split(needle).length - 1;
@@ -34,8 +35,9 @@ export function loadPatches(spec) {
       if (typeof p[key] !== "string" || !p[key]) throw Error(`Patch ${p.id} needs ${key}`);
     compareSourceVersions(p.fromVersion, p.fromVersion);
     if (!Array.isArray(p.edits) || !p.edits.length) throw Error(`Patch ${p.id} needs edits`);
+    if (!Array.isArray(p.outputs) || !p.outputs.length) throw Error(`Patch ${p.id} needs outputs`);
     for (const e of [...p.edits, ...(p.outputs ?? [])]) {
-      if (!e.file || e.file.includes("..") || path.isAbsolute(e.file)) throw Error(`Patch ${p.id}: unsafe file ${e.file}`);
+      if (!e.file || e.file.includes("..") || e.file.includes("\\") || path.isAbsolute(e.file) || isLegal(e.file)) throw Error(`Patch ${p.id}: unsafe file ${e.file}`);
       if (typeof e.find !== "string" || !e.find || typeof e.replace !== "string" || e.find === e.replace)
         throw Error(`Patch ${p.id}: ${e.file} needs distinct find/replace`);
     }
@@ -60,13 +62,25 @@ export function patchesFor(patches, pluginId, version) {
 
 export class PatchError extends Error {}
 
+function safeTarget(tree, rel) {
+  if (path.isAbsolute(rel) || rel.includes("..") || rel.includes("\\") || isLegal(rel))
+    throw new PatchError(`PATCH_DRIFTED unsafe target: ${rel}`);
+  let current = tree;
+  for (const component of rel.split("/")) {
+    current = path.join(current, component);
+    if (fs.existsSync(current) && fs.lstatSync(current).isSymbolicLink())
+      throw new PatchError(`PATCH_DRIFTED symlink target: ${rel}`);
+  }
+  return current;
+}
+
 /** Applies every edit, all or nothing; returns per-file hashes for provenance. */
 export function applySourcePatches(tree, patches) {
   const planned = new Map(), records = [];
   for (const p of patches) {
     const edits = [];
     for (const e of p.edits) {
-      const file = path.join(tree, e.file);
+      const file = safeTarget(tree, e.file);
       const text = planned.get(file) ?? (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
       if (text === null) throw new PatchError(`PATCH_DRIFTED ${p.id}: ${e.file} is missing`);
       // Upstream already shipping the patched form (or a declared sign of its own fix) is reported, never
@@ -91,7 +105,7 @@ export function verifyPatchedOutputs(tree, patches, records) {
     const record = records.find((r) => r.id === p.id);
     record.outputs = [];
     for (const o of p.outputs ?? []) {
-      const file = path.join(tree, o.file);
+      const file = safeTarget(tree, o.file);
       const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
       // The original form is gone (or, for an insertion, is the one anchor inside the patched form).
       if (count(text, o.replace) !== 1 || count(text, o.find) !== (o.replace.includes(o.find) ? 1 : 0))
