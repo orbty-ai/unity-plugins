@@ -40,7 +40,7 @@ jobs:
         run: node --test scripts/sandbox-build.test.mjs
       - name: Exercise sync fixtures
         if: inputs.dry_run == true
-        run: node --test scripts/sync-fixture.test.mjs
+        run: node --test --test-timeout=120000 scripts/sync-fixture.test.mjs
       - name: Convert pinned releases
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer

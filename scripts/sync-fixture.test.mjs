@@ -6,7 +6,7 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import hasher from '../vendor/upstream-hash.cjs';
 const root = process.cwd();
-const git = (cwd, ...args) => execFileSync('git', args, {cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const git = (cwd, ...args) => (console.error("FIXTURE_GIT", args[0]), execFileSync('git', args, {cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim());
 const read = async p => JSON.parse(await fs.readFile(p,'utf8'));
 const write = (p,v) => fs.writeFile(p, JSON.stringify(v,null,2)+'\n');
 test('new plugin, release, failure isolation, revocation and idempotence', async () => {
@@ -46,7 +46,7 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     await write(path.join(upstream,'orca-catalog.json'),{...catalog,plugins:[plugin,broken,corrupt]});
     git(upstream,'add','.');git(upstream,'commit','-qm','fixture catalog');
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
-    const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills},maxBuffer:8*1024*1024});
+    const run=()=> (console.error("FIXTURE_SYNC"),execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills},maxBuffer:8*1024*1024,stdio:"inherit"}));
     run();
     const output=await read(path.join(mirror,'unity-catalog.json'));
     assert.equal(output.plugins.length,1);assert.equal(output.plugins[0].releases.length,2);

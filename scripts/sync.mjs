@@ -203,6 +203,7 @@ async function convert(plugin, release) {
     throw Error("Unconfigured source repository: " + plugin.source.url);
   if (!/^[a-f0-9]{40}$/.test(release.commit) || !/^plugins\/[a-z0-9-]+$/.test(plugin.source.path))
     throw Error("Unsafe pin/path");
+  console.log("CONVERT", plugin.id, release.version);
   const dir = path.join(temp, crypto.randomUUID());
   await fsp.mkdir(dir);
   const archive = execFileSync(
@@ -219,6 +220,7 @@ async function convert(plugin, release) {
   const originalLegal = new Map(
     (await files(tree)).filter(legal).map((p) => [mapper.mapPath(path.relative(tree, p)), fs.readFileSync(p)]),
   );
+  console.log("TRANSFORM", plugin.id, release.version);
   await transform(tree);
   const id = mapper.mapText(plugin.id);
   const record = mapJSON(release);
@@ -257,8 +259,11 @@ async function convert(plugin, release) {
       .filter(Boolean)
       .map((i) => i.path.slice(mappedPluginPath.length + 1)),
   );
+  console.log("ART", plugin.id, release.version);
   const omitted = await removeArt(tree, id, declaredArt, artOrigins);
+  console.log("BUILD", plugin.id, release.version);
   const builds = await build(tree);
+  console.log("BUILT", plugin.id, release.version);
   const manifest = read(path.join(tree, "unity-plugin.json"));
   if (JSON.stringify(manifest.license) !== JSON.stringify(originalLicense))
     throw Error("Build changed manifest license");
