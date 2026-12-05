@@ -420,7 +420,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "c45d17929d9cb0a5ff46f41176ec518dee526b72"
+        "ref": "2076b8c7a83f104155bc6f46b34a0c4c61a5a2ca"
       }
     },
     {
@@ -472,7 +472,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "f12b715ac5d1ad8ac01c758af1acd9f2fd1756be"
+        "ref": "bee1a6d7dadaa859fd55e6cbd0a725a2ad528709"
       }
     },
     {

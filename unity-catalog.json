@@ -3686,9 +3686,9 @@
       ],
       "releases": [
         {
-          "version": "2.0.1",
-          "commit": "6b2579170b4aca43be08314a174262ec1e81af35",
-          "contentHash": "9b8800ef1e96341da5a8edc40a9b45403ada4d7212b31defd1588891c64b7dd1",
+          "version": "2.0.2-unity.1",
+          "commit": "313aca3a10e7e9a5b94746a6bd0b0cf47a1a4c0e",
+          "contentHash": "086199a943c034d2f509fd1427989ed5cbda36b47e12eb7d06718a4aafd182d4",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
           "name": "Image Markup",
@@ -3729,9 +3729,9 @@
           "license": "MIT"
         },
         {
-          "version": "2.0.0",
-          "commit": "78f63bad8618f07f047bf286ec150e65408c9fe8",
-          "contentHash": "241ff7aaa55f4a643008c17ac462baebd571823a0fddbcbf34b477e84d275b55",
+          "version": "2.0.1-unity.1",
+          "commit": "5ec50089d4a8a7f2215f1f0ff4b89892180f2fd4",
+          "contentHash": "fcc8423d27c2bcd661cedd546397112460cb96b2a50b7cb9ee515385f8a20c40",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
           "changelog": "Saving runs on Unity's document session: Unity owns the unsaved state and the save, and markup Unity had not received when the file changed outside (say, an agent replacing the screenshot) is moved onto the new image instead of dropped. New Highlighter, Step number and Redact tools; redactions are removed from the saved file, original included. Export saves a copy as a new PNG. Needs Unity 1.4.248.",
@@ -3847,6 +3847,93 @@
             "bmp",
             "avif"
           ],
+          "license": "MIT"
+        },
+        {
+          "version": "2.0.1",
+          "commit": "6b2579170b4aca43be08314a174262ec1e81af35",
+          "contentHash": "9b8800ef1e96341da5a8edc40a9b45403ada4d7212b31defd1588891c64b7dd1",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "2.0.0",
+          "commit": "78f63bad8618f07f047bf286ec150e65408c9fe8",
+          "contentHash": "241ff7aaa55f4a643008c17ac462baebd571823a0fddbcbf34b477e84d275b55",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "changelog": "Saving runs on Unity's document session: Unity owns the unsaved state and the save, and markup Unity had not received when the file changed outside (say, an agent replacing the screenshot) is moved onto the new image instead of dropped. New Highlighter, Step number and Redact tools; redactions are removed from the saved file, original included. Export saves a copy as a new PNG. Needs Unity 1.4.248.",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
           "license": "MIT"
         }
       ]
@@ -4209,6 +4296,159 @@
       ],
       "releases": [
         {
+          "version": "2.0.2-unity.2",
+          "commit": "333d70b719fd423c3c28e4a4cea30cdfcdfd5edf",
+          "contentHash": "7201fda5b31b4f8a02234eb90e36cfe1db698bf5ad30e2936e4210b5732501a7",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "name": "SQLite Browser",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "SQLite",
+              "detail": ".db, .sqlite, .sqlite3, .db3"
+            }
+          ],
+          "fileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "editorFileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27.png",
+              "alt": "A music database in Unity: tracks sorted by length, filtered to lyrics with night, and the selected cell's full text below the grid",
+              "sha256": "b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba.png",
+                "alt": "A SQL query over the tracks table, its rows sorted by length and filtered by title, in a light theme",
+                "sha256": "7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3.png",
+                "alt": "The schema page listing the CREATE statement of every table, view, index and trigger",
+                "sha256": "d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "2.0.1-unity.2",
+          "commit": "d5287fa1d243e13c4feaae6f5d6a0b2f3141b0fc",
+          "contentHash": "76f30cbe32de7a0c39e8d7774779c40608f8970864d50a1ca9af507fb00a0b99",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "changelog": "SQL query console with results in the grid; sort, per-column filters and search for tables, views and query results; copy cells and rows; CSV export. Views show their rows. Still read-only. Needs Unity 1.4.248 and the desktop app; older Unity keeps 1.0.0.",
+          "name": "SQLite Browser",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "SQLite",
+              "detail": ".db, .sqlite, .sqlite3, .db3"
+            }
+          ],
+          "fileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "editorFileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27.png",
+              "alt": "A music database in Unity: tracks sorted by length, filtered to lyrics with night, and the selected cell's full text below the grid",
+              "sha256": "b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba.png",
+                "alt": "A SQL query over the tracks table, its rows sorted by length and filtered by title, in a light theme",
+                "sha256": "7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3.png",
+                "alt": "The schema page listing the CREATE statement of every table, view, index and trigger",
+                "sha256": "d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "1.0.1-unity.1",
+          "commit": "860b767ba0ba1f38273340ed6c325bc7b0a3dec5",
+          "contentHash": "dbc0ce7fa985eb1b3fe88a355b013bd8900c269bf817c27ad11c248daed84165",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "SQLite Browser",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "SQLite",
+              "detail": ".db, .sqlite, .sqlite3, .db3"
+            }
+          ],
+          "fileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "editorFileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb.png",
+              "alt": "SQLite Browser in Unity displaying a read-only sample database with 72 invented rows and nine columns.",
+              "sha256": "97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999.png",
+                "alt": "SQLite Browser in Unity filtering 72 invented measurements to 36 Ready rows, with nine sample columns.",
+                "sha256": "75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        },
+        {
           "version": "2.0.2-unity.1",
           "commit": "5961aabe02872e75313568ef6b9be119891fadbf",
           "contentHash": "0484918c7ad82116c02727e452eeb881d331e774422a075615658b0bbe607e4a",
@@ -4314,52 +4554,6 @@
             ]
           },
           "license": "MIT"
-        },
-        {
-          "version": "1.0.1-unity.1",
-          "commit": "860b767ba0ba1f38273340ed6c325bc7b0a3dec5",
-          "contentHash": "dbc0ce7fa985eb1b3fe88a355b013bd8900c269bf817c27ad11c248daed84165",
-          "execution": "sandboxed-ui",
-          "minimumUnity": "1.4.245",
-          "name": "SQLite Browser",
-          "contributes": [
-            {
-              "kind": "customEditors",
-              "name": "SQLite",
-              "detail": ".db, .sqlite, .sqlite3, .db3"
-            }
-          ],
-          "fileTypes": [
-            "db",
-            "sqlite",
-            "sqlite3",
-            "db3"
-          ],
-          "editorFileTypes": [
-            "db",
-            "sqlite",
-            "sqlite3",
-            "db3"
-          ],
-          "license": "MIT",
-          "images": {
-            "cover": {
-              "path": "assets/97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb.png",
-              "alt": "SQLite Browser in Unity displaying a read-only sample database with 72 invented rows and nine columns.",
-              "sha256": "97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "assets/75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999.png",
-                "alt": "SQLite Browser in Unity filtering 72 invented measurements to 36 Ready rows, with nine sample columns.",
-                "sha256": "75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999",
-                "width": 1600,
-                "height": 1000
-              }
-            ]
-          }
         },
         {
           "version": "2.0.1",

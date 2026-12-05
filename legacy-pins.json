@@ -117,5 +117,7 @@
   "2febf028ec89e2e3e78c78dbbc4e1ad2472f7212:plugins/gleam": "768df0dd6d3534b57ce198f0e147021956b7a0c1",
   "146cc45079be17ef77cd59237d5251fe7f42a0d4:plugins/erlang": "37f38fc9e04bb97e686b4dd094d1ba20ee049b5c",
   "8fc83718a5b4687ae5753429d277eccef36a7953:plugins/docx": "b32aad5c6b8f386d6375cb1e68dd82c1382dabe7",
-  "5961aabe02872e75313568ef6b9be119891fadbf:plugins/sqlite-browser": "f12b715ac5d1ad8ac01c758af1acd9f2fd1756be"
+  "5961aabe02872e75313568ef6b9be119891fadbf:plugins/sqlite-browser": "f12b715ac5d1ad8ac01c758af1acd9f2fd1756be",
+  "313aca3a10e7e9a5b94746a6bd0b0cf47a1a4c0e:plugins/image-markup": "2076b8c7a83f104155bc6f46b34a0c4c61a5a2ca",
+  "333d70b719fd423c3c28e4a4cea30cdfcdfd5edf:plugins/sqlite-browser": "bee1a6d7dadaa859fd55e6cbd0a725a2ad528709"
 }

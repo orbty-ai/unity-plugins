@@ -478,15 +478,15 @@
     },
     {
       "plugin": "orbty-ai.unity-image-markup",
-      "version": "2.0.1",
-      "commit": "6b2579170b4aca43be08314a174262ec1e81af35",
+      "version": "2.0.2-unity.1",
+      "commit": "313aca3a10e7e9a5b94746a6bd0b0cf47a1a4c0e",
       "status": "NOT_APPLICABLE",
       "gap": null
     },
     {
       "plugin": "orbty-ai.unity-image-markup",
-      "version": "2.0.0",
-      "commit": "78f63bad8618f07f047bf286ec150e65408c9fe8",
+      "version": "2.0.1-unity.1",
+      "commit": "5ec50089d4a8a7f2215f1f0ff4b89892180f2fd4",
       "status": "NOT_APPLICABLE",
       "gap": null
     },
@@ -501,6 +501,20 @@
       "plugin": "orbty-ai.unity-image-markup",
       "version": "1.0.0",
       "commit": "8a8f700462b8f5accea3658804b0176b6c602a0d",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-image-markup",
+      "version": "2.0.1",
+      "commit": "6b2579170b4aca43be08314a174262ec1e81af35",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-image-markup",
+      "version": "2.0.0",
+      "commit": "78f63bad8618f07f047bf286ec150e65408c9fe8",
       "status": "NOT_APPLICABLE",
       "gap": null
     },
@@ -583,6 +597,27 @@
     },
     {
       "plugin": "orbty-ai.unity-sqlite-browser",
+      "version": "2.0.2-unity.2",
+      "commit": "333d70b719fd423c3c28e4a4cea30cdfcdfd5edf",
+      "status": "UNCLEAR",
+      "gap": "Outer JS linking identified; nested prebundles, embedded fonts and WASM still require reconciliation"
+    },
+    {
+      "plugin": "orbty-ai.unity-sqlite-browser",
+      "version": "2.0.1-unity.2",
+      "commit": "d5287fa1d243e13c4feaae6f5d6a0b2f3141b0fc",
+      "status": "UNCLEAR",
+      "gap": "Outer JS linking identified; nested prebundles, embedded fonts and WASM still require reconciliation"
+    },
+    {
+      "plugin": "orbty-ai.unity-sqlite-browser",
+      "version": "1.0.1-unity.1",
+      "commit": "860b767ba0ba1f38273340ed6c325bc7b0a3dec5",
+      "status": "UNCLEAR",
+      "gap": "No lockfile or original build linkage evidence"
+    },
+    {
+      "plugin": "orbty-ai.unity-sqlite-browser",
       "version": "2.0.2-unity.1",
       "commit": "5961aabe02872e75313568ef6b9be119891fadbf",
       "status": "UNCLEAR",
@@ -594,13 +629,6 @@
       "commit": "afaeb36469482a4248708c02b95b6e6f6a23f4b3",
       "status": "UNCLEAR",
       "gap": "Outer JS linking identified; nested prebundles, embedded fonts and WASM still require reconciliation"
-    },
-    {
-      "plugin": "orbty-ai.unity-sqlite-browser",
-      "version": "1.0.1-unity.1",
-      "commit": "860b767ba0ba1f38273340ed6c325bc7b0a3dec5",
-      "status": "UNCLEAR",
-      "gap": "No lockfile or original build linkage evidence"
     },
     {
       "plugin": "orbty-ai.unity-sqlite-browser",
