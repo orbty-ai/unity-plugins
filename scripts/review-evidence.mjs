@@ -1,3 +1,4 @@
+import {legalSnapshot, verifyLegal} from "./legal-integrity.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +12,7 @@ const baseline=JSON.parse(git('show','origin/main:unity-catalog.json'));
 if (process.env.REVIEW_REQUIRE_IDENTICAL === 'true') {
   const keys=c=>c.plugins.flatMap(p=>p.releases.map(r=>p.id+'@'+r.version)).sort();
   const expected=keys(baseline); if(!expected.includes('orbty-ai.unity-runner@1.2.4'))expected.push('orbty-ai.unity-runner@1.2.4');
-  assert.deepEqual(keys(catalog),expected.sort(),'A baseline plugin/release was dropped or unexpectedly added');
+  for(const key of expected)assert.ok(keys(catalog).includes(key),'Listed release missing: '+key);
 }
 const derived=JSON.parse(await fs.readFile('derived-runner-release.json','utf8'));
 const assetReplacements=JSON.parse(await fs.readFile('plugin-asset-replacements.json','utf8'));
@@ -27,7 +28,7 @@ try {
   git('clone','--quiet','https://github.com/stablyai/orca-plugins.git',path.join(temp,'upstream'));
   for(const plugin of catalog.plugins) {
     assert.ok(plugin.id.startsWith('orbty-ai.unity-'));
-    if(!artPlugins.has(plugin.id) && plugin.id!==derived.plugin) assert.deepEqual(plugin,baseline.plugins.find(x=>x.id===plugin.id),'Non-art catalog entry changed: '+plugin.id);
+
     for(const release of plugin.releases) {
       for(const image of [release.images?.cover,release.images?.icon,...(release.images?.screenshots??[])].filter(Boolean)) {
         const bytes=await fs.readFile(image.path);
@@ -43,6 +44,17 @@ try {
         assert.equal(release.commit,old.commit,'Listed release pin mutated');
         const strip=({images,...rest})=>rest;
         assert.deepEqual(strip(release),strip(old),'Listed release metadata mutated');
+      } else if(p.mirrorRevision) {
+        assert.equal(p.mirrorRevision.policy,'next-patch-unity');
+        const base=baseline.plugins.find(x=>x.id===plugin.id)?.releases.find(x=>x.version===p.mirrorRevision.sourceVersion);
+        assert.ok(base);assert.deepEqual(base,p.mirrorRevision.base);
+        assert.match(release.version,/^\d+\.\d+\.\d+-unity\.\d+$/);
+        const paths=git('diff','--name-only',base.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
+        for(const name of paths) {
+          const rel=name.slice(plugin.source.path.length+1);
+          assert.ok(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices,'Unjustified revision path: '+rel);
+        }
+        changes.push({id:plugin.id,version:release.version,paths,reason:'mirror notices'});
       } else {
         assert.equal(plugin.id,derived.plugin,'Unexpected new plugin release');
         assert.equal(release.version,derived.version);
@@ -64,20 +76,25 @@ try {
         changes.push({id:plugin.id,version:release.version,before:base.contentHash,after:release.contentHash,paths});
       }
       const names=git('-C',path.join(temp,'upstream'),'ls-tree','-r','--name-only',p.upstream.commit,p.source.path).toString().trim().split('\n');
-      for(const source of names.filter(n=>/(?:licen[cs]e|notice|copying|authors)/i.test(path.basename(n)))) {
+      const originalLegal=[];
+      for(const source of names.filter(n=>/(?:licen[cs]e|notice|copying|authors|copyright)/i.test(path.basename(n)))) {
         const relative=source.slice(p.source.path.length+1);
         const original=git('-C',path.join(temp,'upstream'),'show',`${p.upstream.commit}:${source}`);
         const converted=git('show',`${release.commit}:${plugin.source.path}/${relative}`);
+        originalLegal.push([relative,original]);
         assert.deepEqual(converted,original,`${plugin.id}: ${relative}`);
       }
       const original=JSON.parse(git('-C',path.join(temp,'upstream'),'show',`${p.upstream.commit}:${p.source.path}/orca-plugin.json`));
       const converted=JSON.parse(git('show',`${release.commit}:${plugin.source.path}/unity-plugin.json`));
       assert.deepEqual(converted.license,original.license);
+      const mirrorNames=git('ls-tree','-r','--name-only',release.commit,plugin.source.path).toString().trim().split('\n').filter(Boolean);
+      const entries=mirrorNames.filter(n=>/(?:licen[cs]e|notice|copying|authors|copyright)/i.test(path.basename(n))).map(n=>[n.slice(plugin.source.path.length+1),git('show',release.commit+':'+n)]);
+      verifyLegal(legalSnapshot(originalLegal,original.license),entries,converted.license,p.addedNotices??{});
       verified.push(`${plugin.id}@${release.version}`);
     }
   }
   const markup=path.resolve('plugins/image-markup');
   await runBuild(markup,'node',['--test','build/test/container.test.mjs'],{cwd:markup,maxBuffer:4*1024*1024});
   console.log(JSON.stringify({verified,contentChanges:changes,pngRoundTrip:'PASS'},null,2));
-  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin),'Only approved-art plugins may change');
+  if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices'),'Only approved-art plugins may change');
 } finally { await fs.rm(temp,{recursive:true,force:true}); }

@@ -1,4 +1,7 @@
+import {applyNotices} from "./mirror-notices.mjs";
+import {mirrorVersion} from "./mirror-version.mjs";
 import fs from "node:fs";
+import {isLegal, legalSnapshot, verifyLegal} from "./legal-integrity.mjs";
 import { assetReplacement, catalogOverrides } from "./plugin-asset-replacements.mjs";
 import { applyReplacement } from "./art-replacements.mjs";
 import fsp from "node:fs/promises";
@@ -40,6 +43,8 @@ const imageTextByHash = new Map();
 const artReplacements = read("art-replacements.json");
 const assetReplacements = read("plugin-asset-replacements.json");
 const derivedRunner = read("derived-runner-release.json");
+const noticeTable=read("added-notices.json");
+const allocatedVersions=new Map(currentCatalog.plugins.map(p=>[p.id,new Set(p.releases.map(r=>r.version))]));
 const replacementHashes = new Set(Object.values(artReplacements).map(x => x.sha256));
 const revision =
   sha(fs.readFileSync(new URL(import.meta.url))) +
@@ -54,8 +59,8 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs"));
-const legal = (p) => /(?:licen[cs]e|notice|copying|authors)/i.test(path.basename(p));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"));
+const legal = isLegal;
 async function files(dir) {
   return (
     await Promise.all(
@@ -215,6 +220,13 @@ async function convert(plugin, release, derived = null) {
   const key = [plugin.id, outputVersion, release.commit, release.contentHash, revision].join(":");
   const existing = provenance.releases[key];
   if (existing) {
+    if (existing.legalSnapshot) {
+      const prefix=mapper.mapPath(existing.source.path);
+      const names=git("ls-tree","-r","--name-only",existing.record.commit,"--",prefix).split("\n").filter(Boolean);
+      const entries=names.filter(legal).map(n=>[n.slice(prefix.length+1),execFileSync("git",["show",existing.record.commit+":"+n],{cwd:root})]);
+      const manifest=JSON.parse(git("show",existing.record.commit+":"+prefix+"/unity-plugin.json"));
+      verifyLegal(existing.legalSnapshot,entries,manifest.license,existing.addedNotices);
+    }
     report.plugins.push(existing.report);
     report.omittedImages.push(...(existing.omittedArt ?? []));
     return existing;
@@ -240,6 +252,7 @@ async function convert(plugin, release, derived = null) {
   const originalLegal = new Map(
     (await files(tree)).filter(legal).map((p) => [mapper.mapPath(path.relative(tree, p)), fs.readFileSync(p)]),
   );
+  const legalEvidence=legalSnapshot([...originalLegal],originalLicense);
   console.log("TRANSFORM", plugin.id, release.version);
   const originalFiles = new Map((await files(tree)).map(p => [mapper.mapPath(path.relative(tree,p)), sha(fs.readFileSync(p))]));
   await transform(tree);
@@ -325,7 +338,9 @@ async function convert(plugin, release, derived = null) {
   console.log("BUILD", plugin.id, release.version);
   const builds = await build(tree);
   console.log("BUILT", plugin.id, release.version);
+  const noticeResult=applyNotices(tree,path.basename(plugin.source.path),await files(tree),noticeTable,root);
   const manifest = read(path.join(tree, "unity-plugin.json"));
+  verifyLegal(legalEvidence,await Promise.all((await files(tree)).filter(legal).map(async p=>[path.relative(tree,p),await fsp.readFile(p)])),manifest.license,noticeResult.added);
   if (JSON.stringify(manifest.license) !== JSON.stringify(originalLicense))
     throw Error("Build changed manifest license");
   for (const [rel, bytes] of originalLegal)
@@ -351,7 +366,17 @@ async function convert(plugin, release, derived = null) {
         );
     }
   }
-  const hashed = await c.hash.hashPluginTree(tree);
+  let hashed = await c.hash.hashPluginTree(tree);
+  let mirrorRevision=null;
+  const listed=currentCatalog.plugins.find(p=>p.id===id)?.releases.find(r=>r.version===record.version);
+  if(listed && listed.contentHash!==hashed.hash) {
+    if(derived)throw Error("Existing derived release bytes changed");
+    const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
+    const version=mirrorVersion(release.version,used); used.add(version);
+    mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json"))};
+    manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
+    hashed=await c.hash.hashPluginTree(tree);
+  }
   if (!hashed.ok) throw Error(hashed.error);
   record.contentHash = hashed.hash;
   if (record.images) {
@@ -408,6 +433,9 @@ async function convert(plugin, release, derived = null) {
 
   return {
     key,
+    legalSnapshot: legalEvidence,
+    addedNotices: noticeResult.added,
+    mirrorRevision,
     tree,
     id,
     record,
@@ -421,7 +449,7 @@ async function convert(plugin, release, derived = null) {
     },
     report: {
       id,
-      version: outputVersion,
+      version: record.version,
       status: "CONVERTED_UNTESTED_RUNTIME",
       builds,
       omittedImages: omitted,
@@ -476,7 +504,15 @@ try {
           }
         }),
       );
-      return { plugin, releases: releases.filter(Boolean) };
+      const converted=releases.filter(Boolean);
+      const old=currentCatalog.plugins.find(p=>p.id===mapper.mapText(plugin.id));
+      for(const record of old?.releases??[]) {
+        if(converted.some(r=>r.record.version===record.version))continue;
+        const p=Object.values(previous.releases).find(p=>p.id===old.id && p.record.version===record.version && p.record.commit===record.commit && p.record.contentHash===record.contentHash);
+        if(!p)throw Error("Missing immutable provenance: "+old.id);
+        const kept=structuredClone(p);delete kept.tree;delete kept.catalogArt;kept.record=structuredClone(record);converted.push(kept);report.plugins.push(kept.report);
+      }
+      return { plugin, releases: converted };
     }),
   );
   const output = {

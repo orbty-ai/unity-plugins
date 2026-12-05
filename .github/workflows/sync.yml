@@ -37,7 +37,7 @@ jobs:
       - name: Verify generated contracts
         run: node scripts/check-vendor.mjs
       - name: Prove build sandbox
-        run: node --test scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs
+        run: node --test scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs scripts/legal-integrity.test.mjs scripts/mirror-version.test.mjs
       - name: Exercise sync fixtures
         if: inputs.dry_run == true
         run: node --test --test-timeout=120000 scripts/sync-fixture.test.mjs
@@ -55,7 +55,6 @@ jobs:
             exit 1
           fi
       - name: Independent provenance, legal bytes and PNG evidence
-        if: inputs.dry_run == true
         env:
           REVIEW_REQUIRE_IDENTICAL: ${{ inputs.dry_run }}
         run: node scripts/review-evidence.mjs
