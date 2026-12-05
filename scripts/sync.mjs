@@ -144,8 +144,11 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
         let stdout = "";
         if (!reviewReason && !artReview.approved.includes(digest) && !replacementHashes.has(digest)) {
           if (!imageTextByHash.has(digest))
+            // Every image is read in parallel; one OpenMP thread per tesseract process keeps parallel
+            // instances (and parallel syncs) from oversubscribing the CPU with spin-waiting threads.
             imageTextByHash.set(digest, exec("tesseract", [p, "stdout", "--psm", "11"], {
               maxBuffer: 4 * 1024 * 1024,
+              env: { ...process.env, OMP_THREAD_LIMIT: "1" },
             }).then(result => result.stdout));
           stdout = await imageTextByHash.get(digest);
         }
