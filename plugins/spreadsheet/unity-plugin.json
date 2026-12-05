@@ -3,7 +3,7 @@
   "id": "unity-spreadsheet",
   "publisher": "orbty-ai",
   "name": "Spreadsheet",
-  "version": "2.0.3-unity.1",
+  "version": "2.0.2-unity.1",
   "execution": "sandboxed-ui",
   "description": "Open and edit Excel and OpenDocument spreadsheets in Unity's editor: cells, formulas, rows and columns, with undo. Saves .xlsx, .xlsm and .ods in place, keeping their formatting.",
   "license": "MIT",
