@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "publisher": "orbty-ai",
+  "version": "1.0.0",
+  "execution": "data",
+  "license": "MIT",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "capabilities": [],
+  "id": "unity-nix",
+  "name": "Nix Syntax",
+  "description": "Syntax highlighting and editor configuration for Nix files.",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/nix",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "nix",
+        "title": "Nix",
+        "scopeName": "source.nix",
+        "path": "syntaxes/nix.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".nix"
+        ]
+      }
+    ]
+  }
+}
