@@ -44,6 +44,8 @@ jobs:
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer
         run: node scripts/validate.mjs
+      - name: Independent provenance, legal bytes and PNG evidence
+        run: node scripts/review-evidence.mjs
       - name: Summary
         if: always()
         run: |
