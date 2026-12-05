@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "unity-minimal-icons",
+  "publisher": "orbty-ai",
+  "name": "Unity Minimal Icons",
+  "version": "2.1.0",
+  "execution": "data",
+  "description": "A compact, mostly monochrome icon theme for common source files, C++, assembly and compiled binaries.",
+  "license": "MIT",
+  "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/minimal-icons",
+  "engines": {
+    "weunity": ">=1.4.245"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "minimal",
+        "title": "Minimal",
+        "path": "icons/theme.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "screenshots": []
+}
