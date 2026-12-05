@@ -15,7 +15,8 @@ if (process.env.REVIEW_REQUIRE_IDENTICAL === 'true') {
 const provenance=Object.values(JSON.parse(await fs.readFile('provenance.json','utf8')).releases);
 const replacements=JSON.parse(await fs.readFile('art-replacements.json','utf8'));
 const artHashes=new Set(Object.values(replacements).map(x=>x.sha256));
-const artPlugins=new Set(Object.values(replacements).map(x=>x.plugin));
+const baselineReplacements=JSON.parse(git('show','origin/main:art-replacements.json'));
+const artPlugins=new Set(Object.entries(replacements).filter(([hash,entry])=>JSON.stringify(entry)!==JSON.stringify(baselineReplacements[hash])).map(([,entry])=>entry.plugin));
 const artwork=JSON.parse(await fs.readFile('image-review.json','utf8'));
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'review-evidence-'));
 const changes=[], verified=[];

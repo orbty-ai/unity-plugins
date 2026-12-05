@@ -421,5 +421,50 @@
     "width": 1600,
     "height": 1000,
     "alt": "VS Code Light+ theme preview showing a TypeScript editor and file explorer."
+  },
+  "f9cb212c983d4ebc5a3a62e8290b11c1f105048616c2ed8258e0b749f060bc90": {
+    "id": "A019",
+    "plugin": "orbty-ai.unity-http",
+    "path": "art/orbty-ai.unity-http/cover.png",
+    "sha256": "8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Unity editor highlighting a neutral HTTP request to a local sample server."
+  },
+  "055488d690f6626493a2adb9deef8a0a687671300f43d4be4ffdbdb7f10edacf": {
+    "id": "A026",
+    "plugin": "orbty-ai.unity-multipass-recipes",
+    "path": "art/orbty-ai.unity-multipass-recipes/session.png",
+    "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running."
+  },
+  "c724bb03167fb308b71e40e24da08d0451d368a6f73679f67fc16a1614aa798d": {
+    "id": "A045",
+    "plugin": "orbty-ai.unity-sqlite-browser",
+    "path": "art/orbty-ai.unity-sqlite-browser/filter.png",
+    "sha256": "5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46",
+    "width": 1600,
+    "height": 1000,
+    "alt": "SQLite Browser in Unity filtering the sample measurements table to the alpha row."
+  },
+  "d67d50ea182604fed2673c5faf856ae8c30a143bc5659ba74f061644bf65d4cf": {
+    "id": "A046",
+    "plugin": "orbty-ai.unity-sqlite-browser",
+    "path": "art/orbty-ai.unity-sqlite-browser/tracks.png",
+    "sha256": "735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71",
+    "width": 1600,
+    "height": 1000,
+    "alt": "SQLite Browser in Unity displaying three invented measurements from a read-only sample database."
+  },
+  "152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b": {
+    "id": "A047",
+    "plugin": "orbty-ai.unity-taxi",
+    "path": "art/orbty-ai.unity-taxi/cover.png",
+    "sha256": "9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions."
   }
 }
