@@ -3,7 +3,7 @@
   "id": "unity-multipass-recipes",
   "publisher": "orbty-ai",
   "name": "Multipass VM Recipes",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "execution": "declarative",
   "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
   "license": "MIT",
@@ -23,5 +23,10 @@
     "path": "images/cover.png",
     "alt": "The Multipass Ubuntu LTS recipe with its create, suspend, resume and destroy commands"
   },
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "images/session.png",
+      "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running."
+    }
+  ]
 }
