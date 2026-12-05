@@ -3,7 +3,7 @@
   "id": "unity-solarized-terminal",
   "publisher": "orbty-ai",
   "name": "Solarized Terminal",
-  "version": "2.0.0",
+  "version": "2.0.1-unity.1",
   "execution": "data",
   "description": "Solarized Dark terminal colors packaged for Unity.",
   "license": "MIT",
