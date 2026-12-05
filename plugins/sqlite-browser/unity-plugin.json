@@ -3,7 +3,7 @@
   "id": "unity-sqlite-browser",
   "publisher": "orbty-ai",
   "name": "SQLite Browser",
-  "version": "2.0.2-unity.1",
+  "version": "2.0.1-unity.1",
   "execution": "sandboxed-ui",
   "description": "Browse and query SQLite databases in Unity's editor: tables, views and schema, SQL queries, column filters and sorting, copy and CSV export. Read-only.",
   "license": "MIT",
