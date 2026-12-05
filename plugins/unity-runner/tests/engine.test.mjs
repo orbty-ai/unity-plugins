@@ -9,23 +9,13 @@ function harness(width = 720, random = () => 0.5) {
   let time = 0;
   let score = 0;
   let best = 0;
-  let playerY = 210;
-  let playerScaleY = 1;
   const frames = new Map();
-  let hazards = [];
   const states = [];
-  const context = new Proxy({
-    translate(_x,y) { playerY = y; },
-    scale(_x,y) { playerScaleY = y; },
-    clearRect() { hazards = []; },
-    moveTo(x,y) {
-      if (y === 210) hazards.push({kind:'ice',x});
-      if (y === 178) hazards.push({kind:'bird',x});
-    }
-  }, {
-    get(target,key) { return target[key] ?? (() => {}); },
-    set(target,key,value) { target[key] = value; return true; }
-  });
+  // Frames paint into a real pixel buffer; putting it on the canvas is a no-op.
+  const context = {
+    createImageData: (w, h) => ({width: w, height: h, data: new Uint8ClampedArray(w * h * 4)}),
+    putImageData() {}
+  };
   const canvas = { style: {}, parentElement: { getBoundingClientRect: () => ({width}) }, getContext: () => context };
   const window = {
     devicePixelRatio: 2,
@@ -42,7 +32,7 @@ function harness(width = 720, random = () => 0.5) {
     callbacks.forEach(callback => callback(time));
   }
   function advance(ms) { for (let i = 0; i < ms; i += 16) step(); }
-  return {game,canvas,states,step,advance,get hazards() {return hazards;},get score() {return score;},get best() {return best;},get y() {return playerY;},get scaleY() {return playerScaleY;},get pending() {return frames.size;}};
+  return {game,canvas,states,step,advance,get hazards() {return game.inspect().hazards;},get score() {return score;},get best() {return best;},get y() {return game.inspect().y;},get crouched() {return game.inspect().crouched;},get pending() {return frames.size;}};
 }
 
 test('starts idle, pauses without scheduling work, and resumes without losing score', () => {
@@ -91,8 +81,8 @@ test('jump cannot be retriggered in the air and releasing jump shortens its heig
 
 test('a delayed frame is bounded, narrow panels retain game geometry, and destroy cancels work', () => {
   const h = harness(280);
-  assert.equal(h.canvas.width,560);
-  assert.equal(h.canvas.height,218);
+  assert.equal(h.canvas.width,160,'a 480-unit viewport is 160 art pixels wide');
+  assert.equal(h.canvas.height,94);
   h.game.start(); h.step(); h.step(30000);
   assert.ok(h.score < 2,'background time does not advance the world by 30 seconds');
   h.game.destroy();
@@ -101,13 +91,38 @@ test('a delayed frame is bounded, narrow panels retain game geometry, and destro
   assert.equal(h.pending,0);
 });
 
-test('ducking compresses the grounded silhouette and pausing clears duck', () => {
+test('diving starts a run, stays underwater while held, and surfaces on release', () => {
+  const h = harness();
+  h.game.setDucking(true);
+  assert.equal(h.game.getState(),'running');
+  h.advance(256);
+  assert.ok(h.y > 250,'the whole weunity sinks beneath the waterline');
+  assert.equal(h.crouched,true);
+  const depth = h.y;
+  h.advance(256);
+  assert.equal(h.y,depth,'holding down maintains dive depth');
+  h.game.setDucking(false);
+  h.advance(256);
+  assert.equal(h.y,210,'releasing down returns to the waterline');
+  h.game.jump(); h.advance(112);
+  assert.ok(h.y < 210,'jumping still works after surfacing');
+});
+
+test('pausing underwater freezes the dive and resuming surfaces without a stuck input', () => {
   const h = harness();
   h.game.start(); h.game.setDucking(true);
-  assert.equal(h.scaleY,0.56);
+  h.advance(256);
+  assert.equal(h.crouched,true);
   h.game.pause();
+  assert.equal(h.crouched,false);
+  const depth = h.y;
+  h.advance(1000);
+  assert.equal(h.y,depth);
+  assert.equal(h.pending,0);
   h.game.togglePause();
   assert.equal(h.game.getState(),'running');
+  h.advance(256);
+  assert.equal(h.y,210);
   h.game.jump(); h.advance(112);
   assert.ok(h.y < 210);
 });
@@ -123,14 +138,27 @@ test('a timed jump clears the first iceberg that otherwise ends a run', () => {
 });
 
 
-test('airborne duck turns an ascending jump into a fast fall', () => {
+test('holding down in midair fast falls and continues underwater after landing', () => {
   const falling = harness();
   const held = harness();
   for (const h of [falling,held]) { h.game.jump(); h.advance(112); }
   falling.game.setDucking(true);
   for (const h of [falling,held]) h.advance(112);
-  assert.equal(falling.y,210,'fast fall has already landed');
+  assert.ok(falling.y > 210,'fast fall has landed and started diving');
   assert.ok(held.y < 150,'ordinary held jump is still high in the air');
+  falling.advance(256);
+  assert.ok(falling.y > 250,'held down keeps diving after landing');
+});
+
+test('the submerged iceberg shelf still blocks a diving weunity and restart clears the dive', () => {
+  const h = harness();
+  h.game.setDucking(true);
+  for (let i = 0; i < 800 && h.game.getState() !== 'gameover'; i++) h.step();
+  assert.equal(h.game.getState(),'gameover');
+  assert.ok(h.y > 250,'collision happened underwater');
+  h.game.start();
+  assert.equal(h.y,210,'a new run starts at the surface');
+  assert.equal(h.crouched,false);
 });
 
 function reachFirstBird(duck) {
