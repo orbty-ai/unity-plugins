@@ -3,7 +3,7 @@
   "id": "unity-image-markup",
   "publisher": "orbty-ai",
   "name": "Image Markup",
-  "version": "2.0.1",
+  "version": "2.0.0",
   "execution": "sandboxed-ui",
   "description": "Mark up images in Unity: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
   "license": "MIT",
