@@ -180,7 +180,8 @@ async function build(dir) {
       const script=path.join(cwd,"build.mjs");
       if(bundlePlugins.has(path.basename(dir)) && fs.existsSync(script)) {
         const original=fs.readFileSync(script,"utf8");
-        if(/const result = await build/.test(original)) {instrumented={script,original};fs.appendFileSync(script,"\nwriteFileSync(path.join(HERE, \".unity-bundle-meta.json\"), JSON.stringify(result.metafile));\n");}
+        const results=[...original.matchAll(/const ([A-Za-z_$][\w$]*) = await build\(/g)].map(m=>m[1]);
+        if(results.length) {instrumented={script,original};fs.appendFileSync(script,"\nwriteFileSync(path.join(HERE, \".unity-bundle-meta.json\"), JSON.stringify({outputs:Object.assign({}, ...["+results.join(",")+"].map(r=>r.metafile?.outputs??{}))}));\n");}
       }
       if (!fs.existsSync(path.join(cwd, "package-lock.json")))
         throw Error("No npm lockfile; reproducible install unavailable");
