@@ -5,7 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import crypto from "node:crypto";
 import { execFileSync, execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { promisify, isDeepStrictEqual } from "node:util";
 import { runBuild } from "./sandbox-build.mjs";
 import c from "../vendor/contracts.cjs";
 import { legacyMarketplace } from "./legacy-marketplace.mjs";
@@ -459,7 +459,7 @@ try {
           p.id === r.id &&
           p.upstream?.commit === r.upstream.commit &&
           p.upstream?.contentHash === r.upstream.contentHash &&
-          JSON.stringify(withoutCommit(p.record)) === JSON.stringify(withoutCommit(r.record)));
+          isDeepStrictEqual(withoutCommit(p.record), withoutCommit(r.record)));
         if (stable) {
           delete r.tree;
           delete r.catalogArt;
