@@ -7,8 +7,8 @@
       "builds": [],
       "omittedImages": [
         "catalog-images/061cd0cbb434268186cbb6163697e78af15a0c726241404fb51e27c53d813df6.png",
-        "catalog-images/b90ddf453132990d62d20d8444bf12f0c4cc606f402821ba76538425e4a18d76.png",
-        "catalog-images/17c7ce694d4f6aaf7b5ff902c524864dfadbdcd006d0a37c31172077f2efd5a7.png"
+        "catalog-images/17c7ce694d4f6aaf7b5ff902c524864dfadbdcd006d0a37c31172077f2efd5a7.png",
+        "catalog-images/b90ddf453132990d62d20d8444bf12f0c4cc606f402821ba76538425e4a18d76.png"
       ]
     },
     {
@@ -72,9 +72,9 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "images/ember.png",
+        "images/cover.png",
         "images/dusk.png",
-        "images/cover.png"
+        "images/ember.png"
       ]
     },
     {
@@ -82,6 +82,114 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.5.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.4.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.3.1",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.3.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.2.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.1.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.0.1",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.0.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
+      "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "1.1.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [
+        {
+          "path": "build",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": []
     },
     {
@@ -108,11 +216,11 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/7a5a5ca29ecaae681baaf991c07030c62cb2a708f0199287fffb312f716fe18e.png",
-        "catalog-images/e1b6f182206b8a0465f981ee34c81cc678ca410326e0ed341197d68d2ebca9e1.png",
+        "catalog-images/493a38512f086cddf8e0ca9b31229c296e2dbdf96e65035d6310374c816a7555.png",
         "catalog-images/5f03b2fcb834b33221e2597613f6e848c5ec68e9ed01aba5a257ec63c49eec92.png",
+        "catalog-images/7a5a5ca29ecaae681baaf991c07030c62cb2a708f0199287fffb312f716fe18e.png",
         "catalog-images/aadaad6d9521b36da82a664b27fbdaf9898f02b3fa241b2e7b73c31882c2a028.png",
-        "catalog-images/493a38512f086cddf8e0ca9b31229c296e2dbdf96e65035d6310374c816a7555.png"
+        "catalog-images/e1b6f182206b8a0465f981ee34c81cc678ca410326e0ed341197d68d2ebca9e1.png"
       ]
     },
     {
@@ -232,8 +340,8 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png"
+        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
+        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
       ]
     },
     {
@@ -242,8 +350,8 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png"
+        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
+        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
       ]
     },
     {
@@ -252,8 +360,8 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png"
+        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
+        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
       ]
     },
     {
@@ -327,8 +435,8 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/e407d386782a26e7d4db955bc3bfaa91bff020f3be1b80d7d3dc39afba14747b.png",
-        "catalog-images/3fa96a073351d17375b0088781ee2e77ef71718e0ae9ee85a45f871758770b92.png"
+        "catalog-images/3fa96a073351d17375b0088781ee2e77ef71718e0ae9ee85a45f871758770b92.png",
+        "catalog-images/e407d386782a26e7d4db955bc3bfaa91bff020f3be1b80d7d3dc39afba14747b.png"
       ]
     },
     {
@@ -344,8 +452,8 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "images/editor.png",
         "images/cover.png",
+        "images/editor.png",
         "images/settings.png"
       ]
     },
@@ -363,6 +471,17 @@
       "builds": [],
       "omittedImages": [
         "images/palette.png"
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-one-dark-pro-theme",
+      "version": "1.0.0",
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [],
+      "omittedImages": [
+        "catalog-images/10582c4daeb61cde06b11c0bd50c80c9a5647875995139e9747093ff45c0df17.png",
+        "catalog-images/223cb14ca9afad1fe72a0ddfee9a2f379b57ce19188984e7bd0783b390ee4c31.png",
+        "catalog-images/3e2305691fbc296c2914e3416235119a3f3b75d606e0d43c94b97623caa692e4.png"
       ]
     },
     {
@@ -387,16 +506,21 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/e2c2ae500be8942ebf6149828721bebe41152647bf3eb338a9936660adb7a05d.png",
+        "catalog-images/51bca6e96759f842c886d4fd0da4c0ed2f31863d403bffa6b48af8245322917b.png",
         "catalog-images/dd1fee986ff548210270367424c4828f2d6ff944cfcda2a8889b190eccc6f2ba.png",
-        "catalog-images/51bca6e96759f842c886d4fd0da4c0ed2f31863d403bffa6b48af8245322917b.png"
+        "catalog-images/e2c2ae500be8942ebf6149828721bebe41152647bf3eb338a9936660adb7a05d.png"
       ]
     },
     {
       "id": "orbty-ai.unity-runner",
       "version": "1.2.3",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": [
         "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png"
       ]
@@ -405,7 +529,12 @@
       "id": "orbty-ai.unity-runner",
       "version": "1.2.2",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": [
         "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png"
       ]
@@ -414,7 +543,12 @@
       "id": "orbty-ai.unity-runner",
       "version": "1.2.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": [
         "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png"
       ]
@@ -423,7 +557,12 @@
       "id": "orbty-ai.unity-runner",
       "version": "1.2.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": [
         "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png"
       ]
@@ -432,14 +571,24 @@
       "id": "orbty-ai.unity-runner",
       "version": "1.1.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-runner",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
-      "builds": [],
+      "builds": [
+        {
+          "path": "scripts/build.mjs",
+          "mode": "REBUILT_REPRODUCIBLE"
+        }
+      ],
       "omittedImages": []
     },
     {
@@ -563,9 +712,9 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/b2945739c293ebf28d4f0c01f22e1e9f15398bbdf6c25f0087ade530d56e2c90.png",
+        "catalog-images/8268b50b308df3773250925538ae1d41ed3846d92004a3d7356dbb6d8cfe080c.png",
         "catalog-images/8dc88528274f7741f95fb15c87ca918add69f8be3148abeb08e635266e473e1f.png",
-        "catalog-images/8268b50b308df3773250925538ae1d41ed3846d92004a3d7356dbb6d8cfe080c.png"
+        "catalog-images/b2945739c293ebf28d4f0c01f22e1e9f15398bbdf6c25f0087ade530d56e2c90.png"
       ]
     },
     {
@@ -589,9 +738,9 @@
       "builds": [],
       "omittedImages": [
         "catalog-images/0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0.png",
-        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png",
+        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
         "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
-        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png"
+        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png"
       ]
     },
     {
@@ -600,71 +749,11 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": [
-        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png",
         "catalog-images/0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0.png",
+        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
         "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
-        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png"
+        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png"
       ]
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "1.1.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/index.html: U1RBVEQAiHoRCAqBwQiBnV4LhlAAATYCJAONHAQgBYUgB6AYG3uLN8Tdd4kC3QEk3dNOBBSwYy"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.1.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.0.1",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.0.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.4.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.3.1",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.3.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.5.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-excalidraw",
-      "version": "2.2.0",
-      "status": "SKIPPED",
-      "reason": "Unclassified product token in editor/assets/chunk-OUIC6CZW.js: Y3Jvc3NlZEVORCAtLT5mYW1vdXMgYXdhcmRlZExpY2Vuc2VIZWFsdGggZmFpcmx5IHdlYWx0aHltaW5pbWFsQWZyaWNhbmNvbXBldGVsYWJlbCI"
-    },
-    {
-      "id": "stablyai.orca-one-dark-pro-theme",
-      "version": "1.0.0",
-      "status": "SKIPPED",
-      "reason": "invalid declared artifact: theme \"one-dark-pro\" themes/one-dark-pro.json: exceeds the 16384-byte artifact limit"
     }
   ],
   "omittedImages": [
@@ -712,11 +801,6 @@
       "plugin": "orbty-ai.unity-dusk-ember",
       "path": "images/ember.png",
       "shows": "router — Orca"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-light-theme",
-      "path": "images/cover.png",
-      "shows": "atlas — Orca / return { ...theme, title: ws.name + ' — Orca’ }"
     },
     {
       "plugin": "orbty-ai.unity-github-light-theme",
@@ -775,26 +859,6 @@
     },
     {
       "plugin": "orbty-ai.unity-material-icons",
-      "path": "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
-      "shows": "Orca / /Users/m4air/orca-qa/plugin-ideas-3159-r2/home/tidepool/package. json"
-    },
-    {
-      "plugin": "orbty-ai.unity-material-icons",
-      "path": "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
-      "shows": "Orca / /Users/m4air/orca-qa/plugin-ideas-3159-r2/home/tidepool/package. json"
-    },
-    {
-      "plugin": "orbty-ai.unity-material-icons",
-      "path": "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
-      "shows": "Orca / /Users/mdair/orca-qa/plugin-ideas-3159-r2/home/tidepool/package. json"
-    },
-    {
-      "plugin": "orbty-ai.unity-material-icons",
-      "path": "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
-      "shows": "Orca / /Users/mdair/orca-qa/plugin-ideas-3159-r2/home/tidepool/package. json"
-    },
-    {
-      "plugin": "orbty-ai.unity-material-icons",
       "path": "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png",
       "shows": "Orca / /Users/mdair/orca-qa/plugin-ideas-3159-r2/home/tidepool/package. json"
     },
@@ -815,33 +879,8 @@
     },
     {
       "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "images/cover.png",
-      "shows": "£4 orca-plugin.json"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "images/cover.png",
-      "shows": "£4 orca-plugin.json"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
       "path": "images/explorer.png",
       "shows": "atlas — Orca / “${ws.name} — Orca*"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "images/explorer.png",
-      "shows": "atlas — Orca / “${ws.name} — Orca*"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "images/explorer.png",
-      "shows": "atlas — Orca / “${ws.name} — Orca*"
-    },
-    {
-      "plugin": "orbty-ai.unity-multipass-recipes",
-      "path": "images/session.png",
-      "shows": "atlas-vm — Orca"
     },
     {
       "plugin": "orbty-ai.unity-multipass-recipes",
@@ -919,21 +958,6 @@
       "shows": "\"ORCA RUN"
     },
     {
-      "plugin": "orbty-ai.unity-runner",
-      "path": "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png",
-      "shows": "\"ORCA RUN"
-    },
-    {
-      "plugin": "orbty-ai.unity-runner",
-      "path": "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png",
-      "shows": "\"ORCA RUN"
-    },
-    {
-      "plugin": "orbty-ai.unity-runner",
-      "path": "catalog-images/4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c.png",
-      "shows": "\"ORCA RUN"
-    },
-    {
       "plugin": "orbty-ai.unity-solarized-light-theme",
       "path": "images/cover.png",
       "shows": "( @@@ = atlas—Orca / return { ...theme, title: ws.name + ' — Orca’ }"
@@ -980,16 +1004,6 @@
     },
     {
       "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "catalog-images/0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0.png",
-      "shows": "/private/tmp/orca-theme-.. theme. ts / orca-theme-bundled-repo / () Orca Mobite / © orca-theme-bundled-repo / Orca* / /private/tmp/orca-theme-bu._"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
-      "shows": "/private/tmp/orca-thene: / Orca Mobile / © orca-theme-bundled-repo / Orca* / > /private/tmp/orca-theme-bu.._ x / nwparker@MacBook-Pro-3 orca-theme-bundled-repo (main) $"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
       "path": "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
       "shows": "/private/tmp/orca-thene: / Orca Mobile / © orca-theme-bundled-repo / Orca* / > /private/tmp/orca-theme-bu.._ x / nwparker@MacBook-Pro-3 orca-theme-bundled-repo (main) $"
     },
@@ -997,16 +1011,6 @@
       "plugin": "orbty-ai.unity-vscode-default-themes",
       "path": "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
       "shows": "Orca / /private/tmp/orca-theme-.. theme. ts / Orca Mobile / © orca-theme-bundled-repo / Orca* / » /private/tmp/orca-theme-bu.._ x"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
-      "shows": "Orca / /private/tmp/orca-theme-.. theme. ts / Orca Mobile / © orca-theme-bundled-repo / Orca* / » /private/tmp/orca-theme-bu.._ x"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png",
-      "shows": "/private/tmp/orca-theme-.. theme. ts / orca-theme-bundled-repo / Orca Mobile / © orca-theme-bundled-repo / Orca* / /private/tmp/orca-theme-bu._ x"
     },
     {
       "plugin": "orbty-ai.unity-vscode-default-themes",
