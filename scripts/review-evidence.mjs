@@ -7,6 +7,10 @@ import { runBuild } from './sandbox-build.mjs';
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});
 const catalog=JSON.parse(await fs.readFile('unity-catalog.json','utf8'));
 const baseline=JSON.parse(git('show','origin/main:unity-catalog.json'));
+if (process.env.REVIEW_REQUIRE_IDENTICAL === 'true') {
+  const keys=c=>c.plugins.flatMap(p=>p.releases.map(r=>p.id+'@'+r.version)).sort();
+  assert.deepEqual(keys(catalog),keys(baseline),'A baseline plugin/release was dropped or unexpectedly added');
+}
 const provenance=Object.values(JSON.parse(await fs.readFile('provenance.json','utf8')).releases);
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'review-evidence-'));
 const changes=[], verified=[];
