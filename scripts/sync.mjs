@@ -33,6 +33,7 @@ const cleanError = (e) =>
     .replaceAll(temp, "<workdir>")
     .replace(/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}/g, "<stage>");
 const artReview = read("image-review.json");
+const imageTextByHash = new Map();
 const revision =
   sha(fs.readFileSync(new URL(import.meta.url))) +
   ":" + sha(fs.readFileSync(new URL("./sandbox-build.mjs", import.meta.url))) +
@@ -101,9 +102,6 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
     (await files(dir))
       .filter((p) => /\.(png|jpe?g|webp)$/i.test(p))
       .map(async (p) => {
-        const { stdout } = await exec("tesseract", [p, "stdout", "--psm", "11"], {
-          maxBuffer: 4 * 1024 * 1024,
-        });
         const digest = sha(await fsp.readFile(p));
         const relPath = path.relative(dir, p).replaceAll("\\", "/");
         const reviewReason =
@@ -111,6 +109,14 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
           (catalogArtPaths.has(relPath) && !artReview.approved.includes(digest)
             ? "Unreviewed catalog artwork; omitted pending owner review"
             : null);
+        let stdout = "";
+        if (!reviewReason && !artReview.approved.includes(digest)) {
+          if (!imageTextByHash.has(digest))
+            imageTextByHash.set(digest, exec("tesseract", [p, "stdout", "--psm", "11"], {
+              maxBuffer: 4 * 1024 * 1024,
+            }).then(result => result.stdout));
+          stdout = await imageTextByHash.get(digest);
+        }
         if (reviewReason || /(?:^|[^a-z])orca(?=[^a-z]|$)/i.test(stdout)) {
           const rel = path.relative(dir, p).replaceAll("\\", "/");
           removed.push(rel);
