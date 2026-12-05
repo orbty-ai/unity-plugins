@@ -1,5 +1,3 @@
-# Unity Plugins
+# VHDL Syntax
 
-Official plugin catalog for Unity. Unity reads `unity-catalog.json` (catalog format 2) from `main`; `unity-marketplace.json` is the frozen v1 index for older builds.
-
-The catalog is empty for now. Each entry is `<publisher>.<id>` with a git source and releases carrying `minimumUnity`.
+Highlights VHDL files (`.vhd`, `.vhdl`, `.vho`, `.vht`). The TextMate grammar is `syntaxes/vhdl.tmLanguage` from the MIT-licensed [jonasjj/awesome-vhdl](https://github.com/jonasjj/awesome-vhdl) at commit `3cf472b8f3c2e6773793e0c1db38674b2c66cf62`, converted from plist to JSON without other changes. Its license is in `syntaxes/vhdl-LICENSE.txt`.
