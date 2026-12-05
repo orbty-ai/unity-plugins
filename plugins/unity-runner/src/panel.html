@@ -4,13 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
-<title>Unity Run</title>
+<title>Unity Runner</title>
 <style>/* PANEL_STYLES */</style>
 </head>
 <body>
 <main>
-  <h1 class="sr-only">Unity Run</h1>
-  <div class="playfield" id="playfield"><canvas id="game" tabindex="0" aria-label="Unity Run. Space, up arrow or tap to jump. Down arrow to dive. P to pause."></canvas></div>
+  <header class="masthead">
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>UNITY ARCADE <span class="edition">· NO. 001</span></div>
+    <h1 id="title"><svg id="wordmark" class="wordmark" aria-hidden="true"></svg><span class="sr-only">Unity Runner</span></h1>
+    <p class="tagline">Big jumps. Cold water. Just one more try.</p>
+  </header>
+  <section class="cabinet" aria-label="Unity Runner game">
+    <div class="hud"><span class="status"><span id="status-dot"></span><span id="status">READY TO GO</span></span><div class="scores"><div class="best"><span>BEST</span><strong id="best">00000</strong></div><div><span>SCORE</span><strong id="score">00000</strong></div></div></div>
+    <div class="playfield" id="playfield"><canvas id="game" tabindex="0" aria-label="Game area. Space or up arrow to jump. Down arrow to duck. P to pause."></canvas><div id="overlay" class="overlay"><div class="overlay-card"><div class="overlay-label" id="overlay-label">THE OCEAN IS CALLING</div><h2 id="overlay-title">Ready, little weunity?</h2><p id="overlay-hint">Jump the ice. Find your flow.</p></div></div></div>
+    <div class="deck">
+      <button id="start" class="key primary" type="button"><svg class="key-icon solid" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg><span id="start-text">Let's go</span><kbd id="action-hint">Space</kbd></button>
+      <div class="touch-controls" role="group" aria-label="Game controls">
+        <button type="button" id="jump" class="key primary" title="Jump — hold for airtime"><svg class="key-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 8 5.5l5 5"/></svg><span>Jump</span><kbd>Space</kbd></button>
+        <button type="button" id="duck" class="key" title="Dive — hold to duck under seabirds"><svg class="key-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 8 10.5l5-5"/></svg><span>Dive</span><kbd>↓</kbd></button>
+      </div>
+      <button id="pause" class="key icon-key" type="button" disabled aria-label="Pause game" title="Pause (P)"><svg class="key-icon pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="key-icon solid resume-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg></button>
+    </div>
+    <p class="run-message" id="run-message">Your next adventure starts here.</p>
+  </section>
+  <p class="control-note">Tap the ocean to jump <span>·</span> hold <kbd>↓</kbd> to dive <span>·</span> <kbd>P</kbd> pauses</p>
+  <footer><span>MADE FOR A MOMENT OF PLAY</span><span>∞ ATTEMPTS</span></footer>
   <p id="announcement" class="sr-only" aria-live="polite"></p>
 </main>
 <script>/* GAME_ENGINE */</script>

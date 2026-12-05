@@ -1,4 +1,4 @@
-/* Unity Run — original canvas game. Copyright (c) 2026 Orca contributors. MIT. */
+/* Unity Runner — original canvas game. Copyright (c) 2026 Orca contributors. MIT. */
 (function () {
   'use strict';
   const WIDTH = 720;
@@ -12,25 +12,6 @@
   // One full day → dusk → aurora night → dawn loop, measured in world distance (1200 points).
   const CYCLE = 12000;
   const TILE = 960;
-  // Physics keeps the 720×280 world; every frame is painted on a grid of 3-unit art pixels and
-  // the browser scales that grid up with nearest-neighbour sampling.
-  const PIXEL = 3;
-  const ROWS = Math.ceil(HEIGHT / PIXEL);
-  const HORIZON_ROW = Math.round(HORIZON / PIXEL);
-  const SURFACE_ROW = Math.round(SURFACE / PIXEL);
-  const GROUND_ROW = GROUND / PIXEL;
-  const TILE_COLUMNS = TILE / PIXEL;
-  // 4×4 ordered dither: gradients step through a few flat bands instead of blending smoothly.
-  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(value => (value + 0.5) / 16);
-  function threshold(x, y) {
-    return BAYER[(y & 3) * 4 + (x & 3)];
-  }
-  // Picks a band for a fractional level: flat colour, dithered only near each seam.
-  function band(level, x, y) {
-    const base = Math.floor(level);
-    const seam = Math.min(1, Math.max(0, (level - base - 0.5) * 3 + 0.5));
-    return base + (seam > threshold(x, y) ? 1 : 0);
-  }
 
   function hex(value) {
     const number = parseInt(value.slice(1), 16);
@@ -46,7 +27,6 @@
   const NIGHT = palette({ skyTop:'#06122a', skyLow:'#1a3d66', sun:'#ffd9a8', haze:'#2a4c74', ridge:'#1e3b5f', snow:'#a3bfda', sea:'#1c4570', deep:'#030b1d', crest:'#3d71a0', foam:'#c0d9ee', ice:'#dbecfa', iceShade:'#7ea7cd', iceDeep:'#3f6b98', cloud:'#2a496d', rim:'#8fb8de', night:1, sunY:190 });
   const DAWN = palette({ skyTop:'#6c93cc', skyLow:'#ffd4ba', sun:'#ffe7c4', haze:'#c6b6d0', ridge:'#979ec6', snow:'#fff1ea', sea:'#7aa0d0', deep:'#1a3868', crest:'#b8c9e8', foam:'#fff7f2', ice:'#fffaf7', iceShade:'#b5c1e2', iceDeep:'#7189c0', cloud:'#ffe1d3', rim:'#ffcfb6', night:0.15, sunY:118 });
   const SKY = [[0, DAY], [0.38, DAY], [0.5, DUSK], [0.6, NIGHT], [0.86, NIGHT], [0.95, DAWN], [1, DAY]];
-  const WHITE = [255, 255, 255];
 
   // Scenery is generated once from fixed seeds, so every run sails past the same coastline.
   function seeded(seed) {
@@ -68,29 +48,8 @@
     points.push({ x: TILE, y: HORIZON - 9, peak: false });
     return points;
   }
-  // Each art-pixel column of a ridge tile stores its top row, whether it is the leeward face
-  // and how far a ragged snow cap reaches down from tall peaks.
-  function heightmap(points, seed) {
-    const jitter = seeded(seed);
-    const columns = [];
-    let segment = 0;
-    for (let column = 0; column < TILE_COLUMNS; column++) {
-      const x = column * PIXEL + PIXEL / 2;
-      while (segment < points.length - 2 && x > points[segment + 1].x) segment++;
-      const a = points[segment];
-      const b = points[segment + 1];
-      const peak = a.peak ? a : b;
-      const tall = (HORIZON - peak.y) / PIXEL;
-      columns.push({
-        top: Math.round((a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x)) / PIXEL),
-        shade: a.peak,
-        snow: tall >= 8 ? Math.round(peak.y / PIXEL + tall * 0.3) + Math.floor(jitter() * 2) : -1
-      });
-    }
-    return columns;
-  }
-  const FAR_RIDGE = heightmap(ridge(3, 30, 74), 5);
-  const NEAR_RIDGE = heightmap(ridge(21, 14, 38), 8);
+  const FAR_RIDGE = ridge(3, 30, 74);
+  const NEAR_RIDGE = ridge(21, 14, 38);
   const CLOUDS = (function () {
     const random = seeded(7);
     return Array.from({ length: 6 }, (_, index) => ({ x: index * 190 + random() * 90, y: 24 + random() * 58, size: 0.6 + random() * 0.7 }));
@@ -100,89 +59,9 @@
     return Array.from({ length: 54 }, () => ({ x: random() * WIDTH, y: 6 + random() * (HORIZON - 46), phase: random() * 6.3, size: random() < 0.18 ? 1.8 : 1 }));
   })();
 
-  // ---- Sprites ------------------------------------------------------------------------------
-  // One character per art pixel; '.' is transparent. Letters map to colours at draw time so
-  // the rim light, ice and clouds follow the sky.
-  function sprite(rows) {
-    return { width: rows[0].length, height: rows.length, rows };
-  }
-  // Facing right. Column 10 is the weunity's world x and row 22 its waterline.
-  const UNITY_FIN = [
-    '..................r.................',
-    '.................bgr................',
-    '.................bbgr...............',
-    '.................bbbgr..............',
-    '.................bbbbgr.............',
-    '.................bbbbgr.............',
-    '.................bbbbbgr............',
-    '.................bbbbbbggrr.........',
-    '...............rrbbbbbbbbgggrr......'
-  ];
-  const UNITY_FOLDED = [
-    '....................................',
-    '....................................',
-    '....................................',
-    '....................................',
-    '....................................',
-    '....................................',
-    '..............rrrr..................',
-    '.............rbbbbbbbbbbggr.........',
-    '...............bbbbbbbbbbgggrr......'
-  ];
-  const UNITY_BODY = [
-    '.............rrssssbbbbbbbggggrr....',
-    '............rsbbbbbbbbbbbwwwbbbbr...',
-    '............rbbbbbbbbbbwwwwwbbEEbr..',
-    '.rr........rbbbbbbbbbbbwwwbbbbEebr..',
-    '..rb......rbbbbbbbbbbbbbbbbbbbbbbbb.',
-    '..bbr...rrbbbbbbbbbbbbbbbbbbbbbbbbb.',
-    '...bbrrrbbbbwbbbbbbbbbbbbbbbbbbbww..',
-    '...bbbbbbbbbbwwwbbbbbbbbbbbbbbbwww..',
-    '..bbbb..bbbbbbwwwwwbbkbbbbbbwwwww...',
-    '..bb........bbbbwwwwkkbbwwwwwww.....',
-    '.bb............kklllkklllllllk......',
-    '.................kkkkkkkkkkk........',
-    '....................kk..............',
-    '.....................k..............'
-  ];
-  const UNITY = sprite(UNITY_FIN.concat(UNITY_BODY));
-  const UNITY_DIVE = sprite(UNITY_FOLDED.concat(UNITY_BODY));
-  const UNITY_X_EYES = sprite(['w.w', '.w.', 'w.w']);
-  const SPOUT = sprite(['f...f', '.fff.', '..f..', '..f..']);
-  // Facing left; three wing poses.
-  const GULL_FRAMES = [
-    sprite(['..........kk.', '.........lk..', '........ll...', '.......ll....', '..ww..ll.....', '.wewwwlwwwt..', 'oowwwwwwwwtt.', '...gwwwwwg...', '.............']),
-    sprite(['.............', '.............', '.............', '.............', '..ww..lllllkk', '.wewwwwwwwt..', 'oowwwwwwwwtt.', '...gwwwwwg...', '.............']),
-    sprite(['.............', '.............', '.............', '.............', '..ww.........', '.wewwwwwwwt..', 'oowwwwllwwtt.', '...gwwwllg...', '.......lk....'])
-  ];
-  // Three iceberg silhouettes share one hitbox; only the facets differ.
-  const ICEBERGS = [
-    sprite(['....o.......', '...oHo......', '...oHSo.....', '..oHWSo.o...', '..oHWDSoSo..', '.oHWWDSSSo..', '.oWWWDSSSSo.', '.oWWWDDSSSo.', 'oWWWWWDSSSSo', 'oWWWWWDSSSSo', 'oWWWWWDDSSSo', 'oWWWWWWDSSSo', 'oWWWWWWDSSSo']),
-    sprite(['......o.....', '.....oHo....', '..o..oHSo...', '.oHo.oHSSo..', '.oHWooWSSo..', 'oHWWSWWSSSo.', 'oWWWDWWSSSo.', 'oWWWDWWDSSSo', 'oWWDDWWDSSSo', 'oWWWDWWWDSSo', 'oWWWWWWWDSSo', 'oWWWWWWWDSSo', 'oWWWWWWWDSSo']),
-    sprite(['............', '...ooooo....', '..oHHHWSoo..', '.oHWWWWSSSo.', '.oHWWWDSSSo.', 'oHWWWWDSSSo.', 'oWWWWWDSSSSo', 'oWWWWWDDSSSo', 'oWWWWWWDSSSo', 'oWWWWWWDSSSo', 'oWWWWWWDSSSo', 'oWWWWWWWDSSo', 'oWWWWWWWDSSo'])
-  ];
-  const CLOUD_BIG = sprite(['.......cccc.......', '...ccc.cccccc.....', '..cccccccccccccc..', '.cccccccccccccccc.', 'cccccccccccccccccc', '.ssssssssssssssss.']);
-  const CLOUD_SMALL = sprite(['....ccc....', '..ccccccc..', '.ccccccccc.', 'ccccccccccc', '.sssssssss.']);
-  const IMPACT = sprite(['....w....', '.w..w..w.', '..w.w.w..', '...wyw...', 'wwwyyywww', '...wyw...', '..w.w.w..', '.w..w..w.', '....w....']);
-  // The score and messages are painted in the scene with a tiny 5-pixel-tall font.
-  const FONT = {
-    '0': ['###', '#.#', '#.#', '#.#', '###'], '1': ['.#.', '##.', '.#.', '.#.', '###'], '2': ['###', '..#', '###', '#..', '###'],
-    '3': ['###', '..#', '.##', '..#', '###'], '4': ['#.#', '#.#', '###', '..#', '..#'], '5': ['###', '#..', '###', '..#', '###'],
-    '6': ['###', '#..', '###', '#.#', '###'], '7': ['###', '..#', '..#', '.#.', '.#.'], '8': ['###', '#.#', '###', '#.#', '###'],
-    '9': ['###', '#.#', '###', '..#', '###'], ' ': ['..', '..', '..', '..', '..'], '!': ['#', '#', '#', '.', '#'],
-    A: ['.#.', '#.#', '###', '#.#', '#.#'], B: ['##.', '#.#', '##.', '#.#', '##.'], C: ['.##', '#..', '#..', '#..', '.##'],
-    D: ['##.', '#.#', '#.#', '#.#', '##.'], E: ['###', '#..', '##.', '#..', '###'], G: ['.##.', '#...', '#.##', '#..#', '.##.'],
-    H: ['#.#', '#.#', '###', '#.#', '#.#'], I: ['###', '.#.', '.#.', '.#.', '###'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'],
-    N: ['#..#', '##.#', '#.##', '#..#', '#..#'], O: ['.##.', '#..#', '#..#', '#..#', '.##.'], P: ['##.', '#.#', '##.', '#..', '#..'],
-    R: ['##.', '#.#', '##.', '#.#', '#.#'], S: ['.##', '#..', '.#.', '..#', '##.'], T: ['###', '.#.', '.#.', '.#.', '.#.'],
-    U: ['#.#', '#.#', '#.#', '#.#', '###'], V: ['#.#', '#.#', '#.#', '#.#', '.#.'], W: ['#...#', '#...#', '#.#.#', '##.##', '#...#']
-  };
-  const RESTART = ['...####.#.', '.##....##.', '.#....###.', '#.........', '#.........', '#........#', '.#......#.', '.##....##.', '...####...'];
-  const GULL_COLORS = { w: WHITE, l: hex('#d3e0ea'), g: hex('#a9bccd'), k: hex('#253545'), o: hex('#f39a4c'), e: hex('#1a2735'), t: hex('#e3ebf2') };
-
   window.createUnityRunner = function ({ canvas, onStateChange = function () {}, onScore = function () {} }) {
     const context = canvas.getContext('2d');
-    if (!context) throw new Error('Unity Run needs a 2D canvas.');
+    if (!context) throw new Error('Unity Runner needs a 2D canvas.');
     const sparkle = seeded(99);
     let state = 'ready';
     let frame = null;
@@ -201,15 +80,9 @@
     let untilSpawn = 1.8;
     let untilWake = 0;
     let impact = null;
-    let bestBefore = 0;
-    let flashUntil = 0;
     let destroyed = false;
+    let scale = 1;
     let viewportWidth = WIDTH;
-    let columns = WIDTH / PIXEL;
-    let image = null;
-    let pixels = null;
-    // Marks sprite pixels so the front water only tints what sits below the surface.
-    let covered = null;
     let phaseStart = 0;
 
     function setState(next) {
@@ -233,23 +106,8 @@
     function mix(a, b, amount) {
       return a + (b - a) * amount;
     }
-    function mixColor(a, b, amount) {
-      return [mix(a[0], b[0], amount), mix(a[1], b[1], amount), mix(a[2], b[2], amount)];
-    }
-    function pack(color) {
-      return (255 << 24 | Math.round(color[2]) << 16 | Math.round(color[1]) << 8 | Math.round(color[0])) >>> 0;
-    }
-    function unpack(value) {
-      return [value & 255, (value >> 8) & 255, (value >> 16) & 255];
-    }
-    function bands(stops, count) {
-      const result = [];
-      for (let index = 0; index < count; index++) {
-        const position = index / (count - 1) * (stops.length - 1);
-        const from = Math.min(stops.length - 2, Math.floor(position));
-        result.push(pack(mixColor(stops[from], stops[from + 1], position - from)));
-      }
-      return result;
+    function rgba(color, alpha) {
+      return `rgba(${Math.round(color[0])},${Math.round(color[1])},${Math.round(color[2])},${alpha === undefined ? 1 : alpha})`;
     }
     function skyAt(time) {
       let index = 0;
@@ -265,250 +123,338 @@
       return result;
     }
 
-    // ---- Pixel primitives -------------------------------------------------------------------
-    function inside(x, y) {
-      return x >= 0 && x < columns && y >= 0 && y < ROWS;
+    // ---- Drawing primitives -----------------------------------------------------------------
+    function polygon(points, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.moveTo(points[0][0], points[0][1]);
+      for (let index = 1; index < points.length; index++) context.lineTo(points[index][0], points[index][1]);
+      context.closePath();
+      context.fill();
     }
-    function plot(x, y, value) {
-      if (inside(x, y)) pixels[y * columns + x] = value;
-    }
-    function blend(x, y, color, amount) {
-      if (!inside(x, y) || amount <= 0) return;
-      const index = y * columns + x;
-      pixels[index] = pack(mixColor(unpack(pixels[index]), color, Math.min(1, amount)));
-    }
-    function span(left, y, count, color, amount) {
-      for (let x = left; x < left + count; x++) blend(x, y, color, amount);
+    function ellipse(x, y, radiusX, radiusY, color, rotation) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.ellipse(x, y, radiusX, radiusY, rotation || 0, 0, Math.PI * 2);
+      context.fill();
     }
     function wrap(value, size) {
       return ((value % size) + size) % size;
     }
-    function toColumn(x) {
-      return Math.round(x / PIXEL);
-    }
-    // Draws a sprite with an optional per-column vertical offset (used to tilt the weunity).
-    function blit(art, left, top, colors, offset) {
-      for (let row = 0; row < art.height; row++) {
-        const line = art.rows[row];
-        for (let column = 0; column < art.width; column++) {
-          const color = colors[line[column]];
-          if (!color) continue;
-          const x = left + column;
-          const y = top + row + (offset ? offset(column) : 0);
-          if (!inside(x, y)) continue;
-          pixels[y * columns + x] = color;
-          covered[y * columns + x] = 1;
-        }
-      }
-    }
-    function packed(colors) {
-      const result = {};
-      for (const key of Object.keys(colors)) result[key] = pack(colors[key]);
-      return result;
-    }
-    function disc(centerX, centerY, radius, paint) {
-      const reach = Math.ceil(radius);
-      for (let y = centerY - reach; y <= centerY + reach; y++) {
-        for (let x = centerX - reach; x <= centerX + reach; x++) {
-          const d = Math.hypot(x - centerX, y - centerY);
-          if (d <= radius) paint(x, y, d);
-        }
-      }
-    }
 
     // ---- Sky --------------------------------------------------------------------------------
     function drawSky(sky) {
-      const tones = bands([sky.skyTop, sky.skyLow], 6);
-      for (let y = 0; y < HORIZON_ROW; y++) {
-        const level = y / (HORIZON_ROW - 1) * (tones.length - 1);
-        for (let x = 0; x < columns; x++) pixels[y * columns + x] = tones[Math.min(tones.length - 1, band(level, x, y))];
-      }
+      const gradient = context.createLinearGradient(0, 0, 0, HORIZON);
+      gradient.addColorStop(0, rgba(sky.skyTop));
+      gradient.addColorStop(1, rgba(sky.skyLow));
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, viewportWidth, HORIZON + 2);
       if (sky.night > 0.25) {
         const starlight = (sky.night - 0.25) / 0.75;
+        context.fillStyle = '#ffffff';
         for (const star of STARS) {
-          const x = toColumn(star.x);
-          const y = toColumn(star.y);
-          if (x >= columns) continue;
-          const twinkle = starlight * (0.45 + 0.4 * Math.sin(clock * 2.4 + star.phase));
-          if (twinkle < 0.2) continue;
-          blend(x, y, WHITE, twinkle + 0.15);
-          // Bright stars flare into a little cross at the top of their twinkle.
-          if (star.size > 1 && twinkle > 0.62) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blend(x + dx, y + dy, WHITE, twinkle * 0.45);
+          if (star.x > viewportWidth) continue;
+          context.globalAlpha = starlight * (0.45 + 0.4 * Math.sin(clock * 2.4 + star.phase));
+          context.fillRect(star.x, star.y, star.size, star.size);
         }
+        context.globalAlpha = 1;
         drawAurora(starlight);
         drawMoon(starlight);
       }
       drawSun(sky);
     }
     function drawAurora(strength) {
-      // Curtains: dithered vertical rays under a drifting crest, brighter in slow-moving patches.
-      const ribbons = [[44, [110, 255, 190], 0], [70, [150, 140, 255], 2.2]];
+      // Curtains: thin vertical rays under a drifting crest, brighter in slow-moving patches.
+      const ribbons = [[44, '110,255,190', 0], [70, '150,140,255', 2.2]];
       for (const [base, color, phase] of ribbons) {
-        for (let x = 0; x < columns; x++) {
-          const world = x * PIXEL;
-          const top = base - 22 + Math.sin(world * 0.012 + clock * 0.45 + phase) * 13 + Math.sin(world * 0.033 + phase) * 4;
-          const patch = Math.max(0, Math.sin(world * 0.011 - clock * 0.3 + phase * 1.7));
-          const rays = 0.65 + 0.35 * Math.sin(world * 0.37 + phase + clock * 0.8);
-          const glow = strength * patch * patch * rays;
-          if (glow < 0.05) continue;
-          const first = toColumn(top);
-          const length = Math.round(64 * (0.8 + 0.4 * Math.sin(world * 0.05 + phase)) / PIXEL);
-          for (let step = 0; step < length; step++) {
-            const along = step / length;
-            const profile = along < 0.2 ? along / 0.2 : (1 - along) / 0.8;
-            const y = first + step;
-            if (y < HORIZON_ROW && glow * profile * 1.25 > threshold(x, y)) blend(x, y, color, 0.55);
-          }
+        const gradient = context.createLinearGradient(0, 0, 0, 64);
+        gradient.addColorStop(0, `rgba(${color},0)`);
+        gradient.addColorStop(0.2, `rgba(${color},0.9)`);
+        gradient.addColorStop(1, `rgba(${color},0)`);
+        context.fillStyle = gradient;
+        for (let x = 0; x < viewportWidth; x += 3) {
+          const top = base - 22 + Math.sin(x * 0.012 + clock * 0.45 + phase) * 13 + Math.sin(x * 0.033 + phase) * 4;
+          const patch = Math.max(0, Math.sin(x * 0.011 - clock * 0.3 + phase * 1.7));
+          const rays = 0.65 + 0.35 * Math.sin(x * 0.37 + phase + clock * 0.8);
+          context.globalAlpha = strength * 0.5 * patch * patch * rays;
+          context.save();
+          context.translate(x, top);
+          context.scale(1, 0.8 + 0.4 * Math.sin(x * 0.05 + phase));
+          context.fillRect(0, 0, 3, 64);
+          context.restore();
         }
       }
+      context.globalAlpha = 1;
     }
     function drawMoon(strength) {
-      const centerX = toColumn(viewportWidth - 160);
-      const centerY = toColumn(40);
-      disc(centerX, centerY, 9, (x, y, d) => {
-        if (d <= 4.4) blend(x, y, [238, 244, 255], strength);
-        else if (threshold(x, y) < 0.45 * (1 - (d - 4.4) / 4.6) * strength) blend(x, y, [220, 235, 255], 0.3);
-      });
-      for (const [dx, dy] of [[-1, -1], [1, 1], [2, -1], [-2, 1]]) blend(centerX + dx, centerY + dy, [160, 184, 214], 0.5 * strength);
+      const x = viewportWidth - 160;
+      const y = 40;
+      context.globalAlpha = strength;
+      const glow = context.createRadialGradient(x, y, 4, x, y, 46);
+      glow.addColorStop(0, 'rgba(220,235,255,0.35)');
+      glow.addColorStop(1, 'rgba(220,235,255,0)');
+      context.fillStyle = glow;
+      context.fillRect(x - 46, y - 46, 92, 92);
+      ellipse(x, y, 12, 12, '#eef4ff');
+      ellipse(x - 4, y - 3, 3, 2.6, 'rgba(160,184,214,0.45)');
+      ellipse(x + 4, y + 4, 2.2, 2, 'rgba(160,184,214,0.4)');
+      ellipse(x + 3, y - 5, 1.4, 1.3, 'rgba(160,184,214,0.35)');
+      context.globalAlpha = 1;
     }
     function drawSun(sky) {
       if (sky.sunY > HORIZON + 24) return;
-      const centerX = toColumn(viewportWidth - 92);
-      const centerY = toColumn(sky.sunY);
-      // Two dithered halos ring a flat pixel disc.
-      disc(centerX, centerY, 18, (x, y, d) => {
-        if (y >= HORIZON_ROW) return;
-        if (d <= 6.6) plot(x, y, pack(sky.sun));
-        else if (d <= 8.6) blend(x, y, sky.sun, 0.5);
-        else if (d <= 18 && threshold(x, y) < 0.5 * (1 - (d - 8.6) / 9.4)) blend(x, y, sky.sun, 0.3);
-      });
+      const x = viewportWidth - 92;
+      const y = sky.sunY;
+      const glow = context.createRadialGradient(x, y, 8, x, y, 86);
+      glow.addColorStop(0, rgba(sky.sun, 0.6));
+      glow.addColorStop(1, rgba(sky.sun, 0));
+      context.fillStyle = glow;
+      context.fillRect(x - 86, y - 86, 172, 172);
+      ellipse(x, y, 20, 20, rgba(sky.sun));
     }
-    function drawClouds(sky) {
-      for (const cloud of CLOUDS) {
-        const art = cloud.size > 0.95 ? CLOUD_BIG : CLOUD_SMALL;
-        const left = toColumn(wrap(cloud.x - distance * 0.025 * cloud.size - clock * 3, 1140) - 120);
-        const top = toColumn(cloud.y) - art.height + 2;
-        const behind = mixColor(sky.skyTop, sky.skyLow, Math.max(0, top) / HORIZON_ROW);
-        const alpha = (0.55 + 0.35 * cloud.size) * (1 - sky.night * 0.75);
-        blit(art, left, top, packed({ c: mixColor(behind, sky.cloud, alpha), s: mixColor(behind, mixColor(sky.cloud, sky.rim, 0.5), alpha) }));
+    function drawCloud(x, y, size, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      for (const [dx, dy, radius] of [[0, 0, 8], [13, -6, 11], [27, -2, 9], [38, 2, 6]]) {
+        context.moveTo(x + (dx + radius) * size, y + dy * size);
+        context.arc(x + dx * size, y + dy * size, radius * size, 0, Math.PI * 2);
       }
+      context.rect(x, y, 38 * size, 8 * size);
+      context.fill();
     }
-    function drawRidge(map, parallax, fill, shade, snow) {
-      const colors = [pack(fill), pack(mixColor(fill, shade, 0.5)), pack(snow), pack(mixColor(snow, shade, 0.25))];
-      const offset = toColumn(wrap(distance * parallax, TILE));
-      for (let x = 0; x < columns; x++) {
-        const column = map[(x + offset) % TILE_COLUMNS];
-        for (let y = Math.max(0, column.top); y <= HORIZON_ROW; y++) {
-          pixels[y * columns + x] = colors[(y <= column.snow ? 2 : 0) + (column.shade ? 1 : 0)];
+    function drawRidge(points, parallax, fill, shade, snow) {
+      const offset = -wrap(distance * parallax, TILE);
+      for (let left = offset; left < viewportWidth; left += TILE) {
+        context.fillStyle = fill;
+        context.beginPath();
+        context.moveTo(left, HORIZON + 1);
+        for (const point of points) context.lineTo(left + point.x, point.y);
+        context.lineTo(left + TILE, HORIZON + 1);
+        context.closePath();
+        context.fill();
+        for (let index = 1; index < points.length - 1; index++) {
+          const peak = points[index];
+          if (!peak.peak || left + peak.x < -90 || left + peak.x > viewportWidth + 90) continue;
+          const before = points[index - 1];
+          const after = points[index + 1];
+          const x = left + peak.x;
+          // The leeward face sits in shadow and every tall peak keeps a jagged snow cap.
+          polygon([[x, peak.y], [left + after.x, after.y], [left + after.x, HORIZON + 1], [mix(x, left + after.x, 0.2), HORIZON + 1]], shade);
+          if (HORIZON - peak.y < 24) continue;
+          const lx = mix(x, left + before.x, 0.34);
+          const ly = mix(peak.y, before.y, 0.34);
+          const rx = mix(x, left + after.x, 0.3);
+          const ry = mix(peak.y, after.y, 0.3);
+          polygon([[x, peak.y], [rx, ry], [mix(x, rx, 0.5), ry + 4], [x - 1, mix(peak.y, ly, 0.6)], [mix(x, lx, 0.55), ly + 5], [lx, ly]], snow);
         }
       }
     }
 
     // ---- Sea --------------------------------------------------------------------------------
     function drawSea(sky) {
-      const tones = bands([sky.sea, mixColor(sky.sea, sky.deep, 0.55), sky.deep], 8);
-      const rows = ROWS - 1 - HORIZON_ROW;
-      for (let y = HORIZON_ROW; y < ROWS; y++) {
-        const level = (y - HORIZON_ROW) / rows * (tones.length - 1);
-        for (let x = 0; x < columns; x++) pixels[y * columns + x] = tones[Math.min(tones.length - 1, band(level, x, y))];
-      }
-      span(0, HORIZON_ROW, columns, sky.foam, 0.45);
+      const gradient = context.createLinearGradient(0, HORIZON, 0, HEIGHT);
+      gradient.addColorStop(0, rgba(sky.sea));
+      gradient.addColorStop(0.55, rgba(sky.sea.map((value, channel) => mix(value, sky.deep[channel], 0.55))));
+      gradient.addColorStop(1, rgba(sky.deep));
+      context.fillStyle = gradient;
+      context.fillRect(0, HORIZON, viewportWidth, HEIGHT - HORIZON);
+      context.fillStyle = rgba(sky.foam, 0.55);
+      context.fillRect(0, HORIZON, viewportWidth, 1.5);
       // Glitter path under the sun or moon.
       const shine = sky.sunY < HORIZON ? sky.sun : sky.night > 0.5 ? [238, 244, 255] : null;
       if (shine) {
-        const center = sky.sunY < HORIZON ? viewportWidth - 92 : viewportWidth - 160;
-        const strength = sky.sunY < HORIZON ? 0.6 * (1 - sky.night * 0.6) : 0.4 * sky.night;
+        const x = sky.sunY < HORIZON ? viewportWidth - 92 : viewportWidth - 160;
+        const strength = sky.sunY < HORIZON ? 0.55 * (1 - sky.night * 0.6) : 0.35 * sky.night;
+        context.fillStyle = rgba(shine, strength);
         for (let y = HORIZON + 4; y < GROUND - 12; y += 5) {
           const reach = 8 + (y - HORIZON) * 0.55;
           const wobble = Math.sin(clock * 3 + y * 0.7) * reach * 0.35;
-          const width = reach * (0.4 + 0.3 * Math.sin(y + clock * 5));
-          span(toColumn(center - reach / 2 + wobble), toColumn(y), Math.max(1, toColumn(width)), shine, strength);
+          context.fillRect(x - reach / 2 + wobble, y, reach * (0.4 + 0.3 * Math.sin(y + clock * 5)), 1.5);
         }
       }
       drawWaves(sky, 9, HORIZON + 5, GROUND - 10, 0.08, 0.7);
     }
     function drawWaves(sky, rows, top, bottom, slowest, fastest) {
+      context.strokeStyle = rgba(sky.crest, 0.55);
       for (let row = 0; row < rows; row++) {
         const depth = row / (rows - 1);
-        const y = toColumn(top + depth * depth * (bottom - top));
+        const y = top + depth * depth * (bottom - top);
         const parallax = mix(slowest, fastest, depth);
-        const length = Math.max(2, toColumn(5 + depth * 18));
+        const length = 5 + depth * 18;
         const spacing = 46 + depth * 54 + (row % 3) * 9;
+        context.lineWidth = 1 + depth;
+        context.beginPath();
         for (let x = wrap(row * 53 - distance * parallax, spacing) - 40; x < viewportWidth + 40; x += spacing) {
-          const left = toColumn(x + wrap(x * 7.3 + row * 31, 23) - 11);
-          // Near crests get a raised middle so they read as little pixel wavelets.
-          span(left, y, length, sky.crest, 0.5);
-          if (depth > 0.5 && length > 3) span(left + Math.floor(length / 4), y - 1, Math.ceil(length / 2), sky.crest, 0.35);
+          const jitter = wrap(x * 7.3 + row * 31, 23) - 11;
+          context.moveTo(x + jitter, y);
+          context.quadraticCurveTo(x + jitter + length / 2, y - 1.5 - depth * 2, x + jitter + length, y);
         }
+        context.stroke();
       }
     }
     function drawFrontWater(sky) {
-      const scroll = toColumn(distance);
-      for (let x = 0; x < columns; x++) {
-        const lifted = Math.sin((x * PIXEL + distance) * 0.045) > 0.55;
-        const surface = SURFACE_ROW - (lifted ? 1 : 0);
-        for (let y = surface + 1; y < ROWS; y++) {
-          // Anything under the surface takes on the water's colour.
-          if (covered[y * columns + x]) blend(x, y, mixColor(sky.sea, sky.deep, (y - surface) / (ROWS - surface)), 0.5);
-        }
-        if (!covered[surface * columns + x]) blend(x, surface, sky.foam, lifted || wrap(x + scroll, 9) < 2 ? 0.6 : 0.28);
+      const swell = x => SURFACE + Math.sin((x + distance) * 0.045) * 1.6 + Math.sin((x + distance * 1.3) * 0.11) * 0.7;
+      context.fillStyle = rgba(sky.sea, 0.52);
+      context.beginPath();
+      context.moveTo(0, HEIGHT);
+      for (let x = 0; x <= viewportWidth + 10; x += 10) context.lineTo(x, swell(x));
+      context.lineTo(viewportWidth + 10, HEIGHT);
+      context.closePath();
+      context.fill();
+      const depth = context.createLinearGradient(0, GROUND, 0, HEIGHT);
+      depth.addColorStop(0, rgba(sky.deep, 0));
+      depth.addColorStop(1, rgba(sky.deep, 0.7));
+      context.fillStyle = depth;
+      context.fillRect(0, GROUND, viewportWidth, HEIGHT - GROUND);
+      context.strokeStyle = rgba(sky.foam, 0.4);
+      context.lineWidth = 1.2;
+      context.beginPath();
+      for (let x = 0; x <= viewportWidth + 10; x += 10) {
+        if (x === 0) context.moveTo(x, swell(x));
+        else context.lineTo(x, swell(x));
       }
+      context.stroke();
       drawWaves(sky, 5, GROUND + 9, HEIGHT - 8, 1.05, 1.5);
     }
 
     // ---- Hazards ----------------------------------------------------------------------------
+    // Three iceberg silhouettes share one hitbox; only the facets differ.
+    const ICEBERGS = [
+      { lit: [[-3, 0], [3, -20], [11, -38], [13, -14], [9, 0]], shade: [[11, -38], [19, -25], [23, -29], [30, 0], [9, 0], [13, -14]], deep: [[11, -38], [13, -14], [9, 0], [17, 0], [17, -19]], shine: [[3, -20], [11, -38], [7, -20]] },
+      { lit: [[-3, 0], [0, -20], [6, -31], [11, -25], [18, -38], [16, -12], [13, 0]], shade: [[18, -38], [25, -22], [30, 0], [13, 0], [16, -12]], deep: [[6, -31], [9, -14], [5, 0], [2, -10]], shine: [[0, -20], [6, -31], [4, -19]] },
+      { lit: [[-3, 0], [-1, -25], [5, -33], [16, -36], [14, -16], [12, 0]], shade: [[16, -36], [25, -32], [28, -16], [30, 0], [12, 0], [14, -16]], deep: [[16, -36], [14, -16], [19, -8], [21, -28]], shine: [[-1, -25], [5, -33], [14, -34], [4, -28]] }
+    ];
     function drawIce(obstacle, sky) {
-      const art = ICEBERGS[obstacle.variant % ICEBERGS.length];
-      const left = toColumn(obstacle.x - 3);
-      // The submerged base shows through the water as a dithered shelf.
-      for (let row = 0; row < 5; row++) {
-        for (let x = left - 1 + (row >> 1); x <= left + art.width - (row >> 1); x++) {
-          if (threshold(x, GROUND_ROW + row) < 0.55 - row * 0.09) blend(x, GROUND_ROW + row, sky.iceDeep, 0.6);
-        }
-      }
-      blit(art, left, GROUND_ROW - art.height, packed({ o: mixColor(sky.iceDeep, sky.deep, 0.35), W: sky.ice, S: sky.iceShade, D: sky.iceDeep, H: WHITE }));
+      const x = obstacle.x;
+      const shape = ICEBERGS[obstacle.variant % ICEBERGS.length];
+      const at = points => points.map(([dx, dy]) => [x + dx, GROUND + dy]);
+      polygon([[x - 4, GROUND], [x + 31, GROUND], [x + 35, GROUND + 14], [x - 8, GROUND + 14]], rgba(sky.iceDeep, 0.45));
+      polygon(at(shape.lit), rgba(sky.ice));
+      polygon(at(shape.shade), rgba(sky.iceShade));
+      polygon(at(shape.deep), rgba(sky.iceDeep, 0.8));
+      polygon(at(shape.shine), 'rgba(255,255,255,0.9)');
     }
     function drawIceFoam(obstacle, sky) {
-      const left = toColumn(obstacle.x - 3);
-      const lap = Math.round(Math.sin(clock * 6 + obstacle.x * 0.05));
-      span(left - 1 - lap, SURFACE_ROW, 2, sky.foam, 0.9);
-      span(left + 11 + lap, SURFACE_ROW, 2, sky.foam, 0.9);
-      span(left + 1 - lap, SURFACE_ROW + 1, 10 + lap * 2, sky.foam, 0.8);
+      const lap = Math.sin(clock * 6 + obstacle.x * 0.05) * 1.5;
+      context.strokeStyle = rgba(sky.foam, 0.85);
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.ellipse(obstacle.x + 13.5, SURFACE + 1, 21 + lap, 2.8, 0, 0, Math.PI);
+      context.stroke();
     }
     function drawGull(obstacle, sky) {
+      const x = obstacle.x;
+      const y = obstacle.y;
       const flap = Math.sin(clock * 13 + obstacle.x * 0.02);
-      const art = GULL_FRAMES[flap > 0.4 ? 0 : flap > -0.4 ? 1 : 2];
-      const left = toColumn(obstacle.x - 4);
-      span(left + 3, SURFACE_ROW - 1, 7, sky.deep, 0.3);
-      blit(art, left, toColumn(obstacle.y - 9), packed(GULL_COLORS));
+      // Downstrokes stay above the bird's hitbox so the wing never looks like it touched a diving weunity.
+      const lift = flap > 0 ? 15 * flap : 5 * flap;
+      ellipse(x + 16, SURFACE - 1, 12, 2, rgba(sky.deep, 0.25));
+      polygon([[x + 13, y + 8], [x + 19, y + 8], [x + 25, y + 8 - lift * 0.8], [x + 18, y + 8 - lift * 0.6]], '#b9c9d8');
+      ellipse(x + 16, y + 10, 11, 4.6, '#ffffff', 0.05);
+      polygon([[x + 25, y + 8], [x + 32, y + 6], [x + 31, y + 12], [x + 25, y + 12]], '#e3ebf2');
+      ellipse(x + 6, y + 7.5, 4.6, 4.4, '#ffffff');
+      polygon([[x + 2, y + 6.8], [x - 4, y + 8.4], [x + 2, y + 9.8]], '#f39a4c');
+      ellipse(x + 4.8, y + 6.6, 0.95, 0.95, '#1a2735');
+      polygon([[x + 10, y + 8], [x + 20, y + 8], [x + 27, y + 8 - lift], [x + 16, y + 8 - lift * 0.7]], '#d3e0ea');
+      polygon([[x + 21.5, y + 8 - lift * 0.78], [x + 27, y + 8 - lift], [x + 24.5, y + 8 - lift * 0.68]], '#253545');
     }
 
     // ---- Unity -------------------------------------------------------------------------------
     function drawUnity(sky) {
       const swimming = state === 'running' && height === 0;
-      const bob = swimming && dive < 0.5 ? Math.round(Math.sin(clock * 7) * 0.7) : 0;
+      const bob = swimming ? Math.sin(clock * 7) * 1.2 : 0;
       const tilt = height > 0 ? Math.max(-0.32, Math.min(0.38, -velocity / 1300)) : 0;
-      // Tilting shears the sprite column by column in eighth-pixel steps, so it never smears.
-      const shear = Math.round(Math.tan(tilt) * 8) / 8;
-      const tail = swimming ? Math.round(Math.sin(clock * 9)) : height > 0 ? Math.round(Math.sin(clock * 16) * 0.8) : 0;
-      const offset = column => Math.round((column - 21) * shear) + (column < 7 ? tail : 0);
-      const left = toColumn(PLAYER_X) - 10;
-      // Ducking dives under the surface: the hitbox shrinks while the front water tints the body.
-      const top = toColumn(GROUND - height + dive * 23) + bob - 22;
+      const tail = swimming ? Math.sin(clock * 9) * 3 : height > 0 ? Math.sin(clock * 16) * 2 : 0;
+      const fin = mix(1, 0.25, dive);
       if (height > 0) {
         const fade = Math.max(0, 1 - height / 180);
-        const reach = Math.round(10 * (0.5 + fade / 2));
-        span(toColumn(PLAYER_X + 34) - reach, SURFACE_ROW, reach * 2, sky.deep, 0.5 * fade);
+        ellipse(PLAYER_X + 34, SURFACE, 30 * (0.5 + fade / 2), 2.6, rgba(sky.deep, 0.35 * fade));
       }
-      const over = state === 'gameover';
-      const body = hex('#0d1926');
-      blit(dive > 0.5 ? UNITY_DIVE : UNITY, left, top, packed({
-        r: mixColor(hex('#2a3f55'), sky.rim, 0.6), g: hex('#22374c'), b: body, k: hex('#060c14'), s: hex('#3a4d61'),
-        w: WHITE, l: hex('#c6d8e6'), E: over ? body : WHITE, e: over ? body : hex('#0a1622')
-      }), offset);
-      if (over) blit(UNITY_X_EYES, left + 30, top + 11, packed({ w: WHITE }), column => offset(column + 30));
-      // A little spout says hello before the first run.
-      if (state === 'ready') blit(SPOUT, left + 24, top + 1, packed({ f: sky.foam }));
+      context.save();
+      // Ducking dives under the surface: the hitbox shrinks while the front water tints the body.
+      context.translate(PLAYER_X, GROUND - height + bob * (1 - dive) + dive * 23);
+      context.translate(34, -22);
+      context.rotate(tilt);
+      context.translate(-34, 22);
+      const body = context.createLinearGradient(0, -48, 0, 2);
+      body.addColorStop(0, '#2a3f55');
+      body.addColorStop(0.5, '#0d1926');
+      body.addColorStop(1, '#060c14');
+      context.fillStyle = body;
+      context.beginPath();
+      context.moveTo(6, -27);
+      context.quadraticCurveTo(-6, -22, -12, -19 + tail * 0.5);
+      context.quadraticCurveTo(-19, -29 + tail, -28, -31 + tail);
+      context.quadraticCurveTo(-21, -22 + tail, -22, -17 + tail);
+      context.quadraticCurveTo(-21, -12 + tail, -28, -5 + tail);
+      context.quadraticCurveTo(-18, -8 + tail, -11, -16 + tail * 0.5);
+      context.quadraticCurveTo(-4, -12, 6, -12);
+      context.closePath();
+      context.fill();
+      context.beginPath();
+      context.moveTo(22, -42);
+      context.quadraticCurveTo(mix(22, 15, 1 - fin), -42 - 12 * fin, mix(23, 4, 1 - fin), -42 - 24 * fin);
+      context.quadraticCurveTo(38, -42 - 14 * fin, 42, -43);
+      context.closePath();
+      context.fill();
+      context.beginPath();
+      context.moveTo(-2, -20);
+      context.bezierCurveTo(6, -37, 28, -47, 48, -43);
+      context.bezierCurveTo(62, -41, 74, -33, 74, -24);
+      context.bezierCurveTo(74, -14, 62, -7, 47, -5);
+      context.bezierCurveTo(27, -2, 7, -7, -2, -20);
+      context.fill();
+      context.strokeStyle = rgba(sky.rim, 0.55);
+      context.lineWidth = 1.4;
+      context.beginPath();
+      context.moveTo(6, -31);
+      context.bezierCurveTo(14, -40, 30, -46, 46, -44);
+      context.stroke();
+      ellipse(16, -38.5, 8, 2.6, 'rgba(190,210,228,0.28)', -0.28);
+      context.fillStyle = '#ffffff';
+      context.beginPath();
+      context.moveTo(73, -21);
+      context.bezierCurveTo(68, -9, 47, -4, 27, -7);
+      context.bezierCurveTo(42, -11, 59, -12, 73, -21);
+      context.fill();
+      context.beginPath();
+      context.moveTo(31, -8.5);
+      context.bezierCurveTo(19, -6, 8, -12, 5, -22);
+      context.bezierCurveTo(13, -16, 23, -15, 33, -14);
+      context.closePath();
+      context.fill();
+      ellipse(50, -31.5, 9, 3.8, '#ffffff', -0.16);
+      if (state === 'gameover') {
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 1.6;
+        context.beginPath();
+        context.moveTo(59, -32);
+        context.lineTo(64, -27);
+        context.moveTo(64, -32);
+        context.lineTo(59, -27);
+        context.stroke();
+      } else {
+        ellipse(61.5, -29.5, 2.5, 2.5, '#ffffff');
+        ellipse(62.2, -29.5, 1.4, 1.5, '#0a1622');
+        ellipse(62.8, -30.3, 0.55, 0.55, '#ffffff');
+      }
+      context.fillStyle = '#0b1622';
+      context.beginPath();
+      context.moveTo(36, -14);
+      context.quadraticCurveTo(41, -6, 33, 3);
+      context.quadraticCurveTo(28, -3, 30, -12);
+      context.closePath();
+      context.fill();
+      if (state === 'ready') {
+        // A little spout says hello before the first run.
+        context.fillStyle = rgba(sky.foam, 0.9);
+        for (const [dx, dy, radius] of [[44, -50, 2.2], [40, -55, 1.8], [48, -55, 1.8], [36, -58, 1.4], [52, -58, 1.4], [44, -59, 1.6]]) {
+          context.beginPath();
+          context.arc(dx, dy, radius, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+      context.restore();
     }
 
     // ---- Particles --------------------------------------------------------------------------
@@ -540,83 +486,43 @@
     function drawParticles(sky) {
       for (const particle of particles) {
         const fade = 1 - particle.age / particle.life;
-        const x = toColumn(particle.x);
-        const y = toColumn(particle.y);
-        if (particle.kind === 'foam') {
-          const reach = Math.max(1, Math.round(particle.size * (1 + particle.age * 2) / PIXEL));
-          span(x - reach, y, reach * 2, sky.foam, 0.7 * fade);
-        } else if (particle.kind === 'bubble') {
-          if (particle.size > 1.6) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) blend(x + dx, y + dy, sky.foam, 0.6 * fade);
-          else blend(x, y, sky.foam, 0.6 * fade);
-        } else {
-          blend(x, y, sky.foam, 0.95 * fade);
-          if (particle.size > 2.2) blend(x + 1, y, sky.foam, 0.7 * fade);
-        }
+        if (particle.kind === 'foam') ellipse(particle.x, particle.y, particle.size * (1 + particle.age * 2), 1.2, rgba(sky.foam, 0.7 * fade));
+        else if (particle.kind === 'bubble') {
+          context.strokeStyle = rgba(sky.foam, 0.6 * fade);
+          context.lineWidth = 0.8;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          context.stroke();
+        } else ellipse(particle.x, particle.y, particle.size, particle.size, rgba(sky.foam, 0.95 * fade));
       }
     }
     function drawImpact(sky) {
-      if (impact) blit(IMPACT, toColumn(impact.x) - 4, toColumn(impact.y) - 4, packed({ w: sky.foam, y: hex('#ffd36b') }));
-    }
-
-    // ---- Score and messages -----------------------------------------------------------------
-    function measure(value, gap) {
-      let width = -gap;
-      for (const character of value) width += FONT[character][0].length + gap;
-      return width;
-    }
-    function stamp(rows, left, top, color) {
-      rows.forEach((line, y) => {
-        for (let x = 0; x < line.length; x++) if (line[x] === '#') plot(left + x, top + y, color);
-      });
-    }
-    function write(value, left, top, color, gap) {
-      for (const character of value) {
-        stamp(FONT[character], left, top, color);
-        left += FONT[character][0].length + gap;
+      if (!impact) return;
+      context.fillStyle = rgba(sky.foam, 0.92);
+      context.beginPath();
+      for (let point = 0; point < 16; point++) {
+        const angle = point / 16 * Math.PI * 2;
+        const radius = point % 2 ? 6 : 15;
+        context.lineTo(impact.x + Math.cos(angle) * radius, impact.y + Math.sin(angle) * radius);
       }
-    }
-    function centered(value, top, color, gap) {
-      write(value, Math.round((columns - measure(value, gap)) / 2), top, color, gap);
-    }
-    function drawHud(sky) {
-      // Plain ink like the dino page: dark on a bright sky, light once dusk sets in.
-      const behind = mixColor(sky.skyTop, sky.skyLow, 0.3);
-      const bright = behind[0] * 0.3 + behind[1] * 0.59 + behind[2] * 0.11 > 140;
-      const ink = bright ? hex('#10273b') : hex('#f4fbff');
-      const color = pack(ink);
-      const pad = value => String(value).padStart(5, '0');
-      if (state !== 'ready' || best > 0) {
-        const current = pad(score);
-        const right = columns - 5 - measure(current, 1);
-        const blinking = clock < flashUntil && Math.floor((flashUntil - clock) / 0.2) % 2 === 1;
-        if (!blinking) write(current, right, 4, color, 1);
-        if (best > 0) {
-          const record = 'HI ' + pad(best);
-          write(record, right - 6 - measure(record, 1), 4, pack(mixColor(ink, behind, 0.4)), 1);
-        }
-      }
-      if (state === 'ready') centered('PRESS SPACE TO SWIM', 16, color, 1);
-      else if (state === 'paused') {
-        centered('PAUSED', 14, color, 2);
-        centered('PRESS SPACE', 23, color, 1);
-      } else if (state === 'gameover') {
-        // Sits below the score row so narrow panels never crowd the two together.
-        if (score > bestBefore) centered('NEW BEST!', 12, pack(hex(bright ? '#b5650d' : '#ffd36b')), 1);
-        centered('GAME OVER', 20, color, 2);
-        stamp(RESTART, Math.round(columns / 2) - 5, 29, color);
-      }
+      context.closePath();
+      context.fill();
+      ellipse(impact.x, impact.y, 4, 4, '#ffd36b');
     }
 
     // ---- Frame ------------------------------------------------------------------------------
     function draw() {
       if (destroyed) return;
       const sky = skyAt(wrap(phaseStart + distance / CYCLE, 1));
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, WIDTH, HEIGHT);
       drawSky(sky);
-      drawClouds(sky);
-      drawRidge(FAR_RIDGE, 0.03, sky.haze, mixColor(sky.haze, sky.deep, 0.25), mixColor(sky.haze, sky.snow, 0.85));
-      drawRidge(NEAR_RIDGE, 0.07, sky.ridge, mixColor(sky.ridge, sky.deep, 0.35), sky.snow);
-      // Clouds are sprites too, but only hazards and the weunity take the underwater tint.
-      covered.fill(0);
+      for (const cloud of CLOUDS) {
+        const x = wrap(cloud.x - distance * 0.025 * cloud.size - clock * 3, 1140) - 120;
+        drawCloud(x, cloud.y, cloud.size, rgba(sky.cloud, (0.55 + 0.35 * cloud.size) * (1 - sky.night * 0.75)));
+      }
+      drawRidge(FAR_RIDGE, 0.03, rgba(sky.haze), rgba(sky.deep, 0.08), rgba(sky.snow, 0.85));
+      drawRidge(NEAR_RIDGE, 0.07, rgba(sky.ridge), rgba(sky.deep, 0.12), rgba(sky.snow));
       drawSea(sky);
       for (const obstacle of obstacles) {
         if (obstacle.kind === 'bird') drawGull(obstacle, sky);
@@ -627,8 +533,6 @@
       for (const obstacle of obstacles) if (obstacle.kind === 'ice') drawIceFoam(obstacle, sky);
       drawParticles(sky);
       if (state === 'gameover') drawImpact(sky);
-      drawHud(sky);
-      context.putImageData(image, 0, 0);
     }
     function intersects(a, b) {
       return a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
@@ -638,8 +542,6 @@
       distance += worldSpeed*dt;
       clock += dt;
       const nextScore = Math.floor(distance/10);
-      // Blink the score at every hundred, like a little arcade fanfare.
-      if (Math.floor(nextScore / 100) > Math.floor(score / 100)) flashUntil = clock + 1.2;
       if (nextScore !== score) {
         score = nextScore;
         best = Math.max(best, score);
@@ -696,8 +598,6 @@
     function start() {
       if (destroyed || state === 'running') return;
       if (state !== 'paused') {
-        bestBefore = best;
-        flashUntil = 0;
         distance = 0;
         score = 0;
         height = 0;
@@ -735,20 +635,17 @@
     function resize() {
       if (destroyed) return;
       const width = Math.max(1,canvas.parentElement.getBoundingClientRect().width);
+      const ratio = Math.min(window.devicePixelRatio || 1,3);
       // Dark themes open the run under the aurora; light themes start at midday.
       phaseStart = parseFloat(window.getComputedStyle(canvas).getPropertyValue('--game-phase')) || 0;
       // Crop distant scenery on narrow panels instead of shrinking the weunity to a speck.
       // World coordinates, obstacle timing and collision geometry stay the same.
       viewportWidth = Math.min(WIDTH, Math.max(480, width));
-      columns = Math.ceil(viewportWidth / PIXEL);
-      // The canvas holds one device pixel per art pixel; CSS scales it up without smoothing.
-      canvas.width = columns;
-      canvas.height = ROWS;
+      canvas.width = Math.round(width*ratio);
+      canvas.height = Math.round(width*HEIGHT/viewportWidth*ratio);
       canvas.style.width = '100%';
       canvas.style.height = 'auto';
-      image = context.createImageData(columns, ROWS);
-      pixels = new Uint32Array(image.data.buffer);
-      covered = new Uint8Array(columns * ROWS);
+      scale = canvas.width/viewportWidth;
       draw();
     }
     resize();
