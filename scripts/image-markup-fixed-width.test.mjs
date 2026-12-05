@@ -105,3 +105,31 @@ test('a JPEG noted by the earlier mirror spelling (UNITY-PENDING) opens as a pla
   // The flattened image (markup burned in) and the embedded original bytes are untouched in the file.
   assert.ok(latin1(bytes).includes('UNTY-MARKUP\0'), 'markup segments with the original are still in the file')
 })
+
+test('opening that legacy JPEG in the editor: a plain image whose Clear and save keep the file byte for byte', async () => {
+  let sync
+  try {
+    sync = await import('../src/document-sync.js')
+  } catch {
+    return // releases before the document session (1.x)
+  }
+  const [, flattened, original] = cases[1]
+  const saved = box.writeMarkup('jpeg', flattened, original, scene)
+  const noted = box.withPendingMark('jpeg', saved)
+  const at = latin1(noted).indexOf('UNTY-PENDING\0')
+  const legacy = Buffer.concat([noted.subarray(0, at), Buffer.from('UNITY-PENDING\0', 'latin1'), noted.subarray(at + 13)])
+  legacy.writeUInt16BE(Buffer.from(noted.subarray(at - 2, at)).readUInt16BE(0) + 1, at - 2)
+  const bytes = new Uint8Array(legacy)
+  const value = sync.decodeImage({ bytes: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) })
+  // Opens: no shapes, nothing to redraw; the whole file (legacy note and old markup segments included)
+  // is both what is shown and what Clear all keeps.
+  assert.equal(value.format, 'jpeg')
+  assert.deepEqual(value.shapes, [])
+  assert.equal(value.hadMarkup, false)
+  assert.ok(box.sameBytes(value.file, bytes))
+  assert.ok(box.sameBytes(value.original, bytes), 'Clear all saves the file unchanged')
+  assert.ok(box.sameBytes(new Uint8Array(sync.encodeImage(value).bytes), bytes), 'saving untouched writes the same bytes')
+  // New markup on top embeds the whole legacy file as its original, so clearing it later restores it exactly.
+  const remarked = box.writeMarkup('jpeg', jpeg([7, 7]), value.original, scene)
+  assert.ok(box.sameBytes(box.readMarkup(remarked).original, bytes))
+})
