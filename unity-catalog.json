@@ -419,9 +419,9 @@
             },
             "screenshots": [
               {
-                "path": "assets/7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45.png",
+                "path": "assets/f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed.png",
                 "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
-                "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
+                "sha256": "f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed",
                 "width": 1600,
                 "height": 1000
               }
@@ -456,9 +456,9 @@
             },
             "screenshots": [
               {
-                "path": "assets/7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45.png",
+                "path": "assets/f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed.png",
                 "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
-                "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
+                "sha256": "f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed",
                 "width": 1600,
                 "height": 1000
               }
@@ -2399,9 +2399,9 @@
           "license": "MIT",
           "images": {
             "cover": {
-              "path": "assets/9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4.png",
+              "path": "assets/7e2b18af7ece101a24c0ece496614e01171f45f505e7eca31f8d52c88000aecc.png",
               "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions.",
-              "sha256": "9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4",
+              "sha256": "7e2b18af7ece101a24c0ece496614e01171f45f505e7eca31f8d52c88000aecc",
               "width": 1600,
               "height": 1000
             }
@@ -2448,9 +2448,9 @@
           "license": "MIT",
           "images": {
             "cover": {
-              "path": "assets/8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33.png",
+              "path": "assets/a024eec6ae17797e2f3aa0621f45516cfef1b95b6ad773817f061754e7cc3be1.png",
               "alt": "Unity editor highlighting a neutral HTTP request to a local sample server.",
-              "sha256": "8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33",
+              "sha256": "a024eec6ae17797e2f3aa0621f45516cfef1b95b6ad773817f061754e7cc3be1",
               "width": 1600,
               "height": 1000
             }
@@ -2839,7 +2839,24 @@
             }
           ],
           "license": "MIT",
-          "images": {}
+          "images": {
+            "cover": {
+              "path": "assets/fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b.png",
+              "sha256": "fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b",
+              "width": 1600,
+              "height": 1000,
+              "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game."
+            },
+            "screenshots": [
+              {
+                "path": "assets/6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12.png",
+                "sha256": "6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12",
+                "width": 800,
+                "height": 500,
+                "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game."
+              }
+            ]
+          }
         },
         {
           "version": "1.2.3",
@@ -3287,17 +3304,17 @@
           "license": "MIT",
           "images": {
             "cover": {
-              "path": "assets/735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71.png",
-              "alt": "SQLite Browser in Unity displaying three invented measurements from a read-only sample database.",
-              "sha256": "735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71",
+              "path": "assets/97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb.png",
+              "alt": "SQLite Browser in Unity displaying a read-only sample database with 72 invented rows and nine columns.",
+              "sha256": "97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb",
               "width": 1600,
               "height": 1000
             },
             "screenshots": [
               {
-                "path": "assets/5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46.png",
-                "alt": "SQLite Browser in Unity filtering the sample measurements table to the alpha row.",
-                "sha256": "5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46",
+                "path": "assets/75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999.png",
+                "alt": "SQLite Browser in Unity filtering 72 invented measurements to 36 Ready rows, with nine sample columns.",
+                "sha256": "75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999",
                 "width": 1600,
                 "height": 1000
               }
