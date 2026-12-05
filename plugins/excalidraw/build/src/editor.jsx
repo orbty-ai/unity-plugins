@@ -1,253 +1,304 @@
-// Unity custom editor for .excalidraw files. Unity owns the buffer, dirty state and saving; this frame
-// renders the document's text and posts full-text edits back (see build/README.md).
-// The baseline, version gating, `source` preservation and flush follow stablyai/orca#27413 by
-// Roughriver74, which first brought Excalidraw into Unity's editor.
-import './sandbox-shims.js'
-import { useEffect, useRef, useState } from 'react'
+// Unity custom editor for .excalidraw files, and for .excalidraw.svg and .excalidraw.png images that
+// embed their scene (editor/image.html). Unity owns the buffer, dirty state and saving; the
+// document session (scene-sync.js) sends the canvas's changes and merges outside ones, and an
+// image's picture is drawn again after each change (picture-sync.js; see build/README.md).
+// `source` preservation and the load baseline follow stablyai/orca#27413 by
+// Roughriver74, which first brought Excalidraw into Unity's editor. main.js imports this file.
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   CaptureUpdateAction,
   Excalidraw,
   MainMenu,
   WelcomeScreen,
+  defaultLang,
   getNonDeletedElements,
   hashElementsVersion,
+  isElementLink,
+  languages,
   restore,
-  serializeAsJSON
+  serializeAsJSON,
+  useHandleLibrary
 } from '@excalidraw/excalidraw'
 import '@excalidraw/excalidraw/index.css'
-import { parseExcalidrawScene, withExcalidrawSceneSource } from './excalidraw-scene.js'
+import { SAVED_APP_STATE, editedScene, openSceneSession, pickSavedAppState } from './scene-sync.js'
+import { syncPicture } from './picture-sync.js'
+import { SCALES, drawPicture, lookOf, rememberLook } from './picture-render.js'
+import { libraryAdapter, onLibraryStored } from './library-storage.js'
+import { canSaveFiles } from './unity-file-access.js'
+import { effectiveTheme, onThemePreferenceStored, readThemePreference, storeThemePreference } from './theme-preference.js'
 
-const EDIT_DEBOUNCE_MS = 250
+const EXTERNAL_LINK = /^(https?|mailto):/i
+/** Set by image.html: the document is an .excalidraw.svg or .excalidraw.png picture. */
+const IMAGE = document.documentElement.dataset.document === 'image'
 
-const UI_OPTIONS = {
-  canvasActions: {
-    // Why: the frame has no file system or downloads; Unity saves the document itself.
-    loadScene: false,
-    saveToActiveFile: false,
-    export: false,
-    saveAsImage: false,
-    toggleTheme: false,
-    changeViewBackgroundColor: true,
-    clearCanvas: true
-  },
-  tools: { image: true }
+/** Host APIs beyond the document. Read once Unity's hello has arrived, which can change them. */
+function readFeatures() {
+  return {
+    saveFiles: canSaveFiles(),
+    openLinks:
+      typeof window.weunity?.shell?.openExternal === 'function' &&
+      window.weunity.host?.has?.('shell.openExternal') !== false
+  }
 }
 
-function readTheme() {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+function uiOptions(features) {
+  return {
+    canvasActions: {
+      // Why: Unity owns the document and saves it; "Save to…" and image export write copies elsewhere.
+      loadScene: false,
+      saveToActiveFile: false,
+      export: features.saveFiles ? { saveFileToDisk: true } : false,
+      saveAsImage: features.saveFiles,
+      // Why: the canvas theme can differ from Unity's; the menu's Theme item and Shift+Alt+D pick it.
+      toggleTheme: true,
+      changeViewBackgroundColor: true,
+      clearCanvas: true
+    },
+    tools: { image: true }
+  }
+}
+
+/** The first of Unity's UI locale and the browser languages that Excalidraw has a translation for. */
+function pickLanguage() {
+  const codes = languages.map((language) => language.code)
+  const tags = [window.weunity?.locale, ...(navigator.languages ?? [navigator.language])]
+  for (const tag of tags.filter((tag) => typeof tag === 'string' && tag !== '')) {
+    const exact = codes.find((code) => code.toLowerCase() === tag.toLowerCase())
+    const base = tag.split('-')[0].toLowerCase()
+    const sameLanguage = codes.find((code) => code.split('-')[0].toLowerCase() === base)
+    if (exact ?? sameLanguage) {
+      return exact ?? sameLanguage
+    }
+  }
+  return defaultLang.code
 }
 
 /** Changes that reach the saved file; selection, scroll and zoom do not. */
 function sceneVersion(elements, appState, files) {
-  return [
-    hashElementsVersion(elements),
-    appState.viewBackgroundColor,
-    appState.gridModeEnabled,
-    appState.gridSize,
-    appState.gridStep,
-    Object.keys(files).length
-  ].join(':')
+  return [hashElementsVersion(elements), ...SAVED_APP_STATE.map((key) => appState[key]), Object.keys(files).length].join(':')
 }
 
-function restoreScene(data) {
-  return restore(data, null, null, { repairBindings: true })
-}
+const restoreScene = (scene) => restore(scene, null, null, { repairBindings: true })
+const serialize = (scene) => serializeAsJSON(getNonDeletedElements(scene.elements), scene.appState, scene.files, 'local')
+const readUnityTheme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
+/** Unity's theme, the picked preference ('light', 'dark' or 'system' for Unity's), and the theme shown. */
 function useTheme() {
-  const [theme, setTheme] = useState(readTheme)
+  const [unityTheme, setUnityTheme] = useState(readUnityTheme)
+  const [preference, setPreference] = useState(readThemePreference)
   useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(readTheme()))
+    const observer = new MutationObserver(() => setUnityTheme(readUnityTheme()))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     return () => observer.disconnect()
   }, [])
-  return theme
+  useEffect(() => onThemePreferenceStored(setPreference), [])
+  const pick = (next) => {
+    storeThemePreference(next)
+    setPreference(next)
+  }
+  return { theme: effectiveTheme(preference, unityTheme), preference, pick }
 }
 
-function App() {
-  const theme = useTheme()
-  const [view, setView] = useState({ status: 'waiting' })
-  const apiRef = useRef(null)
-  // Mutable editing session; message handlers and onChange read it without re-rendering.
-  const session = useRef({
-    source: undefined,
-    readOnly: true,
-    // Why: Excalidraw repairs and normalizes scenes as it loads them, so the baseline is the first
-    // scene onChange reports after a load, not the raw text; otherwise opening a file dirties it.
-    awaitingBaseline: false,
-    baseline: null,
-    // The Unity document version the canvas shows; every edit names it so Unity can refuse stale ones.
-    documentVersion: null,
-    version: null,
-    latest: null,
-    lastPosted: null,
-    timer: undefined,
-    mounts: 0
-  })
+function onLinkOpen(element, event, api, features) {
+  event.preventDefault()
+  const link = element.link
+  if (isElementLink(link)) {
+    api?.scrollToContent(link, { animate: true })
+  } else if (features.openLinks && EXTERNAL_LINK.test(link)) {
+    // Why the toast: otherwise a link Unity could not ask about (say, its window was hidden) does
+    // nothing at all. A cancelled prompt was the person's choice, so it shows nothing.
+    const couldNotAsk = () => api?.setToast({ message: "Unity couldn't ask to open this link", closable: true })
+    window.weunity.shell.openExternal(link).then((result) => {
+      if (result?.opened === false && result.reason === 'consent-unavailable') {
+        couldNotAsk()
+      }
+    }, couldNotAsk)
+  }
+}
 
+function PersistedLibrary({ api }) {
+  useHandleLibrary({ excalidrawAPI: api, adapter: libraryAdapter })
+  // Why: another tab's save would otherwise be overwritten by this tab's next one.
+  useEffect(() => onLibraryStored((libraryItems) => api.updateLibrary({ libraryItems })), [api])
+  return null
+}
+
+/**
+ * The main menu's picture options for an image: how this file's picture is drawn. A new file's
+ * picture starts with the options last picked.
+ */
+function PictureOptions({ doc, picture }) {
+  const [look, setLook] = useState(null)
+  // Why read on each replacement: an outside change can bring a picture with another look.
+  const [read, setRead] = useState(0)
   useEffect(() => {
-    const s = session.current
-
-    const serialize = ({ elements, appState, files }) =>
-      withExcalidrawSceneSource(
-        serializeAsJSON(getNonDeletedElements(elements), appState, files, 'local'),
-        s.source
-      )
-
-    const flush = () => {
-      window.clearTimeout(s.timer)
-      s.timer = undefined
-      if (s.readOnly || s.baseline === null || s.latest === null || s.documentVersion === null) {
-        return
-      }
-      const next = serialize(s.latest)
-      if (next === s.baseline) {
-        return
-      }
-      s.baseline = next
-      s.lastPosted = next
-      return window.weunity.document
-        .applyEdit({ baseVersion: s.documentVersion, content: { kind: 'text', text: next } })
-        .catch(() => {
-          // Unity kept its text: forget what this canvas last sent, so the next change sends the
-          // whole scene again (a conflict also brings the newer document, which reloads the canvas).
-          s.baseline = ''
-          s.lastPosted = null
-        })
+    const replaced = doc.onReplace(() => setRead((count) => count + 1))
+    return () => replaced.dispose()
+  }, [doc])
+  useEffect(() => {
+    let current = true
+    lookOf(doc.value).then((next) => current && setLook(next))
+    return () => {
+      current = false
     }
-
-    s.onChange = (elements, appState, files) => {
-      if (appState.isLoading) {
-        return
-      }
-      s.latest = { elements, appState, files }
-      const version = sceneVersion(elements, appState, files)
-      if (s.awaitingBaseline) {
-        s.awaitingBaseline = false
-        s.version = version
-        s.baseline = serialize(s.latest)
-        return
-      }
-      if (version === s.version) {
-        return
-      }
-      s.version = version
-      if (s.readOnly || s.baseline === null) {
-        return
-      }
-      window.clearTimeout(s.timer)
-      s.timer = window.setTimeout(flush, EDIT_DEBOUNCE_MS)
-    }
-
-    const loadDocument = (text, readOnly) => {
-      const api = apiRef.current
-      // Why: Unity may hand back the text this frame just posted; reloading it would drop undo history
-      // and any stroke still inside the debounce window.
-      if (api && text === s.lastPosted) {
-        s.readOnly = readOnly
-        setView((current) => (current.status === 'ready' ? { ...current, readOnly } : current))
-        return
-      }
-      window.clearTimeout(s.timer)
-      s.timer = undefined
-      s.baseline = null
-      s.latest = null
-      s.lastPosted = null
-      s.readOnly = readOnly
-      let parsed
-      try {
-        parsed = parseExcalidrawScene(text)
-      } catch (error) {
-        apiRef.current = null
-        setView({ status: 'error', message: error.message })
-        return
-      }
-      s.source = parsed.source
-      const scene = restoreScene(parsed.data)
-      s.awaitingBaseline = true
-      if (api) {
-        api.addFiles(Object.values(scene.files))
-        api.updateScene({
-          elements: scene.elements,
-          appState: {
-            viewBackgroundColor: scene.appState.viewBackgroundColor,
-            gridModeEnabled: scene.appState.gridModeEnabled,
-            gridSize: scene.appState.gridSize,
-            gridStep: scene.appState.gridStep
-          },
-          captureUpdate: CaptureUpdateAction.NEVER
-        })
-        api.history.clear()
-        setView((current) => ({ ...current, readOnly }))
-        return
-      }
-      s.mounts += 1
-      setView({
-        status: 'ready',
-        readOnly,
-        mountKey: s.mounts,
-        initialData: { ...scene, scrollToContent: true }
-      })
-    }
-
-    const onDocument = (doc) => {
-      if (Number.isSafeInteger(doc.version) && doc.content?.kind === 'text') {
-        s.documentVersion = doc.version
-        loadDocument(doc.content.text, doc.readOnly === true)
-      }
-    }
-    // Unity waits for the returned promise before it saves.
-    const subscriptions = [
-      window.weunity.document.onDidChange(onDocument),
-      window.weunity.on('editor.flush', () => flush())
-    ]
-    return () => subscriptions.forEach((subscription) => subscription.dispose())
-  }, [])
-
-  if (view.status === 'waiting') {
+  }, [doc, read])
+  if (!look) {
     return null
   }
-  if (view.status === 'error') {
+  const pick = (event, change) => {
+    // Why: the menu stays open, so several options can be picked in a row.
+    event.preventDefault()
+    const next = { ...look, ...change }
+    rememberLook(next)
+    setLook(next)
+    doc.change({ ...doc.value, look: next, stale: true })
+    picture.schedule()
+  }
+  const nextScale = SCALES[(SCALES.indexOf(look.scale) + 1) % SCALES.length]
+  return (
+    <MainMenu.Group title="Picture in this file">
+      <MainMenu.Item onSelect={(event) => pick(event, { scale: nextScale })} shortcut={`${look.scale}×`}>
+        Scale
+      </MainMenu.Item>
+      <MainMenu.Item onSelect={(event) => pick(event, { background: !look.background })} shortcut={look.background ? 'On' : 'Off'}>
+        Background
+      </MainMenu.Item>
+      <MainMenu.Item onSelect={(event) => pick(event, { dark: !look.dark })} shortcut={look.dark ? 'On' : 'Off'}>
+        Dark mode
+      </MainMenu.Item>
+    </MainMenu.Group>
+  )
+}
+
+function App({ doc, picture, onApi }) {
+  const { theme, preference, pick } = useTheme()
+  // The theme Excalidraw last reported, to tell Shift+Alt+D from a change of the `theme` prop.
+  const reportedTheme = useRef(theme)
+  // Read once: the session started after Unity's hello brought the locale and host methods.
+  const [language] = useState(pickLanguage)
+  const [features] = useState(readFeatures)
+  const options = useMemo(() => uiOptions(features), [features])
+  const [view, setView] = useState(() => ({ scene: doc.value, mountKey: 0 }))
+  const [readOnly, setReadOnly] = useState(doc.readOnly)
+  const apiRef = useRef(null)
+  // useHandleLibrary needs the API as state; the sync reads the ref.
+  const [api, setApi] = useState(null)
+  // The version the canvas last loaded or sent; undefined until the first change after a load.
+  const shown = useRef(undefined)
+
+  useEffect(() => {
+    const replaced = doc.onReplace((scene) => {
+      const api = apiRef.current
+      shown.current = undefined
+      if (!api || scene.error || view.scene.error) {
+        setView((current) => ({ scene, mountKey: current.mountKey + 1 }))
+        return
+      }
+      const restored = restoreScene(scene)
+      api.addFiles(Object.values(restored.files))
+      api.updateScene({ elements: restored.elements, appState: pickSavedAppState(restored.appState), captureUpdate: CaptureUpdateAction.NEVER })
+      api.history.clear()
+    })
+    const readOnlyChanges = window.weunity.document.onDidChange((next) => setReadOnly(next.readOnly === true))
+    return () => [replaced, readOnlyChanges].forEach((subscription) => subscription.dispose())
+  }, [doc, view.scene.error])
+
+  const initialData = useMemo(
+    () => (view.scene.error ? null : { ...restoreScene(view.scene), scrollToContent: true }),
+    [view.scene]
+  )
+
+  const onChange = (elements, appState, files) => {
+    // Why both checks: Shift+Alt+D changes Excalidraw's theme without the menu, so keep it as the
+    // pick. After the prop changes, Excalidraw reports once more with the old theme; that is
+    // not a change from the last report, so it is not taken for a pick.
+    if (appState.theme !== reportedTheme.current) {
+      reportedTheme.current = appState.theme
+      if (appState.theme !== theme) {
+        pick(appState.theme)
+      }
+    }
+    const version = appState.isLoading ? shown.current : sceneVersion(elements, appState, files)
+    // Why: Excalidraw normalizes a scene as it loads; that is not an edit, so it only sets the mark.
+    if (shown.current !== undefined && version !== shown.current) {
+      doc.change(editedScene(doc.value, { elements, appState: pickSavedAppState(appState), files }))
+      picture?.schedule()
+    }
+    shown.current = version
+  }
+
+  if (view.scene.error) {
     return (
       <div className="unity-excalidraw-message" role="alert">
-        Cannot display this file as an Excalidraw drawing: {view.message}. Switch to Source to fix
-        it.
+        Cannot display this file as an Excalidraw drawing: {view.scene.error}.
+        {view.scene.format === 'json' && ' Switch to Source to fix it.'}
       </div>
     )
   }
   return (
-    <Excalidraw
-      key={view.mountKey}
-      initialData={view.initialData}
-      excalidrawAPI={(api) => {
-        apiRef.current = api
-      }}
-      onChange={(elements, appState, files) => session.current.onChange?.(elements, appState, files)}
-      onLinkOpen={(_element, event) => event.preventDefault()}
-      validateEmbeddable={false}
-      aiEnabled={false}
-      theme={theme}
-      viewModeEnabled={view.readOnly}
-      UIOptions={UI_OPTIONS}
-    >
-      <MainMenu>
-        <MainMenu.DefaultItems.SearchMenu />
-        <MainMenu.DefaultItems.Help />
-        <MainMenu.DefaultItems.ClearCanvas />
-        <MainMenu.Separator />
-        <MainMenu.DefaultItems.ChangeCanvasBackground />
-      </MainMenu>
-      <WelcomeScreen>
-        <WelcomeScreen.Hints.ToolbarHint />
-        <WelcomeScreen.Hints.MenuHint>Search, help and canvas background</WelcomeScreen.Hints.MenuHint>
-        <WelcomeScreen.Hints.HelpHint />
-        <WelcomeScreen.Center>
-          <WelcomeScreen.Center.Logo />
-          <WelcomeScreen.Center.Heading>Pick a tool and start drawing</WelcomeScreen.Center.Heading>
-        </WelcomeScreen.Center>
-      </WelcomeScreen>
-    </Excalidraw>
+    <>
+      {api && <PersistedLibrary api={api} />}
+      <Excalidraw
+        key={view.mountKey}
+        initialData={initialData}
+        excalidrawAPI={(next) => {
+          apiRef.current = next
+          setApi(next)
+          onApi(next)
+        }}
+        onChange={onChange}
+        onLinkOpen={(element, event) => onLinkOpen(element, event, apiRef.current, features)}
+        validateEmbeddable={false}
+        aiEnabled={false}
+        theme={theme}
+        langCode={language}
+        viewModeEnabled={readOnly}
+        UIOptions={options}
+      >
+        <MainMenu>
+          {features.saveFiles && <MainMenu.DefaultItems.Export />}
+          {features.saveFiles && <MainMenu.DefaultItems.SaveAsImage />}
+          <MainMenu.DefaultItems.SearchMenu />
+          <MainMenu.DefaultItems.Help />
+          <MainMenu.DefaultItems.ClearCanvas />
+          <MainMenu.Separator />
+          {/* "System" follows Unity's theme. */}
+          <MainMenu.DefaultItems.ToggleTheme allowSystemTheme theme={preference} onSelect={pick} />
+          <MainMenu.DefaultItems.ChangeCanvasBackground />
+          {picture && !readOnly && <MainMenu.Separator />}
+          {picture && !readOnly && <PictureOptions doc={doc} picture={picture} />}
+        </MainMenu>
+        <WelcomeScreen>
+          <WelcomeScreen.Hints.ToolbarHint />
+          <WelcomeScreen.Hints.MenuHint>
+            {features.saveFiles ? 'Export, search, help, theme and canvas background' : 'Search, help, theme and canvas background'}
+          </WelcomeScreen.Hints.MenuHint>
+          <WelcomeScreen.Hints.HelpHint />
+          <WelcomeScreen.Center>
+            <WelcomeScreen.Center.Logo />
+            <WelcomeScreen.Center.Heading>Pick a tool and start drawing</WelcomeScreen.Center.Heading>
+          </WelcomeScreen.Center>
+        </WelcomeScreen>
+      </Excalidraw>
+    </>
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+let api = null
+// Before the session, so a save is timed from its start (see picture-sync.js).
+const picture = IMAGE
+  ? syncPicture({
+      render: drawPicture,
+      onError: (error) => {
+        console.error(error)
+        api?.setToast({ message: `Couldn't update the picture in this file: ${error.message}`, closable: true })
+      }
+    })
+  : null
+// Why after the session: it starts once Unity's hello brought the theme, so a dark Unity never shows
+// a light canvas.
+openSceneSession(serialize, { image: IMAGE, timing: picture?.timing }).then((doc) => {
+  picture?.attach(doc)
+  createRoot(document.getElementById('root')).render(<App doc={doc} picture={picture} onApi={(next) => (api = next)} />)
+})
