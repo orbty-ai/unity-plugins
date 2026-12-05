@@ -9,12 +9,30 @@
     "2318d68506265d5ab0871fb3b048be8c07680eb033b5666b837689881b87481b",
     "065dac0a78e9bae016106b49bac4d77a6a7f345210b7814fea61d5d7530cad62"
   ],
-  "catalogImages": {},
+  "catalogImages": {
+    "cover": {
+      "path": "assets/fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b.png",
+      "sha256": "fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game."
+    },
+    "screenshots": [
+      {
+        "path": "assets/6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12.png",
+        "sha256": "6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12",
+        "width": 800,
+        "height": 500,
+        "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game."
+      }
+    ]
+  },
   "artwork": {
     "repository": "https://github.com/orbty-ai/unity",
     "commit": "88d1989a43baad1d8f01d4cbeea663a56f878964",
     "source": "resources/unity/icon.icns",
     "rasterSize": 1024,
-    "sha256": "9da100eaad2e6da623496446e1b7fd006ad9b839e108171350e9825312846981"
+    "sha256": "9da100eaad2e6da623496446e1b7fd006ad9b839e108171350e9825312846981",
+    "icnsSha256": "1234f2d80c224407c1e0a630ceb94e2261b127bb98aff0bbb65ef12002f0074f"
   }
 }

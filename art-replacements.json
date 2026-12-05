@@ -429,7 +429,14 @@
     "sha256": "8ae90a2d409e04fad3d48fde17e3cb14eaffb4be51c3f64cf4936b822d440e33",
     "width": 1600,
     "height": 1000,
-    "alt": "Unity editor highlighting a neutral HTTP request to a local sample server."
+    "alt": "Unity editor highlighting a neutral HTTP request to a local sample server.",
+    "catalogOverride": {
+      "path": "art/orbty-ai.unity-http/cover-clean.png",
+      "sha256": "a024eec6ae17797e2f3aa0621f45516cfef1b95b6ad773817f061754e7cc3be1",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Unity editor highlighting a neutral HTTP request to a local sample server."
+    }
   },
   "055488d690f6626493a2adb9deef8a0a687671300f43d4be4ffdbdb7f10edacf": {
     "id": "A026",
@@ -438,7 +445,14 @@
     "sha256": "7a06f75cb26854eb1659ae1010dbe6d9484d313bb266de76ba89f472c5e9bc45",
     "width": 1600,
     "height": 1000,
-    "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running."
+    "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
+    "catalogOverride": {
+      "path": "art/orbty-ai.unity-multipass-recipes/session-clean.png",
+      "sha256": "f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Unity settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running."
+    }
   },
   "c724bb03167fb308b71e40e24da08d0451d368a6f73679f67fc16a1614aa798d": {
     "id": "A045",
@@ -447,7 +461,14 @@
     "sha256": "5f4c83023fab10583e6bd28224d42319f2438a37e953744d9e8353db70743d46",
     "width": 1600,
     "height": 1000,
-    "alt": "SQLite Browser in Unity filtering the sample measurements table to the alpha row."
+    "alt": "SQLite Browser in Unity filtering the sample measurements table to the alpha row.",
+    "catalogOverride": {
+      "path": "art/orbty-ai.unity-sqlite-browser/filter-clean.png",
+      "sha256": "75449ede881681e08d8fce69b579fb0c544d75196003b32de602306092ea6999",
+      "width": 1600,
+      "height": 1000,
+      "alt": "SQLite Browser in Unity filtering 72 invented measurements to 36 Ready rows, with nine sample columns."
+    }
   },
   "d67d50ea182604fed2673c5faf856ae8c30a143bc5659ba74f061644bf65d4cf": {
     "id": "A046",
@@ -456,7 +477,14 @@
     "sha256": "735cb06deae3aa3adfd14b7e600a0c5e4352103c1d91117df75c5b815abd4a71",
     "width": 1600,
     "height": 1000,
-    "alt": "SQLite Browser in Unity displaying three invented measurements from a read-only sample database."
+    "alt": "SQLite Browser in Unity displaying three invented measurements from a read-only sample database.",
+    "catalogOverride": {
+      "path": "art/orbty-ai.unity-sqlite-browser/tracks-clean.png",
+      "sha256": "97f2da6aa1044f2d49030d6cb8b85f1d73f45e57d9747d42b493a5f8ba69b9fb",
+      "width": 1600,
+      "height": 1000,
+      "alt": "SQLite Browser in Unity displaying a read-only sample database with 72 invented rows and nine columns."
+    }
   },
   "152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b": {
     "id": "A047",
@@ -465,6 +493,31 @@
     "sha256": "9e61bc3eed0efb14e5fbcecdfc872d6f9a474aadc8455f51b5bde0f73ffccda4",
     "width": 1600,
     "height": 1000,
-    "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions."
+    "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions.",
+    "catalogOverride": {
+      "path": "art/orbty-ai.unity-taxi/cover-clean.png",
+      "sha256": "7e2b18af7ece101a24c0ece496614e01171f45f505e7eca31f8d52c88000aecc",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Unity editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions."
+    }
+  },
+  "755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e": {
+    "plugin": "orbty-ai.unity-runner",
+    "path": "art/orbty-ai.unity-runner/cover.png",
+    "sha256": "6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12",
+    "width": 800,
+    "height": 500,
+    "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game.",
+    "catalogOnly": true
+  },
+  "4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c": {
+    "plugin": "orbty-ai.unity-runner",
+    "path": "art/orbty-ai.unity-runner/unity-run-cover.png",
+    "sha256": "fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b",
+    "width": 1600,
+    "height": 1000,
+    "alt": "Unity Run 1.2.4 in an isolated Unity window, showing the official orange Unity app icon in the real ocean game.",
+    "catalogOnly": true
   }
 }
