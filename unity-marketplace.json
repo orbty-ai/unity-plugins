@@ -19,7 +19,7 @@
       "releases": [
         {
           "version": "2.1.1",
-          "commit": "8b79fcba7b734421b985c890b4398455679cdf6c",
+          "commit": "3f4d34ee4ef0f25f0e182e7a01dec6b55dd7e16a",
           "contentHash": "2602d6a257bd43b01826b5ad438c255036fb15e4d924b26725046f589431b67a",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -70,7 +70,7 @@
       "releases": [
         {
           "version": "2.1.0",
-          "commit": "f470147d1a297777f0eb8a70023a268bb3d4d803",
+          "commit": "3f4d34ee4ef0f25f0e182e7a01dec6b55dd7e16a",
           "contentHash": "1eb32c0288fda110cdfa9f2e7a73cdf797574d150cb9ee93c72e65127bf7975f",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -114,7 +114,7 @@
       "releases": [
         {
           "version": "1.1.1",
-          "commit": "9214e2ba3061cd387ded703cacc1ac35828e25d8",
+          "commit": "3f4d34ee4ef0f25f0e182e7a01dec6b55dd7e16a",
           "contentHash": "6de67767858ce33bcad538b48dfb0e086ff3c22d92c8c9dc0755429db76858ed",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -177,7 +177,7 @@
       "releases": [
         {
           "version": "2.1.0",
-          "commit": "3d707051e1897daeb47ae77dbe00f779b2e324b0",
+          "commit": "4d684f1e01ef9acd5090408365ceeb68e0ffc488",
           "contentHash": "0e49b1a618b79546ff355306a6cb5991b4ff0c460eff9ebebd6c39f5eb06d712",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -195,7 +195,7 @@
         },
         {
           "version": "2.0.1",
-          "commit": "1a5132e1ad304ca5cfe89a4a615385b839165a8b",
+          "commit": "1e32adfad31a894fa91815f5185b594a9c49a53d",
           "contentHash": "70bf03d76e1bb62a9420051b21e9fdddf8d5ae7a8d6e53263ec1c88d383e23e9",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -213,7 +213,7 @@
         },
         {
           "version": "2.0.0",
-          "commit": "fa70eda6094d7c92da0a951fa77cda9ba59f11bf",
+          "commit": "c614df4a61998df240360df584a8a66bb1208cdf",
           "contentHash": "49194b05b1a5119d7ff3a5752c23d876a0760c1485bb0d24cc3c02be0478e137",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -250,7 +250,7 @@
       "releases": [
         {
           "version": "2.0.0",
-          "commit": "eae5a93e67ce83ec46eb6fe268336a69089839bb",
+          "commit": "c614df4a61998df240360df584a8a66bb1208cdf",
           "contentHash": "9447b8da95a453cfed2544f0582cbfaf2528857b3f784d3ee6b7423f5fda2a3b",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -295,7 +295,7 @@
       "releases": [
         {
           "version": "2.0.1",
-          "commit": "dd20ab470603602c535f88268791136ede0620fe",
+          "commit": "83e4f51039991ad1958afd846429f8be71c376bd",
           "contentHash": "6ef67bb7b9e85c54706d1da790cd11d57131f9d426e97ed4919e7856c598abac",
           "execution": "declarative",
           "minimumUnity": "1.4.245",
@@ -320,7 +320,7 @@
         },
         {
           "version": "2.0.0",
-          "commit": "600a00fb25c7b472fcc35e3784ae7f23486ee292",
+          "commit": "c8e48781748b588202728c04cfc11fb93d1ca461",
           "contentHash": "5ee7f1607199fc71afb04f0cbd3fd789a8ad12566467bef3804a44cacb8310ce",
           "execution": "declarative",
           "minimumUnity": "1.4.245",
@@ -364,7 +364,7 @@
       "releases": [
         {
           "version": "2.0.2",
-          "commit": "b343b38381419358ae8b519dcd08def9045b4c1e",
+          "commit": "9e5e4ac2bea13a6ffbe7c46fb33e9b1787e246ac",
           "contentHash": "33206196a77af8181b0893a9328908f33dca24be391e97106eeec64eea5107f5",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
@@ -426,7 +426,7 @@
         },
         {
           "version": "2.0.1",
-          "commit": "bf681e45457bc61193450f3422f47d5589e63bf8",
+          "commit": "a3c3120959bdc80376a172531d42b8684327fd2f",
           "contentHash": "56546ce1e09658dff86f0e7b35b18c102d796c061a9dbd774591a3d147a205b3",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
@@ -488,7 +488,7 @@
         },
         {
           "version": "2.0.0",
-          "commit": "5d1789d96765eadc4e3629fea90fc4a3b7071370",
+          "commit": "65d44fed5b78cbc74cbd2dd5673cc1dbf7582516",
           "contentHash": "f0d5dfcb1d77fcfd50c6daf5977b61e4fd2e830810e9adf0762069223fcb3d99",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
@@ -551,7 +551,7 @@
         },
         {
           "version": "1.1.0",
-          "commit": "affaf6dab532ad5585ce8cf9e4af91639214a8a9",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "530b75a83b555d82eec2f3c5a69f28c3d9b57a3e8197f01be46a461792a76edb",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.245",
@@ -622,7 +622,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "709cf70f34d9af1c66ffd8c085a45b1b03897be1",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "bd414cff752c382de2943cadaee618b5170e3cf7a3f915ee6b9c1e761c83cf86",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -663,7 +663,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "5a712e96008beec7431ca79ca39cb559f2dce797",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "3ed17655b6eea65ea9f076e6adb6a76a67270461036665a70b3ff0ffbf64a8a9",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -711,7 +711,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "a9107adf2179ddf6e9ff32aaa288f54f2be13561",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "fe9d591443ce445935e7d66da7372906e6ed076a690909f5f2c478d54733a676",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -755,7 +755,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "48428a205696800ea59d00bc909bccb4052877c8",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "0811e5d5ac64f669788e3a1b0a5ff6b3e64b806925476c37337ca8307aa81f64",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -815,7 +815,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "c70f8403d1f2a726e6982e80990d0eb80d9c8b94",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "30938fdb837eaa6545b5d56766179f65279d42f0f22dc4c6ab38006a45f58a52",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -859,7 +859,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "8dc16bcaf597c8712fe12b7803366313db5e3412",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "8b9ecae12ecc0383e8f678a07d6ea22abbbea959234ece0932f1f48874071c6e",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -922,7 +922,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "190fce753403471f7be0c51465395566d2189408",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "2aab061cd3101cbb34a1859cf1cb915a34cd1cabe6e18ed78840616b452f821f",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -968,7 +968,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "47f0db29a388561e9081385c97b5abf398eeb78d",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "0ea78a4acfda99d44c219a46069e6e1e846031f69f8f5526cdd88358ceba35cd",
           "execution": "data",
           "minimumUnity": "1.4.246",
@@ -1031,7 +1031,7 @@
       "releases": [
         {
           "version": "1.1.0",
-          "commit": "dbba25885d409ab499f41cf62269e9500be2e237",
+          "commit": "9d14eb6acd864af75bf61e92882245852520e495",
           "contentHash": "805e77191e94f06053487df69650492b57556fc60555b74a952bd50c895b8eac",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1096,7 +1096,7 @@
       "releases": [
         {
           "version": "1.0.2",
-          "commit": "2a456ba4e8f40a80db114b2d4561b5ade85c57dd",
+          "commit": "689389656ea61d84f3d44728385a72ea58d95dc3",
           "contentHash": "f8c67945f6bfbd3cbdcb651545249468d6e4337d63018874d7141e80dbb24da2",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1126,7 +1126,7 @@
         },
         {
           "version": "1.0.1",
-          "commit": "05c9fd16ce3394f81943042d652027afe633fbb9",
+          "commit": "85fe079ad638572fc8c62bde5e6df7518884ba56",
           "contentHash": "63955f3c3c83703afc393225213da7d56a4ca818a55f860908d1b5744e7f3272",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1163,7 +1163,7 @@
       "releases": [
         {
           "version": "1.0.1",
-          "commit": "d2061d2b5bae4e109a9780d1f19b2fd4e680ae36",
+          "commit": "85fe079ad638572fc8c62bde5e6df7518884ba56",
           "contentHash": "53ca53ca24473faf36a2d0d5ec06673db8b26814ab1011f51a6cc79b2a66c343",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1210,7 +1210,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "16510a86ee57d993078ccbb6c1c7df16fd0716b0",
+          "commit": "85fe079ad638572fc8c62bde5e6df7518884ba56",
           "contentHash": "a714c2628ef162d72f2bceeb2d5e044bda43d32ae997c96f2b368405c2c130af",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1257,7 +1257,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "39e94b3b86f2b5a0677c0f7b20cf5c0df11bc85c",
+          "commit": "85fe079ad638572fc8c62bde5e6df7518884ba56",
           "contentHash": "854ef02c7cc0a61c9d1cce674c67fcacfc12400678bdd53ebed2d552833245d9",
           "execution": "data",
           "minimumUnity": "1.4.245",
@@ -1304,6 +1304,1011 @@
       ]
     },
     {
+      "id": "orbty-ai.unity-nix",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/nix"
+      },
+      "description": "Syntax highlighting and editor configuration for Nix files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "80acd9142617507bf1c48eec5a2d79b9e5d0bfe2",
+          "contentHash": "13f0ad60bd098feca0e18aad130395604657f0a81a7f565ca0dabc71d02a660b",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Nix Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Nix",
+              "detail": ".nix"
+            }
+          ],
+          "fileTypes": [
+            "nix"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/nix/catalog-images/21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e.jpg",
+              "alt": "Illustration of Nix configuration with syntax highlighting and a snowflake emblem",
+              "sha256": "21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-godot",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/godot"
+      },
+      "description": "Syntax highlighting for GDScript, Godot resources and shaders.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "0d4ccf11e7c0f13df98f114d26743ed5c99b99ac",
+          "contentHash": "bf6a835bf49eef4e640128941261f371b0a4595f7aa4964c946ad987d6c2579e",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Godot Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "GDScript",
+              "detail": ".gd"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Godot Resource",
+              "detail": ".tscn, .tres, .escn, .godot, .import, .remap, .gdextension"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Godot Shader",
+              "detail": ".gdshader, .gdshaderinc"
+            }
+          ],
+          "fileTypes": [
+            "gd",
+            "tscn",
+            "tres",
+            "escn",
+            "godot",
+            "import",
+            "remap",
+            "gdextension",
+            "gdshader",
+            "gdshaderinc"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/godot/catalog-images/fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed.jpg",
+              "alt": "Illustration of GDScript syntax highlighting and a blue robot emblem",
+              "sha256": "fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-latex",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/latex"
+      },
+      "description": "Syntax highlighting for LaTeX documents and packages.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "24d8104e60da99df3e7c986d907ce1a4a50e6411",
+          "contentHash": "a1961be3992cb52b9236daa23e50e97bb81c8d5cf276d9c10c9424f02e27c98e",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "LaTeX Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "LaTeX",
+              "detail": ".tex, .ltx, .sty"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "TeX grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "tex",
+            "ltx",
+            "sty"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/latex/catalog-images/109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140.jpg",
+              "alt": "Illustration of LaTeX syntax highlighting and a TeX emblem",
+              "sha256": "109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-vhdl",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/vhdl"
+      },
+      "description": "Syntax highlighting for VHDL design and testbench files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "4ba75ea20639cc9fd6de2b46cf3a762801e780a3",
+          "contentHash": "ad6a9b41424bb34acd39543b054ee37f0036fa07116a7385ef2be1776cbe1505",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "VHDL Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "VHDL",
+              "detail": ".vhd, .vhdl, .vho, .vht"
+            }
+          ],
+          "fileTypes": [
+            "vhd",
+            "vhdl",
+            "vho",
+            "vht"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/vhdl/catalog-images/73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1.png",
+              "alt": "A VHDL counter entity and architecture with highlighted keywords, types and literals",
+              "sha256": "73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-vcl",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/vcl"
+      },
+      "description": "Syntax highlighting for Varnish and Fastly VCL files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "f8bd87c08dabb90e7cf188abbffcaf7ee440df44",
+          "contentHash": "508ea126470f34b8619fdad8f66bb9ee2979b413a747ad3bf7cea802be700c97",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "VCL Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "VCL",
+              "detail": ".vcl"
+            }
+          ],
+          "fileTypes": [
+            "vcl"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/vcl/catalog-images/81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73.png",
+              "alt": "Fastly VCL subroutines with highlighted keywords, variables, functions and strings",
+              "sha256": "81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-qml",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/qml"
+      },
+      "description": "Syntax highlighting for Qt QML files and qmldir module files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "794d9d9f8932569ee6042a22905507100fe6dc89",
+          "contentHash": "03d2a930ade8ddafe36731cea60c894f1eff8b705a0e4ebeffb19281124958f2",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "QML Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "QML",
+              "detail": ".qml"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "QML Module Definition",
+              "detail": "qmldir"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "JavaScript grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "qml"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/qml/catalog-images/9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e.png",
+              "alt": "A Qt Quick window in QML with highlighted types, properties and JavaScript bindings",
+              "sha256": "9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-taxi",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/taxi"
+      },
+      "description": "Syntax highlighting for Taxi timesheet (.tks) files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "0ea283b49dd3fb93d39e10174f573948669f5213",
+          "contentHash": "e042e34bd01d560092efce478db1f1251572420e7a98a8be26d97d3daa910550",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Taxi Timesheets Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Taxi",
+              "detail": ".tks"
+            }
+          ],
+          "fileTypes": [
+            "tks"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/taxi/catalog-images/152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b.png",
+              "alt": "A Taxi timesheet with highlighted project aliases, durations and descriptions",
+              "sha256": "152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-http",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/http"
+      },
+      "description": "Syntax highlighting for .http and .rest request files, including JSON bodies.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "cafb0ab7d239d0509a17ab92312ae6420c731a3c",
+          "contentHash": "37d2ff68d931fe1f7cd1efca3236c0d017991d6b18a1ed3e56e5a821c4913e27",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "HTTP Request Files",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "HTTP",
+              "detail": ".http, .rest"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "JSON body grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "http",
+            "rest"
+          ],
+          "license": "MIT",
+          "images": {}
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-systemd",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/systemd"
+      },
+      "description": "Syntax highlighting for systemd unit files and Podman Quadlet files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "43a831fa4b40d635be53d36494ac3be9c0f0155c",
+          "contentHash": "08cca32b12420fc431346e1004cec03a57121f591b66e265ae4768132dd60c3f",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "systemd Unit Files",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "systemd unit",
+              "detail": ".service, .socket, .timer, .target, .path, .mount, .automount, .swap, .slice, .scope, .device, .snapshot, .link, .netdev, .network, .nspawn, .dnssd, .container, .volume, .kube"
+            }
+          ],
+          "fileTypes": [
+            "service",
+            "socket",
+            "timer",
+            "target",
+            "path",
+            "mount",
+            "automount",
+            "swap",
+            "slice",
+            "scope",
+            "device",
+            "snapshot",
+            "link",
+            "netdev",
+            "network",
+            "nspawn",
+            "dnssd",
+            "container",
+            "volume",
+            "kube"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/systemd/catalog-images/3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec.png",
+              "alt": "A systemd service unit with highlighted sections, directives, values and specifiers",
+              "sha256": "3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-docx",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/docx"
+      },
+      "description": "Read Word (.docx) documents in Unity: page layout, find, tracked changes, comments, links and zoom.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.1",
+          "commit": "dcfc87193413b25796b4112d28a94c44107e0328",
+          "contentHash": "d0fb669db3c9cc2ad317055933272fb1f7ba9637474872c70298a261fc86641a",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "name": "Word Document Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Word Preview",
+              "detail": ".docx"
+            }
+          ],
+          "fileTypes": [
+            "docx"
+          ],
+          "editorFileTypes": [
+            "docx"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/docx/catalog-images/6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1.jpg",
+              "alt": "Illustration of a document preview and blue document icon",
+              "sha256": "6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        },
+        {
+          "version": "2.0.0",
+          "commit": "77c30f8bfffcfbbfeff126050bca813ecc6cd59c",
+          "contentHash": "1a206d3820a9e618b64c519dd0f3f04b850e37c1024e4a703678c43afe655877",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "changelog": "Find in the document (Cmd/Ctrl+F). Tracked changes and comments are shown, with a Markup switch. Web and email links open through Unity instead of only being copyable. Zoom and Markup are remembered per document. Uses Unity's document session; needs Unity 1.4.248.",
+          "name": "Word Document Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Word Preview",
+              "detail": ".docx"
+            }
+          ],
+          "fileTypes": [
+            "docx"
+          ],
+          "editorFileTypes": [
+            "docx"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/docx/catalog-images/6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1.jpg",
+              "alt": "Illustration of a document preview and blue document icon",
+              "sha256": "6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "commit": "2e5475ddd2be834fd93ea42ce42d331ab3f89fd9",
+          "contentHash": "5407be9cbef63b83aa2efc839b1d50287f7d90d99a02f51595a14e1e035ce826",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Word Document Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Word Preview",
+              "detail": ".docx"
+            }
+          ],
+          "fileTypes": [
+            "docx"
+          ],
+          "editorFileTypes": [
+            "docx"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/docx/catalog-images/6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1.jpg",
+              "alt": "Illustration of a document preview and blue document icon",
+              "sha256": "6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-image-markup",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/image-markup"
+      },
+      "description": "Mark up images in Unity: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.1",
+          "commit": "adf761289bf6763b66e820680e6f13fed37a3e78",
+          "contentHash": "6c0823c62dc3a2cdafe3e6f9804e39e903aa7c7a31464f379e7f878f116edf31",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/image-markup/images/cover.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "2.0.0",
+          "commit": "ab5b1cff8e22c33aee1883ae81cf7702e3faf435",
+          "contentHash": "7eb299e666987b5b800deb80e83a77bc0379c53a57cfa81b77062a3ada10a24f",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.248",
+          "changelog": "Saving runs on Unity's document session: Unity owns the unsaved state and the save, and markup Unity had not received when the file changed outside (say, an agent replacing the screenshot) is moved onto the new image instead of dropped. New Highlighter, Step number and Redact tools; redactions are removed from the saved file, original included. Export saves a copy as a new PNG. Needs Unity 1.4.248.",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/image-markup/images/cover.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "1.0.2",
+          "commit": "795dd7889a4b49d83e28b5f8087ca3dc47cf4ce2",
+          "contentHash": "e5179dfd5833437e9b51bf2b89d3a13fb909261841677862ac834ca8581004a1",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/image-markup/images/cover.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        },
+        {
+          "version": "1.0.0",
+          "commit": "14e84e8dcfd14d498b1d01d63baf3189c28f62e8",
+          "contentHash": "706191c929f84485b1c89c3b95102de89d63445ad79aa7e43c1d29b10862285a",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-runner",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/unity-runner"
+      },
+      "description": "An offline endless runner game in Unity's sidebar, starring a little black-and-white weunity.",
+      "categories": [
+        "games",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.2.3",
+          "commit": "1bc622a492c492198993412f4d7c2c69af8eaebc",
+          "contentHash": "f4dddad4b2feeec2ce3feae32d63c253d7adc50298b0de9b81da45a00634f115",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {}
+        },
+        {
+          "version": "1.2.2",
+          "commit": "5ae8e71b016433a1bdd39647aa8b7ffb20e312f9",
+          "contentHash": "b7f7a28f0497013c668bfb778770539db01a33e5c751321b4e4605f22ab5a2d9",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {}
+        },
+        {
+          "version": "1.2.1",
+          "commit": "86b9655dfc2b061fc1271becb4896c41edba0983",
+          "contentHash": "1bf9cc3b39d866e3383b758dde5b0b0f12cf354868757363b11782ccc9052b72",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {}
+        },
+        {
+          "version": "1.2.0",
+          "commit": "05954c7bfcd61002c5eff654ed6c7837ddc2a207",
+          "contentHash": "b54a3d0293714bcb7935dd12be9842616c7f8e12db0e78c361250f5ea695367c",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {}
+        },
+        {
+          "version": "1.1.0",
+          "commit": "2cb06dad07d2d00fd55c819580e67f63502b9c1f",
+          "contentHash": "45d0767962f4194eb9dadadd7b34082850a9cdaf77d6704db889bf21b763645c",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Runner",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Runner"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/unity-runner/catalog-images/755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e.png",
+              "alt": "Unity Runner pixel art gameplay with a black-and-white weunity, snow-capped mountains, an ocean, and the press space to swim prompt.",
+              "sha256": "755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e",
+              "width": 800,
+              "height": 500
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "commit": "57900200affc4d41146a1daeb10f0e8bc6fe7a44",
+          "contentHash": "6a361cb265f9fd0524bb0233102df883b0500f59a14289a15756a0e3a998aa5c",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Runner",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Runner"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "plugins/unity-runner/catalog-images/755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e.png",
+              "alt": "Unity Runner pixel art gameplay with a black-and-white weunity, snow-capped mountains, an ocean, and the press space to swim prompt.",
+              "sha256": "755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e",
+              "width": 800,
+              "height": 500
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-catppuccin-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/catppuccin-theme"
+      },
+      "description": "Soothing pastel app themes for Unity: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "56a1c5585e492b2173d1348acaeabf209e09aad0",
+          "contentHash": "1758d57819f004431666bfa012853de9026b96b495e37fe01c075459876900ab",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Catppuccin for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "Catppuccin Mocha",
+              "base": "dark",
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "accent": "#cba6f7",
+              "surface": "#181825"
+            },
+            {
+              "label": "Catppuccin Latte",
+              "base": "light",
+              "background": "#eff1f5",
+              "foreground": "#4c4f69",
+              "accent": "#8839ef",
+              "surface": "#e6e9ef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-material-icons",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/material-icons"
+      },
+      "description": "Colorful Material file icons for about 450 file types and names, with a variant for light themes.",
+      "categories": [
+        "icons",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.2.0",
+          "commit": "eaa602d18703f0d58264cbce4166a6c681fb8dfb",
+          "contentHash": "2aa162d8252121cc463dd276c25e72cbb4d25b31a7d7eaa15b4770c46bc99bcb",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          }
+        },
+        {
+          "version": "1.1.0",
+          "commit": "fe250cfd8e52efc64d3f1d0a92b6c69285c0c7dd",
+          "contentHash": "3a0107e6a48e6c6031b6ba02f2f2f080f95f0bf13464fcecbe91303c8df2e9fd",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          }
+        },
+        {
+          "version": "1.0.0",
+          "commit": "104688da706f97acf12e54064df741bcadd8dcb7",
+          "contentHash": "9c21608660262544ecad4066ee5d457eb8229a33a92b12210198466462c2ce8e",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          }
+        }
+      ]
+    },
+    {
       "id": "orbty-ai.unity-sqlite-browser",
       "source": {
         "kind": "git",
@@ -1319,7 +2324,7 @@
       "releases": [
         {
           "version": "2.0.1",
-          "commit": "e4db5e31c464ea5c1f9d58a3c348e3d04d68613c",
+          "commit": "718a68aee2c184f0218e31efdf00d3cb94ed61b9",
           "contentHash": "d60f2976728cd7154e8610235e4b5184678fe880f279ff9f3a3f49cbb37bce52",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
@@ -1372,7 +2377,7 @@
         },
         {
           "version": "2.0.0",
-          "commit": "9a418d97194d69316d825c4d4ebe0a8659c87f64",
+          "commit": "30208ac2360d4d801e67b3ea530bc6470c1b20fb",
           "contentHash": "a467f27bb536387f29eb37c54e9082beabe3a2b9165d62e148308d5200b0e17f",
           "execution": "sandboxed-ui",
           "minimumUnity": "1.4.248",
@@ -1423,6 +2428,555 @@
             ]
           },
           "license": "MIT"
+        },
+        {
+          "version": "1.0.0",
+          "commit": "64671fcdb71be33c6ec6a1df353c47e8a366485d",
+          "contentHash": "d499ef6928ef2916b2b12f255065ee6afb54909e3583bf3a3682c1490a8749f7",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "SQLite Browser",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "SQLite",
+              "detail": ".db, .sqlite, .sqlite3, .db3"
+            }
+          ],
+          "fileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "editorFileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-tokyo-night-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/tokyo-night-theme"
+      },
+      "description": "Tokyo Night, Tokyo Night Storm and Tokyo Night Light app themes with matching code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "6305e7648df769b4548808cb769aa2f9c9d552b0",
+          "contentHash": "bb855eb9ab0de33966d8e7eb132618a1ddf91b96a7f2b95b94a5817e406f6a97",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Tokyo Night for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Tokyo Night"
+            },
+            {
+              "kind": "themes",
+              "name": "Tokyo Night Storm"
+            },
+            {
+              "kind": "themes",
+              "name": "Tokyo Night Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night Storm"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "Tokyo Night",
+              "base": "dark",
+              "background": "#1a1b26",
+              "foreground": "#a9b1d6",
+              "accent": "#7aa2f7",
+              "surface": "#16161e"
+            },
+            {
+              "label": "Tokyo Night Storm",
+              "base": "dark",
+              "background": "#24283b",
+              "foreground": "#a9b1d6",
+              "accent": "#7aa2f7",
+              "surface": "#1f2335"
+            },
+            {
+              "label": "Tokyo Night Light",
+              "base": "light",
+              "background": "#e6e7ed",
+              "foreground": "#343b59",
+              "accent": "#2959aa",
+              "surface": "#d6d8df"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-rose-pine-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/rose-pine-theme"
+      },
+      "description": "All natural pine, faux fur and a bit of soho vibes: Rosé Pine and Moon for dark mode, Dawn for light mode.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "a815690d49f67c12525f21f4cc1174093a0c71a1",
+          "contentHash": "e1e2bf0c78cbe3a64e699b117554bb9a3792c136714b8e9e7bddbfb2f442df11",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Rosé Pine for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Dawn"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Dawn"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "Rosé Pine",
+              "base": "dark",
+              "background": "#191724",
+              "foreground": "#e0def4",
+              "accent": "#9ccfd8",
+              "surface": "#191724"
+            },
+            {
+              "label": "Rosé Pine Moon",
+              "base": "dark",
+              "background": "#232136",
+              "foreground": "#e0def4",
+              "accent": "#9ccfd8",
+              "surface": "#232136"
+            },
+            {
+              "label": "Rosé Pine Dawn",
+              "base": "light",
+              "background": "#faf4ed",
+              "foreground": "#575279",
+              "accent": "#56949f",
+              "surface": "#faf4ed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-github-vscode-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/github-vscode-theme"
+      },
+      "description": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "67e0dba774fcfeeeef0e1a94c5b8ad6b13b7ccdd",
+          "contentHash": "c518454f82a6b80c41fe41eeb1c6cd7fdbbae27f1788082be5dd9fa4d24024cc",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "GitHub Themes for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "GitHub Light Default"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Light High Contrast"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark Default"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark High Contrast"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark Dimmed"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Light Default"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Light High Contrast"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark Default"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark High Contrast"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark Dimmed"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "GitHub Dark Default",
+              "base": "dark",
+              "background": "#0d1117",
+              "foreground": "#e6edf3",
+              "accent": "#238636",
+              "surface": "#010409"
+            },
+            {
+              "label": "GitHub Light Default",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#1f2328",
+              "accent": "#1f883d",
+              "surface": "#f6f8fa"
+            },
+            {
+              "label": "GitHub Dark Dimmed",
+              "base": "dark",
+              "background": "#22272e",
+              "foreground": "#adbac7",
+              "accent": "#347d39",
+              "surface": "#1c2128"
+            },
+            {
+              "label": "GitHub Light High Contrast",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#0e1116",
+              "accent": "#055d20",
+              "surface": "#ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-ayu-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/ayu-theme"
+      },
+      "description": "Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "72b1d0494dff222548918135a303e316cf353c65",
+          "contentHash": "9cabe670cd43917ab007789c4f2b3b9db11d0f6b5f2711461af69d9c70045ef1",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Ayu for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Ayu Light"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Dark"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "Ayu Mirage",
+              "base": "dark",
+              "background": "#242936",
+              "foreground": "#cccac2",
+              "accent": "#ffcc66",
+              "surface": "#1f2430"
+            },
+            {
+              "label": "Ayu Light",
+              "base": "light",
+              "background": "#fcfcfc",
+              "foreground": "#5c6166",
+              "accent": "#f29718",
+              "surface": "#f8f9fa"
+            },
+            {
+              "label": "Ayu Dark",
+              "base": "dark",
+              "background": "#10141c",
+              "foreground": "#bfbdb6",
+              "accent": "#e6b450",
+              "surface": "#0d1017"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-night-owl-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/night-owl-theme"
+      },
+      "description": "Sarah Drasner's Night Owl, tuned for late-night coding, and its Light Owl daytime companion.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "21357736e3b1496e0139c320a0eb27a065c1919b",
+          "contentHash": "a887b44b0ff917c814cfa61e023f40fda99daa1ffa63add591cbc11488ef7512",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Night Owl for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Night Owl"
+            },
+            {
+              "kind": "themes",
+              "name": "Night Owl Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Night Owl"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Night Owl Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "Night Owl",
+              "base": "dark",
+              "background": "#011627",
+              "foreground": "#d6deeb",
+              "accent": "#654aa3",
+              "surface": "#011627"
+            },
+            {
+              "label": "Night Owl Light",
+              "base": "light",
+              "background": "#fbfbfb",
+              "foreground": "#403f53",
+              "accent": "#2aa298",
+              "surface": "#f0f0f0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbty-ai.unity-vscode-default-themes",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/orbty-ai/unity-plugins.git",
+        "ref": "main",
+        "path": "plugins/vscode-default-themes"
+      },
+      "description": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.1",
+          "commit": "2a63af44632dbb092e9a6d0929691abad082df23",
+          "contentHash": "64debe38d90dbbc7092da2e9b267eafd65b61e9792a2f00ba3ee7a079781102b",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "VS Code Default Themes for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "VS Code Dark+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Dark Modern"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light Modern"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          }
+        },
+        {
+          "version": "1.0.0",
+          "commit": "b426bcb683a1dd22307483471ab5073210e61768",
+          "contentHash": "436796a8a1894d15eb2aea8d6b26d146d8ab4f67aae1479c4c7e488bc5f6de07",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "VS Code Default Themes for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "VS Code Dark+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Dark Modern"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light Modern"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "screenshots": []
+          },
+          "themePreview": [
+            {
+              "label": "VS Code Dark Modern",
+              "base": "dark",
+              "background": "#1f1f1f",
+              "foreground": "#cccccc",
+              "accent": "#0078d4",
+              "surface": "#181818"
+            },
+            {
+              "label": "VS Code Light Modern",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#3b3b3b",
+              "accent": "#005fb8",
+              "surface": "#f8f8f8"
+            },
+            {
+              "label": "VS Code Dark+",
+              "base": "dark",
+              "background": "#1e1e1e",
+              "foreground": "#d4d4d4",
+              "accent": "#d4d4d4",
+              "surface": "#1e1e1e"
+            },
+            {
+              "label": "VS Code Light+",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#000000",
+              "accent": "#000000",
+              "surface": "#ffffff"
+            }
+          ]
         }
       ]
     }
