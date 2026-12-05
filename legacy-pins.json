@@ -109,5 +109,13 @@
   "4506aae5ea1df72193b665876eed2ce5e34ac82d:plugins/multipass-recipes": "c0e50cd0a1c694b495763e5899ee30a00fb51bb0",
   "1a9f7619cd57536ef171716f29a5c705e1e24415:plugins/taxi": "294eba1765a7d5ffa865f9131eca151a76231b8b",
   "1da488bcbcbff91f24aa32efec8d008d22ca4e2c:plugins/http": "2d88160b1e2e0647ea1d9ea94e6e190431c34fca",
-  "424a9fea7c1128f3101b151bc7b81defd513e3c0:plugins/unity-runner": "0072f3e9dc64e2db0747302ee29bda045ca43814"
+  "424a9fea7c1128f3101b151bc7b81defd513e3c0:plugins/unity-runner": "0072f3e9dc64e2db0747302ee29bda045ca43814",
+  "e923045d75d5073894a6f3d1abc5cbbc65c36a56:plugins/nord-theme": "aa1ce23ad7d08012dd1c293e32d20b3dcfbec3d1",
+  "15f1660f97b2531737d73a11d5ea176ffe80c883:plugins/solarized-terminal": "eeb7b5c4e9b4fd06b9c814d163b00152ddaf9e7b",
+  "e3231ad0b14384c4edd821e8137f58511835b9f5:plugins/excalidraw": "29f093750be174be37a227cacd29bac996f0eab1",
+  "04aa73326d20ffb0bdd76e2fbd404a2fc12cf3bf:plugins/spreadsheet": "b14c08d3a6c923003f87cd4ce6f5e06945411660",
+  "2febf028ec89e2e3e78c78dbbc4e1ad2472f7212:plugins/gleam": "768df0dd6d3534b57ce198f0e147021956b7a0c1",
+  "146cc45079be17ef77cd59237d5251fe7f42a0d4:plugins/erlang": "37f38fc9e04bb97e686b4dd094d1ba20ee049b5c",
+  "8fc83718a5b4687ae5753429d277eccef36a7953:plugins/docx": "b32aad5c6b8f386d6375cb1e68dd82c1382dabe7",
+  "5961aabe02872e75313568ef6b9be119891fadbf:plugins/sqlite-browser": "f12b715ac5d1ad8ac01c758af1acd9f2fd1756be"
 }
