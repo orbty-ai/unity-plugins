@@ -75,6 +75,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/@excalidraw/excalidraw/dist/prod/data/image-GAAHSSAO.js",
+          "sha256": "a55187b884decb5ac7e1a73d1311ab369e28745c74745cf7623c5394855c11ea",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/@excalidraw/excalidraw/dist/prod/index.css",
           "sha256": "e72092760bae272ebe075bdadaff7f82909d318c5d819313185b19e99be31e49",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -127,6 +132,11 @@
         {
           "path": "node_modules/@excalidraw/excalidraw/dist/prod/locales/el-GR-BZB4AONW.js",
           "sha256": "5cc5397b1889396afc70cd96d172370a3c1a8caf49ec6fc7d59b5479fb10590a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/@excalidraw/excalidraw/dist/prod/locales/en-B4ZKOASM.js",
+          "sha256": "cb30d37bab4e6cadb68158df99d4996009ca6a679d73e435c1430adb41e8303d",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -262,6 +272,11 @@
         {
           "path": "node_modules/@excalidraw/excalidraw/dist/prod/locales/pa-IN-N4M65BXN.js",
           "sha256": "5e53068dd493dbc8dece4505007305812356ad3c78a817a1a83f7bd33f01251e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/@excalidraw/excalidraw/dist/prod/locales/percentages-BXMCSKIN.js",
+          "sha256": "f7b91e51e9bd94832402543c6cd341cdce609ce273b25eff756eab24beeb4222",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -967,6 +982,11 @@
         {
           "path": "node_modules/@iconify/utils/lib/icon/transformations.js",
           "sha256": "7a88612624b114f4d70e0cd4702450e9e85dacdcb7763275829701b471545c50",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/@iconify/utils/lib/index.js",
+          "sha256": "8962c9492d4aae68d7d481397ed97d0b09fed9ba04ccfe8fbd7d8a9eb4e0e291",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -2745,6 +2765,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-array/src/index.js",
+          "sha256": "8aa7dff99fde0ad49f6db78c0234f70a347505db5bf070e1ef3cc2643c5478c8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-array/src/max.js",
           "sha256": "691945a453633d9e204846af8ea4e299821b924f82b15eaf7906aba642979b1d",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -2791,6 +2816,11 @@
           "path": "node_modules/d3-axis/src/identity.js",
           "sha256": "38f849a76a9268107d92965eafa07e7cb0fef759c9b9fcde23e6cd6846009827",
           "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-axis/src/index.js",
+          "sha256": "a9f13bb78c517a00725f28fb92bdf4afb38fba88382a344bb11ea2327ec3d5b3",
+          "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
       "license": "ISC",
@@ -2808,6 +2838,44 @@
         {
           "path": "node_modules/d3-brush/src/brush.js",
           "sha256": "329341c4891e1253cba6b4463782ea741f4c24bfeda0ca53253910b543f6f56e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-brush/src/constant.js",
+          "sha256": "ce0ca2e21f54bb515e78aa6ff99a77c0283f46575167e4ac88092b60dd1e65a0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-brush/src/event.js",
+          "sha256": "e762276464af318c7f7512d6cc7d74c1451ce09eb7f924cedbc447db2555d909",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-brush/src/index.js",
+          "sha256": "995f76adb63eb11f8894b9ae44f6f1bd3a647fca09cb25b02e2f4f5ef786da76",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-brush/src/noevent.js",
+          "sha256": "dbdf91066b91fed98fcbd24ea377ff711d7b7b01743c3eec08c56282c90cde0f",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-chord",
+      "packagePath": "node_modules/d3-chord",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-chord/src/index.js",
+          "sha256": "33c1ac2b2b69a8226bec377d3dbf9c5bf1671894bc9b2bd8892468ed7e8bb49c",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -2834,6 +2902,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-color/src/index.js",
+          "sha256": "a2922c91fa90cfded9698beffe6e2716a5bee7272b9c9930ce1fd24372bccf42",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-color/src/lab.js",
           "sha256": "e0921847af55239fdba4b92c277077822c73e929583bef2789c647a42dc581f0",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -2841,6 +2914,42 @@
         {
           "path": "node_modules/d3-color/src/math.js",
           "sha256": "fcc9afd4fa0ddf5250c1c5ec123cd72a5a4e15e9a0931409c012303689a41f8e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-contour",
+      "packagePath": "node_modules/d3-contour",
+      "version": "4.0.2",
+      "files": [
+        {
+          "path": "node_modules/d3-contour/src/index.js",
+          "sha256": "254598480ac5156456d16a96889170faf29294bd4ccbf76d3318646dde8f12d5",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-delaunay",
+      "packagePath": "node_modules/d3-delaunay",
+      "version": "6.0.4",
+      "files": [
+        {
+          "path": "node_modules/d3-delaunay/src/index.js",
+          "sha256": "c68b94d0d0a4d82fd8a71f30f9f09c65724fc212981687a18d0a98338074cb59",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -2860,6 +2969,47 @@
           "path": "node_modules/d3-dispatch/src/dispatch.js",
           "sha256": "fea3eae79697792aea368c145c8bc073b8d370936553b64197219968f8919c06",
           "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-dispatch/src/index.js",
+          "sha256": "a7c286b3f6a04af34a5e5d197547fad4b62905c2a1d93a961184874481d87c78",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-drag",
+      "packagePath": "node_modules/d3-drag",
+      "version": "3.0.0",
+      "files": [
+        {
+          "path": "node_modules/d3-drag/src/index.js",
+          "sha256": "796b65222279c951931c098878542a6095295b8f255d1094d12a332f193ecc06",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-dsv",
+      "packagePath": "node_modules/d3-dsv",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-dsv/src/index.js",
+          "sha256": "99249dfe709a6e48fc31342435a4faf38b2142a232a06a9a73bd59be0abcf9b7",
+          "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
       "license": "ISC",
@@ -2878,9 +3028,50 @@
           "path": "node_modules/d3-ease/src/cubic.js",
           "sha256": "c1262a47a090970879a63c9827076ab3a3a384c0c448b42383542be27c7bd837",
           "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-ease/src/index.js",
+          "sha256": "1470d7e43c089f8818096a00c15179a747935098fced0ef22d6f8dd55800dd0e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
       "license": "BSD-3-Clause",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-fetch",
+      "packagePath": "node_modules/d3-fetch",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-fetch/src/index.js",
+          "sha256": "2e570f592f94799d8b72b448fc41ac96aaeeda9db66b8a89ea76b6f8ed7031e6",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-force",
+      "packagePath": "node_modules/d3-force",
+      "version": "3.0.0",
+      "files": [
+        {
+          "path": "node_modules/d3-force/src/index.js",
+          "sha256": "0b923d420d49ae80d5d3578de4ac45645adad85254eefc5ca67f98112993e8e6",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
       "status": "NOTICE_VERIFIED",
       "gap": null,
       "noticeFiles": [
@@ -2948,6 +3139,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-format/src/index.js",
+          "sha256": "a5b7221a9b9b47b54ee3eee5f64f46c06aea8d2327a5ebc94ede1f5508b9b032",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-format/src/locale.js",
           "sha256": "908f14df6119f8da3517d30a409440e3a2ab97fb5d4f8fc6faa07e80407b2dc2",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -2965,6 +3161,24 @@
         {
           "path": "node_modules/d3-format/src/precisionRound.js",
           "sha256": "0f6135037e9390910d28b7b3a27b9e24dbbc70bfc28338af3c0a07f7fc16e0d3",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-geo",
+      "packagePath": "node_modules/d3-geo",
+      "version": "3.1.1",
+      "files": [
+        {
+          "path": "node_modules/d3-geo/src/index.js",
+          "sha256": "6cd0cfd7ee4e52c1b02ae15d19bd70a40505dc550bc74b7cc7aaeadba54a4dc5",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -3061,6 +3275,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-hierarchy/src/index.js",
+          "sha256": "6ca5995beb08fc4328e8cc65939d74e916935fb11e1433612b01b1f89b816e0c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-hierarchy/src/treemap/dice.js",
           "sha256": "d578a63ee720269359cf42a4118d82ed9ce91404b3c7c59081dbba184a81086f",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3134,6 +3353,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-interpolate/src/index.js",
+          "sha256": "6507c8a8b50662d762f40d84863acb92e1988917ab452a2aea465499c394a6aa",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-interpolate/src/number.js",
           "sha256": "ed494932c08d821136b3566e404608c79356035866a742a79585ef761d61139b",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3197,8 +3421,67 @@
       "version": "3.1.0",
       "files": [
         {
+          "path": "node_modules/d3-path/src/index.js",
+          "sha256": "c8823092b0d809ccc9e931a4de4375c19c5aa24a9c167aef650b94edab50b62d",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-path/src/path.js",
           "sha256": "2c2d30e2c5279c8f6f42edc6731a4af029949ec83f47ffb48c3e35d21f877800",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-polygon",
+      "packagePath": "node_modules/d3-polygon",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-polygon/src/index.js",
+          "sha256": "21ced6b72fcb8437181ad2431411e6e27154057ec7f610d28148c59838d8e919",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-quadtree",
+      "packagePath": "node_modules/d3-quadtree",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-quadtree/src/index.js",
+          "sha256": "6f668c1f65bf1548739c8a12e419e6968f4868d2a2916a74799451b4d753bdaf",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3-random",
+      "packagePath": "node_modules/d3-random",
+      "version": "3.0.1",
+      "files": [
+        {
+          "path": "node_modules/d3-random/src/index.js",
+          "sha256": "0f2b7324a6cd31c9e4ead82ac0ce6271012bef58541f1d7df6d1adb843fc84d0",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -3214,6 +3497,11 @@
       "packagePath": "node_modules/d3-sankey/node_modules/d3-array",
       "version": "2.12.1",
       "files": [
+        {
+          "path": "node_modules/d3-sankey/node_modules/d3-array/src/index.js",
+          "sha256": "1f2d53686f16bb33c351820ac3e33e25ec6dcd1ccf8ea3109d1d12de99e3db5e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
         {
           "path": "node_modules/d3-sankey/node_modules/d3-array/src/max.js",
           "sha256": "691945a453633d9e204846af8ea4e299821b924f82b15eaf7906aba642979b1d",
@@ -3243,6 +3531,11 @@
       "version": "1.0.9",
       "files": [
         {
+          "path": "node_modules/d3-sankey/node_modules/d3-path/src/index.js",
+          "sha256": "7b0f00ad07a66bdb50f88e7897764d342046461ff266ce6fe563e4e12d54a6b3",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-sankey/node_modules/d3-path/src/path.js",
           "sha256": "ab1e98a15c9a58a8969cb910dacf3d746c6b4adffe21e94c908b44b6df8117ec",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3268,6 +3561,11 @@
         {
           "path": "node_modules/d3-sankey/node_modules/d3-shape/src/constant.js",
           "sha256": "a3fd5aae83ac9e867555a68c77473491daae75a4cde62101976d549051fbee39",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-sankey/node_modules/d3-shape/src/index.js",
+          "sha256": "31a5f1274f8b79b26f94fd3d663d6b3dee45b586f0c5c5e3d5bfbdf1462561f7",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -3304,6 +3602,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-sankey/src/index.js",
+          "sha256": "837f067d848aa66936bf5b4de9954ada5f7c236fed8c7df154c6479a9def06f8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-sankey/src/sankey.js",
           "sha256": "14eeab99922cac50331b84f2efe34becba8e1305183ae79f48a08943a03b7f83",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3335,6 +3638,11 @@
           "path": "node_modules/d3-scale-chromatic/src/colors.js",
           "sha256": "954fd06303b4d3e3743f6c8e8f4663f3ca5ed09e29b22bcecba9529c253eb38b",
           "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-scale-chromatic/src/index.js",
+          "sha256": "f9acfb45964dcba5bf3f0fd73e36f7e36d160959528738606d4e6ce66f9be2a2",
+          "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
       "license": "ISC",
@@ -3362,6 +3670,11 @@
         {
           "path": "node_modules/d3-scale/src/continuous.js",
           "sha256": "a8bd9670abd40c813d047082a35126cb18068f1959bf78b74e6ca4c864de123a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-scale/src/index.js",
+          "sha256": "0a46e423e2a6e19acce49de6ea981d46d543f0229bd9fe7a472a1d43b5ccd7e1",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -3425,6 +3738,11 @@
         {
           "path": "node_modules/d3-selection/src/creator.js",
           "sha256": "6061f19618551ec72d1d3b1494b680438fd11dd13b2ed2432efd8d273859b0f1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-selection/src/index.js",
+          "sha256": "fd959eeb0c92170461869de82837476e011044f7ac4a87bfe859623de3ec94b9",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -3761,6 +4079,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-shape/src/index.js",
+          "sha256": "af9cd9a1ba0f1d58d8458526ec8eb0d19b2745c9ca45248c23f889730b1c0700",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-shape/src/line.js",
           "sha256": "90eac879faa69aa2178a21e4ed2838c8f975e3d3282936dcc415b48573352da6",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3809,6 +4132,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/d3-time-format/src/index.js",
+          "sha256": "f73c1803fd8bab43ef763f97501e73dd73634e6a6b221b6459d3efa94a90a586",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-time-format/src/locale.js",
           "sha256": "47df570989eca703c1d1a720aed8e8010d5992c2235348f135654ea930fbf4d8",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3834,6 +4162,11 @@
         {
           "path": "node_modules/d3-time/src/hour.js",
           "sha256": "c0ef30c9b926a985609efa7c19c85c8c6f771faa82af8f158b29cb2c32c1d2f5",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-time/src/index.js",
+          "sha256": "9b6e0268faca63700c13846ab34a43c2c0d9da7a492586045f0d7d99da5ab8ba",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -3890,6 +4223,11 @@
       "version": "3.0.1",
       "files": [
         {
+          "path": "node_modules/d3-timer/src/index.js",
+          "sha256": "42c8f4cb06c49e5e584616e91d14baec33fd0f15691facf7f19e7878446a8bfc",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-timer/src/timeout.js",
           "sha256": "6ea61d840b63642d3575f564784e50f6b97c7afaa8d9b27cdbb6d87f546581e0",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -3912,6 +4250,11 @@
       "packagePath": "node_modules/d3-transition",
       "version": "3.0.1",
       "files": [
+        {
+          "path": "node_modules/d3-transition/src/index.js",
+          "sha256": "895214a344988f3c7185ff71d63495a5067ab9c10ee9e02ac2423af2cef6317e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
         {
           "path": "node_modules/d3-transition/src/interrupt.js",
           "sha256": "e94cdf7561a6cf6a504fc0bfb22e653a4eca26536ce4c301a51725063425fc75",
@@ -4061,8 +4404,51 @@
       "version": "3.0.0",
       "files": [
         {
+          "path": "node_modules/d3-zoom/src/constant.js",
+          "sha256": "ce0ca2e21f54bb515e78aa6ff99a77c0283f46575167e4ac88092b60dd1e65a0",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-zoom/src/event.js",
+          "sha256": "2d5448a98b0bd1f857f61ea083152d4a2f2d5de5e15f31351c0e4fb1955edabb",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-zoom/src/index.js",
+          "sha256": "bb6e4fdc98f9e25e25cd7e47b4859d1b69c5c2adeb7bacd7823b6f33ef699c6c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-zoom/src/noevent.js",
+          "sha256": "dbdf91066b91fed98fcbd24ea377ff711d7b7b01743c3eec08c56282c90cde0f",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/d3-zoom/src/transform.js",
           "sha256": "6ff36e973298bcc8e34e9a1069de0bfd1406bcdffaa74d95c763ca8a4c937d02",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/d3-zoom/src/zoom.js",
+          "sha256": "15894ee80608d5194df74289c0101d188eab418c74f6a10837fb802d3922371a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "ISC",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "d3",
+      "packagePath": "node_modules/d3",
+      "version": "7.9.0",
+      "files": [
+        {
+          "path": "node_modules/d3/src/index.js",
+          "sha256": "0e14c593df847034f8312f2ece3e5adbf403e077b6db93a3947c7d3bd0b6f83b",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -4101,6 +4487,11 @@
         {
           "path": "node_modules/dagre-d3-es/src/dagre/greedy-fas.js",
           "sha256": "52f20b8fcf194d7f0df0fed0fb95d5097e38a452baad440b9307a622334c5cee",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/dagre/index.js",
+          "sha256": "e629890627161c504239f73abdffe1db49467043e7ff49c0e6b9ba82a6e32459",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -4204,8 +4595,18 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/components.js",
+          "sha256": "15a19390096a7754514ba2c08d1320e3836b42f0e585c74ead0674585a0bded5",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/dagre-d3-es/src/graphlib/alg/dfs.js",
           "sha256": "c49dc05a344566f15eadc172d1034c63d89796a498d0691a4069da3c7e06cbf7",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/dijkstra-all.js",
+          "sha256": "1effd9d82c510550d03d9ddd3497ba010a194f030ebd2eccb8dcf31933e421f3",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -4214,8 +4615,23 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/find-cycles.js",
+          "sha256": "953f8443b49e31a6647de3754d5e8d512146954f542693b716fbba977acb8fc8",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/dagre-d3-es/src/graphlib/alg/floyd-warshall.js",
           "sha256": "f7bfc470d2562de8a8d2af949c207e4b2a5a7793fa5f00c16af6f4a761a9721c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/index.js",
+          "sha256": "a35dd04116acb8f30a982e8ae10866af26b09abaf7a9fd2c16259c45269e028f",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/is-acyclic.js",
+          "sha256": "de3cc0f972cb6f1ce8bfe83fc3ed49672970f3f480d620c97862dd65645d6c1d",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -4229,13 +4645,33 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/prim.js",
+          "sha256": "13afa990442a18dd2c739e222ea032184dbd5b63d55ab12f53c1ba40033a521e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/graphlib/alg/tarjan.js",
+          "sha256": "a6d8e61af7828276538acae238871550e666c783f5e7cb9eca0d6dab63c9b89d",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/dagre-d3-es/src/graphlib/alg/topsort.js",
           "sha256": "1adc3fc67756a324d5864e0b0dd7e08bec09439d1d8635b2e21cc4f4fd6b44af",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/dagre-d3-es/src/graphlib/data/priority-queue.js",
+          "sha256": "b80b1284c31697a9f615cf3129cd0ec5e5abef6fb1f849de4074a0fbc0f3a6ba",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/dagre-d3-es/src/graphlib/graph.js",
           "sha256": "3edb5adb4962643e0f743fa9183dad3b36df94c0a1af476eec2b0d8b77b2054b",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/dagre-d3-es/src/graphlib/index.js",
+          "sha256": "28aa8766dadb4ad2e4e0ad5a1fbb508c43fd9a274bcca19e0d5651948015f171",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -4389,6 +4825,11 @@
         {
           "path": "node_modules/es-toolkit/dist/compat/function/memoize.mjs",
           "sha256": "3db77c38faf184828a2e8a9173334a2b1bbdac07dd7a66edbca8ef7a845de24c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/es-toolkit/dist/compat/index.mjs",
+          "sha256": "e0addf7e45988fbe4629054fe5e4e15b8dc613f22149faeef722993c560f21bd",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -4789,6 +5230,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/khroma/dist/index.js",
+          "sha256": "d680e9b6ce330c535af09ae4d40a3aef6d20af3c525986153ea226b9e99469ac",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/khroma/dist/methods/adjust.js",
           "sha256": "cb3d91c1190c97ceb9a4ef6a77b285b9d7eb58e426802c28781f27d62a223d41",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -4811,6 +5257,11 @@
         {
           "path": "node_modules/khroma/dist/methods/darken.js",
           "sha256": "005dda417a76783271cd8149a34f8712465bccc91c17fa6252cea7e766798104",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/khroma/dist/methods/index.js",
+          "sha256": "d2b3b1c4681231ce37f75a7f24855ecb2e935abb7cd3d2694f1b28d97158d737",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -5805,6 +6256,11 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/lodash-es/each.js",
+          "sha256": "9b18959aa9dabdc1111913bd54763d4311f505515050417fd25b951c97010b41",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/lodash-es/eq.js",
           "sha256": "3a51729bde3af1d9bacf9b67e966d8c154e22b02f5e1cecc13f53f7f00889c13",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -5962,6 +6418,11 @@
         {
           "path": "node_modules/lodash-es/last.js",
           "sha256": "8ce00d6b783b8610a3680ab555a833f65a6bf62aa8304e85e86fb7c48d6428c5",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/lodash-es/lodash.js",
+          "sha256": "dd9d6532f82f9537464006e4623ba93b40f593efd2344f97e5eb5434302f11d7",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -6438,6 +6899,11 @@
         {
           "path": "node_modules/mermaid/dist/chunks/mermaid.core/erDiagram-RLTQ6QDP.mjs",
           "sha256": "d556eae2b6fe8ab9dc779e2fea1a9b92ff98bf078e722daf9978dd725f255c6c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/dist/chunks/mermaid.core/flowDiagram-HODETNUW.mjs",
+          "sha256": "690d8bbb4c7a22ce541f602ce11314b18ef490aa44d529fc8c78fd904d502430",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -8428,6 +8894,11 @@
           ]
         },
         {
+          "path": "node_modules/mermaid/dist/chunks/mermaid.core/flowDiagram-HODETNUW.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
           "path": "node_modules/mermaid/dist/chunks/mermaid.core/ganttDiagram-EL5Y4UJY.mjs.map",
           "sha256": "0d7e5eb389c7ef496268fcca5df70008805a6662583f13e7bb013c6fc28ee947",
           "sources": [
@@ -9808,6 +10279,11 @@
       "version": "1.2.1",
       "files": [
         {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/architecture-7GRP2DOG.mjs",
+          "sha256": "7c99d1beef63bb956d82bf908a21d554a469e863fa1d036af52af96dccd35727",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/chunk-2ZTRR5NV.mjs",
           "sha256": "1487060d2df94faa29e9c511bb60e867ce986171545cd87749937bffc4e0012c",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -9888,6 +10364,76 @@
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/cynefin-OW5HDTMX.mjs",
+          "sha256": "d8325c279041d72e1feb5959899ea992f40b4642ed1da2e5d63060798ea1b03f",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/eventmodeling-NTZA5JFV.mjs",
+          "sha256": "a0f323687e9b6ab35bcb9f98a5f7b76670f74c4ebebe65cdb1ec086af218ea03",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/gitGraph-4MIJSDKK.mjs",
+          "sha256": "30224bf3ccb94c1a5ac69ea2fe14c7d3a81e0c38fb2a1a3b89c619e27fdac5db",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/info-A6RAGUB7.mjs",
+          "sha256": "e40b9204ae7babe660ed61d8894b1bdb7d1e30defe27d54bffc07b623d39b46d",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/packet-AYTQ26CC.mjs",
+          "sha256": "187b35729979682b472c9ef3c4df6233b839c08b10919f7b83237244a6c63489",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/pie-WAS4IAKB.mjs",
+          "sha256": "b50c31ed752f1c3113a386fb9cf036245d52d4699266788a99df8faad3cc410e",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/radar-RG4KPBEZ.mjs",
+          "sha256": "3247f39c18daf737a0a70b0ba58bc01d22054421da6a505b2b9ff29feaf4a668",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-74A4TZTK.mjs",
+          "sha256": "bbeab7f1c69c612e0b8754541820a9b23fca91e47a337d6f7743d837d0ef9fb3",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-abnf-HS5TGJTU.mjs",
+          "sha256": "231b7031713470aa9898f5c5dbbc03c445e05420d3a72000ac2b50ec55fb6780",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-ebnf-LZEXJU2U.mjs",
+          "sha256": "c0085f45cd8b95b54bd802e0fac0614a2c845befe4f3bd945249ecd0a5b47340",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-peg-WCYAUIDC.mjs",
+          "sha256": "bcebb965962037c96a57e0d50fc70834c7a3d5f869eef60e21ae7d3b58c92b9b",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/treeView-Q6P3EWNA.mjs",
+          "sha256": "e660e60fdbec53665cf1e50caecbc2621c67730e87a5788d9739a3d7283e4361",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/treemap-WGGIJYW6.mjs",
+          "sha256": "d69d88edea92a94d3a60062dfb12d7591995c82716049679a924fbc2d1230662",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/wardley-WFR3VGLG.mjs",
+          "sha256": "ce56e81b83505709577e9fd60f3d83f9a8ebdcf5c24f3646b9f8a1404020ad6c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/mermaid-parser.core.mjs",
           "sha256": "f24c217b6de46efe9868e21b94d3bb3f84d8b550ec18d98127c4240d2e72e41c",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -9900,6 +10446,11 @@
         "LICENSE"
       ],
       "sourceMaps": [
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/architecture-7GRP2DOG.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
         {
           "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/chunk-2ZTRR5NV.mjs.map",
           "sha256": "5ceb607bb0a519f645bd89f03bc8823aa66dc679a2927559698b79a54346ba03",
@@ -13459,6 +14010,76 @@
           ]
         },
         {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/cynefin-OW5HDTMX.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/eventmodeling-NTZA5JFV.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/gitGraph-4MIJSDKK.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/info-A6RAGUB7.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/packet-AYTQ26CC.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/pie-WAS4IAKB.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/radar-RG4KPBEZ.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-74A4TZTK.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-abnf-HS5TGJTU.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-ebnf-LZEXJU2U.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/railroad-peg-WCYAUIDC.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/treeView-Q6P3EWNA.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/treemap-WGGIJYW6.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
+          "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/chunks/mermaid-parser.core/wardley-WFR3VGLG.mjs.map",
+          "sha256": "ed562b0bba7ee7214e56ac7f728054b3496bec4597c94a4eb7b4179e6f5cb1c9",
+          "sources": []
+        },
+        {
           "path": "node_modules/mermaid/node_modules/@mermaid-js/parser/dist/mermaid-parser.core.mjs.map",
           "sha256": "e54a4525848fc12d0688e3d46bc347952efeacdb9e725809545f04edeb306555",
           "sources": [
@@ -13498,6 +14119,11 @@
         {
           "path": "node_modules/nanoid/index.browser.js",
           "sha256": "cc29dde422f382986f35a751904be190e59853c1999e799eb4c0a1df371dbc7c",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/nanoid/url-alphabet/index.js",
+          "sha256": "a277361f60c9aca95ef53695330e8a291e5be7e6a19e838641e6a139990960ee",
           "evidence": "esbuild metafile bytesInOutput > 0"
         }
       ],
@@ -13552,6 +14178,11 @@
         {
           "path": "node_modules/path-data-parser/lib/absolutize.js",
           "sha256": "fc7fc495aae39c4e34eeed105b386771fb7587fde0fff5560b352274a23a4f37",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/path-data-parser/lib/index.js",
+          "sha256": "2fb6742c1dbd3dcf977f73eac2806ac78b83b6805f1acf68f673de08a1694890",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -14052,6 +14683,11 @@
       "version": "4.4.0",
       "files": [
         {
+          "path": "node_modules/stylis/index.js",
+          "sha256": "0208ae0a4e8a393c6c8d391075bd6b4aaa55ce53640ba16729296171d070b12a",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
           "path": "node_modules/stylis/src/Enum.js",
           "sha256": "3ae600445e6402e3e42c8456fd6bac63ffce00f9a59f7e41d870e84e61e98488",
           "evidence": "esbuild metafile bytesInOutput > 0"
@@ -14064,6 +14700,11 @@
         {
           "path": "node_modules/stylis/src/Parser.js",
           "sha256": "e18482d55508479a48a00ded7dca927ee8c53f109aac35e165b0fbdd226fae51",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
+        {
+          "path": "node_modules/stylis/src/Prefixer.js",
+          "sha256": "fbca42dd117b0c764a00b27280839a474e3a142e67b85e239e2daac13bf6091a",
           "evidence": "esbuild metafile bytesInOutput > 0"
         },
         {
@@ -14247,6 +14888,11 @@
       "packagePath": "node_modules/uuid",
       "version": "14.0.3",
       "files": [
+        {
+          "path": "node_modules/uuid/dist/index.js",
+          "sha256": "65e9fae8f22278e6c9ac5b016dbe1ead01b8014f66ce08a807741885d4bf01f1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        },
         {
           "path": "node_modules/uuid/dist/rng.js",
           "sha256": "69d169609cd3f16d85b120b1d88e247216a59c7c5a27b321290c0604627db5c3",
@@ -15192,8 +15838,8 @@
     {
       "name": "d3",
       "version": "7.9.0",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-array",
@@ -15216,8 +15862,8 @@
     {
       "name": "d3-chord",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-color",
@@ -15228,14 +15874,14 @@
     {
       "name": "d3-contour",
       "version": "4.0.2",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-delaunay",
       "version": "6.0.4",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-dispatch",
@@ -15246,14 +15892,14 @@
     {
       "name": "d3-drag",
       "version": "3.0.0",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-dsv",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-ease",
@@ -15264,14 +15910,14 @@
     {
       "name": "d3-fetch",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-force",
       "version": "3.0.0",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-format",
@@ -15282,8 +15928,8 @@
     {
       "name": "d3-geo",
       "version": "3.1.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-hierarchy",
@@ -15306,20 +15952,20 @@
     {
       "name": "d3-polygon",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-quadtree",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-random",
       "version": "3.0.1",
-      "status": "UNCLEAR",
-      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+      "status": "LINKED",
+      "gap": null
     },
     {
       "name": "d3-sankey",
@@ -16346,8 +16992,8 @@
       "sha256": "f8f900580d2abd05a80347abd7257fcc235456c844ca6cc9aef9d3346cdfa739"
     },
     {
-      "path": "editor/assets/editor-DPKHPDDL.js",
-      "sha256": "0743c4191ad2223eb9a8097d26950623fe534cb2ccb574d93e6432b580f9df35"
+      "path": "editor/assets/editor-OIPDIOWZ.js",
+      "sha256": "9028f08087a88076604f6d2a144bfde11e922c81ff922efa4b43435a1e823232"
     },
     {
       "path": "editor/assets/editor-P4BVLLXF.css",
@@ -16819,13 +17465,13 @@
     },
     {
       "path": "editor/index.html",
-      "sha256": "cedb4b1728c2669faf8b9ff52ebb4cbe8d1921ad482d73f89609c04cb5163806"
+      "sha256": "0fb30f3455382b9cce3f6a851cf87b1f454b797176463c337923b48c21903c41"
     }
   ],
   "licenceBanners": [],
   "upstream": {
-    "version": "2.1.0",
-    "commit": "411bd261a3f177618e781100ea0719d34ee80342",
-    "contentHash": "963ccd6e9f3d16a38aec280e5f2aaa31ed0c83280a411ac4f5489bdcd91b763f"
+    "version": "2.0.1",
+    "commit": "9de79a66b32db9a975f007c16cd5f65daaa8066c",
+    "contentHash": "6647fb7d4c5146ddf220566554577d6bc0efc3eda91cf5c6fe1dbf1113b4cebf"
   }
 }
