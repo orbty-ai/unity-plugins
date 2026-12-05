@@ -5,21 +5,14 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/061cd0cbb434268186cbb6163697e78af15a0c726241404fb51e27c53d813df6.png",
-        "catalog-images/17c7ce694d4f6aaf7b5ff902c524864dfadbdcd006d0a37c31172077f2efd5a7.png",
-        "catalog-images/b90ddf453132990d62d20d8444bf12f0c4cc606f402821ba76538425e4a18d76.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-catppuccin-theme",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/b507f15dd3ae86ca619dbaddb3af2e594da53249d99bd7ce240159dd79cccbc7.png",
-        "catalog-images/da1b05bfe6873a455069ed08f55f36189fde2270221c6063ce556e2425fd35ef.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-docx",
@@ -62,20 +55,14 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-dusk-ember",
       "version": "1.1.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/dusk.png",
-        "images/ember.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-erlang",
@@ -197,41 +184,28 @@
       "version": "1.0.2",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-github-light-theme",
       "version": "1.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-github-vscode-theme",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/493a38512f086cddf8e0ca9b31229c296e2dbdf96e65035d6310374c816a7555.png",
-        "catalog-images/5f03b2fcb834b33221e2597613f6e848c5ec68e9ed01aba5a257ec63c49eec92.png",
-        "catalog-images/7a5a5ca29ecaae681baaf991c07030c62cb2a708f0199287fffb312f716fe18e.png",
-        "catalog-images/aadaad6d9521b36da82a664b27fbdaf9898f02b3fa241b2e7b73c31882c2a028.png",
-        "catalog-images/e1b6f182206b8a0465f981ee34c81cc678ca410326e0ed341197d68d2ebca9e1.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-gleam",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/editor.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-godot",
@@ -245,9 +219,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-haskell",
@@ -339,30 +311,21 @@
       "version": "1.2.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-material-icons",
       "version": "1.1.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-material-icons",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85.png",
-        "catalog-images/86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-matlab",
@@ -376,40 +339,28 @@
       "version": "2.1.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/editor.png",
-        "images/settings.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-minimal-icons",
       "version": "2.1.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/explorer.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-minimal-icons",
       "version": "2.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/explorer.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-minimal-icons",
       "version": "2.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/explorer.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-multipass-recipes",
@@ -434,10 +385,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/3fa96a073351d17375b0088781ee2e77ef71718e0ae9ee85a45f871758770b92.png",
-        "catalog-images/e407d386782a26e7d4db955bc3bfaa91bff020f3be1b80d7d3dc39afba14747b.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-nix",
@@ -451,11 +399,7 @@
       "version": "2.1.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/editor.png",
-        "images/settings.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-ocaml",
@@ -469,29 +413,21 @@
       "version": "1.1.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/palette.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-one-dark-pro-theme",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/10582c4daeb61cde06b11c0bd50c80c9a5647875995139e9747093ff45c0df17.png",
-        "catalog-images/223cb14ca9afad1fe72a0ddfee9a2f379b57ce19188984e7bd0783b390ee4c31.png",
-        "catalog-images/3e2305691fbc296c2914e3416235119a3f3b75d606e0d43c94b97623caa692e4.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-prisma",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/editor.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-qml",
@@ -505,11 +441,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/51bca6e96759f842c886d4fd0da4c0ed2f31863d403bffa6b48af8245322917b.png",
-        "catalog-images/dd1fee986ff548210270367424c4828f2d6ff944cfcda2a8889b190eccc6f2ba.png",
-        "catalog-images/e2c2ae500be8942ebf6149828721bebe41152647bf3eb338a9936660adb7a05d.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-runner",
@@ -600,19 +532,14 @@
       "version": "1.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-solarized-terminal",
       "version": "2.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "images/cover.png",
-        "images/terminal.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-spreadsheet",
@@ -717,11 +644,7 @@
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/8268b50b308df3773250925538ae1d41ed3846d92004a3d7356dbb6d8cfe080c.png",
-        "catalog-images/8dc88528274f7741f95fb15c87ca918add69f8be3148abeb08e635266e473e1f.png",
-        "catalog-images/b2945739c293ebf28d4f0c01f22e1e9f15398bbdf6c25f0087ade530d56e2c90.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-vcl",
@@ -742,220 +665,25 @@
       "version": "1.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0.png",
-        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
-        "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
-        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png"
-      ]
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-vscode-default-themes",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
-      "omittedImages": [
-        "catalog-images/0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0.png",
-        "catalog-images/1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589.png",
-        "catalog-images/332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad.png",
-        "catalog-images/cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d.png"
-      ]
+      "omittedImages": []
     }
   ],
   "omittedImages": [
-    {
-      "plugin": "orbty-ai.unity-ayu-theme",
-      "path": "assets/orca-ayu-theme/ayu-dark.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-ayu-theme",
-      "path": "assets/orca-ayu-theme/ayu-light.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-ayu-theme",
-      "path": "assets/orca-ayu-theme/ayu-mirage.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-catppuccin-theme",
-      "path": "assets/orca-catppuccin-theme/latte.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-catppuccin-theme",
-      "path": "assets/orca-catppuccin-theme/mocha.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-dracula-theme",
-      "path": "plugins/dracula-theme/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-dusk-ember",
-      "path": "plugins/dusk-ember/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-dusk-ember",
-      "path": "plugins/dusk-ember/images/dusk.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-dusk-ember",
-      "path": "plugins/dusk-ember/images/ember.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-light-theme",
-      "path": "plugins/github-light-theme/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-vscode-theme",
-      "path": "assets/orca-github-vscode-theme/github-dark-default.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-vscode-theme",
-      "path": "assets/orca-github-vscode-theme/github-dark-dimmed.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-vscode-theme",
-      "path": "assets/orca-github-vscode-theme/github-dark-high-contrast.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-vscode-theme",
-      "path": "assets/orca-github-vscode-theme/github-light-default.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-github-vscode-theme",
-      "path": "assets/orca-github-vscode-theme/github-light-high-contrast.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-gleam",
-      "path": "plugins/gleam/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-gleam",
-      "path": "plugins/gleam/images/editor.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-gruvbox-theme",
-      "path": "plugins/gruvbox-theme/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
     {
       "plugin": "orbty-ai.unity-http",
       "path": "assets/orca-http/cover.png",
       "shows": "Unreviewed catalog artwork; omitted pending owner review"
     },
     {
-      "plugin": "orbty-ai.unity-material-icons",
-      "path": "assets/orca-material-icons/dark.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-material-icons",
-      "path": "assets/orca-material-icons/light.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-midnight-theme",
-      "path": "plugins/midnight-theme/images/editor.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-midnight-theme",
-      "path": "plugins/midnight-theme/images/settings.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "plugins/minimal-icons/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-minimal-icons",
-      "path": "plugins/minimal-icons/images/explorer.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
       "plugin": "orbty-ai.unity-multipass-recipes",
       "path": "plugins/multipass-recipes/images/session.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-night-owl-theme",
-      "path": "assets/orca-night-owl-theme/night-owl-light.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-night-owl-theme",
-      "path": "assets/orca-night-owl-theme/night-owl.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-nord-theme",
-      "path": "plugins/nord-theme/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-nord-theme",
-      "path": "plugins/nord-theme/images/editor.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-nord-theme",
-      "path": "plugins/nord-theme/images/settings.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-oled-theme",
-      "path": "plugins/oled-theme/images/palette.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-one-dark-pro-theme",
-      "path": "assets/orca-one-dark-pro-theme/one-dark-pro-darker.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-one-dark-pro-theme",
-      "path": "assets/orca-one-dark-pro-theme/one-dark-pro-flat.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-one-dark-pro-theme",
-      "path": "assets/orca-one-dark-pro-theme/one-dark-pro.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-prisma",
-      "path": "plugins/prisma/images/editor.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-rose-pine-theme",
-      "path": "assets/orca-rose-pine-theme/rose-pine-dawn.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-rose-pine-theme",
-      "path": "assets/orca-rose-pine-theme/rose-pine-moon.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-rose-pine-theme",
-      "path": "assets/orca-rose-pine-theme/rose-pine.png",
       "shows": "Unreviewed catalog artwork; omitted pending owner review"
     },
     {
@@ -966,21 +694,6 @@
     {
       "plugin": "orbty-ai.unity-runner",
       "path": "assets/orca-runner/orca-run-cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-solarized-light-theme",
-      "path": "plugins/solarized-light-theme/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-solarized-terminal",
-      "path": "plugins/solarized-terminal/images/cover.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-solarized-terminal",
-      "path": "plugins/solarized-terminal/images/terminal.png",
       "shows": "Unreviewed catalog artwork; omitted pending owner review"
     },
     {
@@ -997,41 +710,6 @@
       "plugin": "orbty-ai.unity-taxi",
       "path": "assets/orca-taxi/cover.png",
       "shows": "Screenshot contains orca_plugins project text"
-    },
-    {
-      "plugin": "orbty-ai.unity-tokyo-night-theme",
-      "path": "assets/orca-tokyo-night-theme/tokyo-night-light.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-tokyo-night-theme",
-      "path": "assets/orca-tokyo-night-theme/tokyo-night-storm.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-tokyo-night-theme",
-      "path": "assets/orca-tokyo-night-theme/tokyo-night.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "assets/orca-vscode-default-themes/vs-code-dark-modern.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "assets/orca-vscode-default-themes/vs-code-dark.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "assets/orca-vscode-default-themes/vs-code-light-modern.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
-    },
-    {
-      "plugin": "orbty-ai.unity-vscode-default-themes",
-      "path": "assets/orca-vscode-default-themes/vs-code-light.png",
-      "shows": "Unreviewed catalog artwork; omitted pending owner review"
     }
   ],
   "upstream": "1329848789e35eb24ccf1dc946cc360da0dac465"

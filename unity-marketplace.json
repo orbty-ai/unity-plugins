@@ -12,7 +12,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "89bdf62137f6b5ebd5903e7d8daba8325d8e923b"
+        "ref": "d09190737e1a63a3abb87a7a4444bb9857493ec2"
       }
     },
     {
@@ -25,7 +25,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "684f931bbb69fbbd0807ce5346e599f97bb35acf"
+        "ref": "afd9dfcf44a85dee242a01ea826f697175499387"
       }
     },
     {
@@ -38,7 +38,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "a02965f17da4cea83fdbeda8fcc015e870f83b3a"
+        "ref": "bc63d2461bd6bdaeff1c1ef4fca162b599a686ee"
       }
     },
     {
@@ -51,7 +51,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "e1ad710641188f56564664e056fa52f28f260fe9"
+        "ref": "67c49476442a5781d4d4b0005c31b9cc32bb553f"
       }
     },
     {
@@ -64,7 +64,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "8642cb00ea3d815383cc570ee7ebc6088dca3e7d"
+        "ref": "a93a4acc3853c84d42631dc5621d0ddbb1d8e109"
       }
     },
     {
@@ -116,7 +116,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "3e52169bfc1d9594899fc097aeee9f70d51cb221"
+        "ref": "a1e905e96907e5382cad2f57876aad3e466cd9cd"
       }
     },
     {
@@ -129,7 +129,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "a1f03c814e8fe82ad23c1cf689c72914b6ef15fe"
+        "ref": "835a08773a86a1be0341f6e5e92e9d88766d469e"
       }
     },
     {
@@ -221,7 +221,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "c7089e758fca4887026230a278000d51279e7930"
+        "ref": "8a3c1ba00a74b6e68431a4ccc8629061b7caebff"
       }
     },
     {
@@ -235,7 +235,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "b756b6abafbfcb5b83c325dfa7e4053dbf00ed09"
+        "ref": "2dc75fd245da6b6b5263d05c27a874026cdfbbfa"
       }
     },
     {
@@ -249,7 +249,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "b96eb2f567e7e8a42f2f8e87f8df4ac401aa92a9"
+        "ref": "7b02faa011539f0a24b25b59aa0c7daf5782d408"
       }
     },
     {
@@ -263,7 +263,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "4210a21596029027912d2c70413f2ec1b52decc9"
+        "ref": "8fd1a68be35e2644b36615f7a3e7ec766d80d91e"
       }
     },
     {
@@ -277,7 +277,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "27f6c317479139c18462b0ad2bbe4c2cd5658d05"
+        "ref": "2b40f0dfd449301ea1b8c2b09b4b22b3d8e024c1"
       }
     },
     {
@@ -446,7 +446,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "9968f60a5cba8c23e08f9624727b7833e3cfacd1"
+        "ref": "310ca954350c4714aad353bb74963e9a211c9187"
       }
     },
     {
@@ -459,7 +459,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "d5d38ff3a90101f8d41e7ec14da1a2399f7463db"
+        "ref": "1c025b1b0322a051aced66518da94d5246499f6d"
       }
     },
     {
@@ -485,7 +485,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2532b90edc33a2edeffd42591dcacf1f9937e3f4"
+        "ref": "68b536a38259e8130d08215b4725f842e2071dca"
       }
     },
     {
@@ -498,7 +498,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "95e014688aa38434d20aba4c9674b5ee9a0c5f96"
+        "ref": "23c7aa35e6dbce1ac469e1c5bf3826fdf1c5f320"
       }
     },
     {
@@ -511,7 +511,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "d0f0c853e00f6fdca3d255a28110c3cfa064632b"
+        "ref": "50238340a7a238f7c3ddd03d72e473afa8651344"
       }
     },
     {
@@ -524,7 +524,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "4c7691612b371b5d95f594afee564e2774e3926b"
+        "ref": "f890e85af48b3fddfb6d2bcfcea19dfb85cb505f"
       }
     },
     {
@@ -537,7 +537,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "9898c8150c1894a2747486080ec1cd0c16d569c8"
+        "ref": "e4750ba2f2bd409b3144dad639999cf1b8e7ec5a"
       }
     },
     {
@@ -550,7 +550,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "5ebb2172387cb4146db3922e9934ff358e78a594"
+        "ref": "69414acaf5de5327fd560b452630844d1f7cfcf0"
       }
     },
     {
@@ -563,7 +563,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "adb49b3793584434223933fcd003fff7e9d6da49"
+        "ref": "4f3f767d37f4dbca98ec5ab38d0f9ff68e4228f8"
       }
     }
   ]
