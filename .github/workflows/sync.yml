@@ -38,6 +38,8 @@ jobs:
         run: node scripts/check-vendor.mjs
       - name: Prove build sandbox
         run: node --test scripts/sandbox-build.test.mjs
+      - name: Exercise sync fixtures
+        run: node --test scripts/sync-fixture.test.mjs
       - name: Convert pinned releases
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer

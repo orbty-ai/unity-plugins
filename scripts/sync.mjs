@@ -351,14 +351,14 @@ async function convert(plugin, release) {
   };
 }
 try {
-  git("clone", "--quiet", official, path.join(temp, "upstream"));
+  git("clone", "--quiet", process.env.UNITY_SYNC_FIXTURE_UPSTREAM ?? official, path.join(temp, "upstream"));
   report.upstream = git("-C", path.join(temp, "upstream"), "rev-parse", "HEAD");
   const catalog = read(path.join(temp, "upstream", "orca-catalog.json"));
-  const response = await fetch("https://orca.dev/plugins/kill-list.json", {
+  const response = process.env.UNITY_SYNC_FIXTURE_KILLS ? null : await fetch("https://orca.dev/plugins/kill-list.json", {
     signal: AbortSignal.timeout(30000),
   });
-  if (!response.ok) throw Error("Upstream revocations unavailable: " + response.status);
-  const upstreamKills = await response.json();
+  if (response && !response.ok) throw Error("Upstream revocations unavailable: " + response.status);
+  const upstreamKills = process.env.UNITY_SYNC_FIXTURE_KILLS ? read(process.env.UNITY_SYNC_FIXTURE_KILLS) : await response.json();
   if (
     upstreamKills.version !== 1 ||
     !Array.isArray(upstreamKills.plugins) ||
