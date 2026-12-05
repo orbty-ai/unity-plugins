@@ -115,7 +115,7 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
             ? "Unreviewed catalog artwork; omitted pending owner review"
             : null);
         let stdout = "";
-        if (!reviewReason && !artReview.approved.includes(digest)) {
+        if (!reviewReason && !artReview.approved.includes(digest) && !replacementHashes.has(digest)) {
           if (!imageTextByHash.has(digest))
             imageTextByHash.set(digest, exec("tesseract", [p, "stdout", "--psm", "11"], {
               maxBuffer: 4 * 1024 * 1024,
