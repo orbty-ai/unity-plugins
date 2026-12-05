@@ -63,7 +63,7 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"));
 const legal = isLegal;
 async function files(dir) {
   return (
@@ -95,6 +95,15 @@ async function transform(dir) {
     const b = await fsp.readFile(file);
     let transformed = b;
     if (!legal(rel)) {
+      // A fixed-width format identifier (a NUL-terminated signature, a PNG chunk name) the mapping
+      // would widen or reshape fails the release: the shared vocabulary needs a reviewed fixedWidth entry.
+      const text = textOf(rel, b);
+      const widened = text === null ? [] : mapper.fixedWidthViolations(text, rel);
+      if (widened.length)
+        throw Error(
+          "Fixed-width identifier changes shape in " + rel + ": " +
+            widened.slice(0, 3).map((v) => `${v.literal} -> ${v.mapped} (${v.error})`).join(", "),
+        );
       if (rel.endsWith(".json")) {
         try {
           transformed = Buffer.from(JSON.stringify(mapJSON(JSON.parse(b))) + "\n");
@@ -407,7 +416,7 @@ async function convert(plugin, release, derived = null) {
     if(!reused) {
       const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
       const version=mirrorVersion(release.version,used); used.add(version);
-      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json"))};
+      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json")),mappingVersion:mapper.version,renameRevisionsHash:sha(fs.readFileSync("rename-revisions.json"))};
       manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
       hashed=await c.hash.hashPluginTree(tree);
     }
