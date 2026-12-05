@@ -20,27 +20,22 @@
     }
   })
   const jumpKeys = new Set(['Space', 'ArrowUp'])
-  // Some webviews and synthesized key events provide key without a physical code.
-  const keyCodes = { ' ': 'Space', p: 'KeyP', P: 'KeyP' }
-  const keyCode = event => event.code || keyCodes[event.key] || event.key
   document.addEventListener('keydown', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.target.closest('button, input, textarea, select, [contenteditable="true"]')) return
-    const code = keyCode(event)
-    if (jumpKeys.has(code)) {
+    if (jumpKeys.has(event.code)) {
       event.preventDefault()
       if (!event.repeat) game.jump()
-    } else if (code === 'ArrowDown') {
+    } else if (event.code === 'ArrowDown') {
       event.preventDefault()
-      if (!event.repeat) game.setDucking(true)
-    } else if (code === 'KeyP' || code === 'Escape') {
+      game.setDucking(true)
+    } else if (event.code === 'KeyP' || event.code === 'Escape') {
       event.preventDefault()
       if (!event.repeat) game.togglePause()
     }
   })
   document.addEventListener('keyup', event => {
-    const code = keyCode(event)
-    if (jumpKeys.has(code)) game.releaseJump()
-    if (code === 'ArrowDown') game.setDucking(false)
+    if (jumpKeys.has(event.code)) game.releaseJump()
+    if (event.code === 'ArrowDown') game.setDucking(false)
   })
   // Tap or click the ocean to jump; holding gives more airtime.
   const release = () => game.releaseJump()
