@@ -3,7 +3,7 @@
   "commit": "15d4d4fee98be805b4d082613baa062c3fe6806a",
   "hostVersion": "1.5.3",
   "files": {
-    "scripts/unity/upstream-sync/port/generic-rename.mjs": "624ebceeb4cda34b530a39ff21b4a99180318cf105b2041759d5dcd544509b71",
+    "scripts/unity/upstream-sync/port/generic-rename.mjs": "a9264c6d6b7f68ba9b7ce110f02fd78f68f03e8a1ccc7f9f6b119da371bdce73",
     "scripts/unity/upstream-sync/port/generic-rename.json": "ba1d90fc4b3aabcdae579a93d695c62de81eee22e9583979a4a72594ac1fc16b",
     "scripts/unity/upstream-sync/port/generic-rename-lexer.mjs": "05f5219be7aad3f82e21fb33ced503f9308fe8f4688c4c98b21c0e540b050f5b",
     "scripts/unity/upstream-sync/port/generic-rename-tree.mjs": "8e60a1bdf7f9b83e30d3581f3476976c5e0955b7fda0c890bc8fd2d24c0011bb",

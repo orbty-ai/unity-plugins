@@ -72,7 +72,9 @@ export function fixedWidthShapeError(from, to) {
     const a = from[i]
     const b = to[i]
     const sameCase = (/[a-z]/.test(a) && /[a-z]/.test(b)) || (/[A-Z]/.test(a) && /[A-Z]/.test(b))
-    if (!sameCase && a !== b) return `byte ${i} ${JSON.stringify(a)} -> ${JSON.stringify(b)}`
+    if (!sameCase && a !== b) {
+      return `byte ${i} ${JSON.stringify(a)} -> ${JSON.stringify(b)}`
+    }
   }
   return null
 }
@@ -83,7 +85,7 @@ const ESCAPE = /\\(?:x([0-9A-Fa-f]{2})|u\{([0-9A-Fa-f]+)\}|u([0-9A-Fa-f]{4})|0(?
 const decodeLiteral = (body) =>
   body.replace(ESCAPE, (all, x, braced, u, other) =>
     x || braced || u
-      ? String.fromCodePoint(parseInt(x || braced || u, 16))
+      ? String.fromCodePoint(Number.parseInt(x || braced || u, 16))
       : other === undefined
         ? '\0'
         : ({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v' }[other] ?? other)
@@ -537,19 +539,33 @@ export function loadGenericRename({
   // converter fails on any: a reviewed formatAdaptations entry with fixedWidth gives the right name.
   function fixedWidthViolations(text, path) {
     const out = []
-    for (const m of text.matchAll(/(['"`])((?:\\[^\n]|(?!\1)[^\\\n])*)\1/g)) {
-      const [literal, quote, body] = m
-      if (!NUL_ESCAPE.test(body) && !fixedWidthCandidate(body)) continue
+    // From every quote, the shortest one-line literal it opens (overlapping, so a quote inside a
+    // comment or another literal cannot hide a signature). Fixed-width identifiers are short: longer
+    // spans and template substitutions are code, not identifiers.
+    for (const m of text.matchAll(/(?=((['"`])((?:\\[^\n]|(?!\2)[^\\\n]){1,64})\2))/g)) {
+      const [, literal, quote, body] = m
+      if (body.includes('${')) {
+        continue
+      }
+      if (!NUL_ESCAPE.test(body) && !fixedWidthCandidate(body)) {
+        continue
+      }
       const before = decodeLiteral(body)
-      if (!fixedWidthCandidate(before)) continue
+      if (!fixedWidthCandidate(before)) {
+        continue
+      }
       const mapped = mapText(literal, path)
-      if (mapped === literal) continue
+      if (mapped === literal) {
+        continue
+      }
       const after =
         mapped.startsWith(quote) && mapped.endsWith(quote)
           ? decodeLiteral(mapped.slice(1, -1))
           : null
       const error = after === null ? 'quotes changed' : fixedWidthShapeError(before, after)
-      if (error) out.push({ index: m.index, literal, mapped, error })
+      if (error) {
+        out.push({ index: m.index, literal, mapped, error })
+      }
     }
     return out
   }
