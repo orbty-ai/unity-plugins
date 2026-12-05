@@ -34,7 +34,16 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
       delete release.images; plugin.releases.unshift(release);
     }
     const broken=structuredClone(plugin); broken.id='stablyai.orca-broken-fixture'; broken.releases[0].contentHash='0'.repeat(64); broken.releases=broken.releases.slice(0,1);
-    await write(path.join(upstream,'orca-catalog.json'),{...catalog,plugins:[plugin,broken]});
+    const corrupt=structuredClone(plugin);corrupt.id='stablyai.orca-review-legal-fixture';corrupt.source.path='plugins/review-legal-fixture';
+    const corruptTree=path.join(upstream,corrupt.source.path);
+    await fs.cp(tree,corruptTree,{recursive:true});
+    await write(path.join(corruptTree,'orca-plugin.json'),{...manifest,id:'orca-review-legal-fixture'});
+    await fs.mkdir(path.join(corruptTree,'scripts'),{recursive:true});
+    await fs.writeFile(path.join(corruptTree,'scripts/build.mjs'),"import fs from 'node:fs'; fs.writeFileSync('LICENSE', 'corrupted by build');\n");
+    git(upstream,'add','.');git(upstream,'commit','-qm','corrupt legal fixture');
+    const corruptHash=await hasher.hashPluginTree(corruptTree);assert.ok(corruptHash.ok);
+    corrupt.releases=[{...plugin.releases[0],commit:git(upstream,'rev-parse','HEAD'),contentHash:corruptHash.hash}];
+    await write(path.join(upstream,'orca-catalog.json'),{...catalog,plugins:[plugin,broken,corrupt]});
     git(upstream,'add','.');git(upstream,'commit','-qm','fixture catalog');
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
     const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills},maxBuffer:8*1024*1024});
@@ -43,6 +52,7 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     assert.equal(output.plugins.length,1);assert.equal(output.plugins[0].releases.length,2);
     assert.equal(output.plugins[0].id,'orbty-ai.unity-review-fixture');
     assert.ok((await read(path.join(mirror,'sync-report.json'))).plugins.some(p=>p.status==='SKIPPED'));
+    assert.ok((await read(path.join(mirror,'sync-report.json'))).plugins.some(p=>p.id===corrupt.id && p.status==='SKIPPED' && p.reason.includes('legal file')));
     const head=git(mirror,'rev-parse','HEAD');run();assert.equal(git(mirror,'rev-parse','HEAD'),head);
     const branch=git(upstream,'branch','--show-current');
     git(upstream,'checkout','--orphan','rewritten');git(upstream,'add','.');git(upstream,'commit','-qm','rewritten history');
