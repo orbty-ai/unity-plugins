@@ -3,7 +3,7 @@
   "id": "unity-multipass-recipes",
   "publisher": "orbty-ai",
   "name": "Multipass VM Recipes",
-  "version": "2.0.1",
+  "version": "2.0.0",
   "execution": "declarative",
   "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
   "license": "MIT",
