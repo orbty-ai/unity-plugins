@@ -11,58 +11,29 @@ const SAMPLE_SPREAD_ROWS = 100
 /** @typedef {{ s: { r: number, c: number }, e: { r: number, c: number } }} Merge */
 
 /**
- * The workbook's sheets: `all` in workbook order, and `sheets`, the ones a person sees. Hidden and
- * very hidden sheets are left out of `sheets`; `hiddenCount` says how many. Edits change these
- * models in place (workbook-edits.js).
+ * The sheets a viewer can show, in workbook order. Hidden and very hidden sheets are left out;
+ * `hiddenCount` says how many.
  */
 export function buildWorkbookModel(workbook) {
   const meta = workbook.Workbook?.Sheets ?? []
-  const all = []
   const sheets = []
   let hiddenCount = 0
   workbook.SheetNames.forEach((name, index) => {
     const worksheet = workbook.Sheets[name]
     if (!worksheet) return
-    const sheet = buildSheetModel(name, worksheet)
-    all.push(sheet)
     if (meta[index]?.Hidden) {
-      sheet.hidden = true
       hiddenCount++
       return
     }
-    sheets.push(sheet)
+    sheets.push(buildSheetModel(name, worksheet))
   })
-  return { all, sheets, hiddenCount }
-}
-
-export function findSheet(model, name) {
-  const key = name.toUpperCase()
-  return model.all.find((sheet) => sheet.name.toUpperCase() === key) ?? null
+  return { sheets, hiddenCount }
 }
 
 export function buildSheetModel(name, worksheet) {
   const kind = worksheet['!type'] === 'chart' ? 'chart' : worksheet['!type'] === 'macro' || worksheet['!type'] === 'dialog' ? 'other' : 'worksheet'
   const data = denseRows(worksheet)
   const merges = (worksheet['!merges'] ?? []).filter(isValidMerge)
-  let rowCount = 0
-  let columnCount = 0
-  const sheet = {
-    name,
-    kind,
-    data,
-    rowCount: 0,
-    columnCount: 0,
-    merges,
-    columnInfo: worksheet['!cols'] ?? [],
-    rowInfo: worksheet['!rows'] ?? []
-  }
-  measureExtent(sheet)
-  return sheet
-}
-
-/** Sets `rowCount` and `columnCount` to the used extent: the last non-empty cell or merge. */
-export function measureExtent(sheet) {
-  const { data } = sheet
   let rowCount = 0
   let columnCount = 0
   for (let r = data.length - 1; r >= 0; r--) {
@@ -75,12 +46,20 @@ export function measureExtent(sheet) {
       break
     }
   }
-  for (const merge of sheet.merges) {
+  for (const merge of merges) {
     rowCount = Math.max(rowCount, merge.e.r + 1)
     columnCount = Math.max(columnCount, merge.e.c + 1)
   }
-  sheet.rowCount = rowCount
-  sheet.columnCount = columnCount
+  return {
+    name,
+    kind,
+    data,
+    rowCount,
+    columnCount,
+    merges,
+    columnInfo: worksheet['!cols'] ?? [],
+    rowInfo: worksheet['!rows'] ?? []
+  }
 }
 
 export function getCell(sheet, row, column) {
@@ -152,10 +131,10 @@ export function sampleRowIndexes(rowCount) {
  * Column widths in pixels: the file's widths where it sets them, else fitted to sampled content.
  * `measure(text)` returns the text's rendered width.
  */
-export function computeColumnWidths(sheet, measure, count = sheet.columnCount) {
-  const widths = new Float64Array(count)
+export function computeColumnWidths(sheet, measure) {
+  const widths = new Float64Array(sheet.columnCount)
   const fitted = []
-  for (let c = 0; c < count; c++) {
+  for (let c = 0; c < sheet.columnCount; c++) {
     const declared = declaredColumnWidth(sheet.columnInfo[c])
     if (declared === null) {
       widths[c] = MIN_AUTO_COLUMN_WIDTH
@@ -186,10 +165,10 @@ export function computeColumnWidths(sheet, measure, count = sheet.columnCount) {
   return widths
 }
 
-export function computeRowHeights(sheet, count = sheet.rowCount) {
-  const heights = new Float64Array(count).fill(DEFAULT_ROW_HEIGHT)
+export function computeRowHeights(sheet) {
+  const heights = new Float64Array(sheet.rowCount).fill(DEFAULT_ROW_HEIGHT)
   sheet.rowInfo.forEach((info, r) => {
-    if (r >= count) return
+    if (r >= sheet.rowCount) return
     const declared = declaredRowHeight(info)
     if (declared !== null) heights[r] = declared
   })
