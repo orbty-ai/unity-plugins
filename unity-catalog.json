@@ -2826,6 +2826,22 @@
       ],
       "releases": [
         {
+          "version": "1.2.4",
+          "commit": "424a9fea7c1128f3101b151bc7b81defd513e3c0",
+          "contentHash": "e6cb211b39fb89f5102a7b6b7169aafff3d0173e191a10342ec7a68f7d6fd697",
+          "execution": "sandboxed-ui",
+          "minimumUnity": "1.4.245",
+          "name": "Unity Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Unity Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {}
+        },
+        {
           "version": "1.2.3",
           "commit": "e4751589493559be6131add922d6bcdcd6659983",
           "contentHash": "f4dddad4b2feeec2ce3feae32d63c253d7adc50298b0de9b81da45a00634f115",

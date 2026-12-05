@@ -2,10 +2,10 @@
   "manifestVersion": 2,
   "id": "unity-runner",
   "publisher": "orbty-ai",
-  "name": "Unity Runner",
-  "version": "1.0.0",
+  "name": "Unity Run",
+  "version": "1.2.4",
   "execution": "sandboxed-ui",
-  "description": "A tiny ocean escape. Jump icebergs and duck seabirds in a Chrome Dino-inspired runner starring Unity.",
+  "description": "An offline endless runner in Unity's sidebar, featuring the official Unity app icon.",
   "license": "MIT",
   "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/unity-runner",
   "engines": {
@@ -15,7 +15,7 @@
     "panels": [
       {
         "id": "runner",
-        "title": "Unity Runner",
+        "title": "Unity Run",
         "icon": "zap",
         "entry": "panel/index.html"
       }
