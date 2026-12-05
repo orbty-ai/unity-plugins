@@ -171,6 +171,7 @@ async function build(dir) {
       for (const [rel, bytes] of legalBytes) await fsp.writeFile(path.join(dir, rel), bytes);
       results.push({ path: path.relative(dir, cwd), mode: "REBUILT_REPRODUCIBLE" });
     } catch (e) {
+      if (e.fatalSandboxCleanup) throw e;
       await fsp.rm(dir, { recursive: true, force: true });
       await fsp.cp(backup, dir, { recursive: true });
       results.push({
