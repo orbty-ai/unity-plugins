@@ -21,5 +21,18 @@
     ]
   },
   "capabilities": [],
-  "screenshots": []
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample."
+  },
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample."
+    },
+    {
+      "path": "images/settings.png",
+      "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample."
+    }
+  ]
 }
