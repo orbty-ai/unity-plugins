@@ -339,6 +339,12 @@
       "from": "ORCA-MARKUP",
       "to": "UNTY-MARKUP",
       "reason": "Fixed-width JPEG APP9 signature; preserves offsets and segment capacity."
+    },
+    {
+      "from": "orca-plugin",
+      "to": "weunity-plugin",
+      "standalone": true,
+      "reason": "GitHub opt-in topic: unity-plugin collides with Unity Technologies game-engine plugins. Owner decision 2026-12-05. Match standalone topic only, never manifest filenames or protocol prefixes."
     }
   ]
 }

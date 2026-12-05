@@ -117,7 +117,7 @@ export function loadGenericRename({
   // Reviewed words that contain the token in the middle (a Markdown anchor slug such as
   // frames-windoworca): mapped whole, as words.
   for (const adaptation of spec.formatAdaptations ?? []) {
-    explicit.push([adaptation.from, adaptation.to])
+    explicit.push([adaptation.from, adaptation.to, adaptation.standalone])
   }
   explicit.sort((a, b) => b[0].length - a[0].length || (a[0] < b[0] ? -1 : 1))
 
@@ -152,8 +152,8 @@ export function loadGenericRename({
     'article',
     `(?<![\\p{L}\\p{N}_])(?<art>[Aa])n (?=[\`'"]?${notException}(?:${old.lower}|${old.title})(?:d|ds|s)?(?![a-z]))`
   )
-  explicit.forEach(([from], i) =>
-    add(`i${i}`, `(?<![A-Za-z0-9_.-])${escape(from)}(?![A-Za-z0-9_-])`)
+  explicit.forEach(([from, , standalone], i) =>
+    add(`i${i}`, `(?<![A-Za-z0-9_.-])${escape(from)}(?![A-Za-z0-9_${standalone ? '.:/' : ''}-])`)
   )
   // Upstream's own store listings and social account: this product's listing when the identity has one,
   // otherwise this product's download page. Never another product's app.

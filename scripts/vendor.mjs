@@ -48,6 +48,7 @@ const modules = {
   installer: "src/main/plugins/installation/plugin-install-staging.ts",
 };
 const result = esbuild.buildSync({
+  absWorkingDir: root,
   stdin: {
     contents: Object.entries(modules)
       .map(([n, p]) => `export * as ${n} from './${p}'`)
@@ -68,6 +69,8 @@ for (const file of Object.keys(result.metafile.inputs)) {
     records[path.relative(root, abs)] = sha(fs.readFileSync(abs));
 }
 const bundle = result.outputFiles[0].contents;
+// Keep every recorded first-party source reviewable, not only the rename modules.
+for (const rel of Object.keys(records)) copy(rel);
 if (check) {
   if (sha(fs.readFileSync(path.join(out, "contracts.cjs"))) !== sha(bundle))
     throw Error("Contract bundle drift");
