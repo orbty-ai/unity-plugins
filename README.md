@@ -1,10 +1,7 @@
-# Unity Plugins
+# Erlang Syntax
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
+Highlights Erlang source (`.erl`), headers (`.hrl`), escripts (`.escript`), application resource files (`.app.src`) and `rebar.config`: module attributes, records, atoms, variables, strings, type specs and documentation attributes.
 
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+Unity shows `.erl` and `.hrl` files without colours on its own. From Unity 1.4.246, an enabled plugin syntax takes precedence, so while this plugin is on they are highlighted as Erlang. Older Unity versions show "Needs Unity 1.4.246".
 
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+The TextMate grammar is from [erlang-ls/grammar](https://github.com/erlang-ls/grammar) at commit `49f7a9ab6a69a11e097482a1e885e2321cbb1dd7`, converted to JSON. Its Apache 2.0 license is included. Markdown inside `-doc` attributes stays plain.
