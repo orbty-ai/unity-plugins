@@ -892,13 +892,13 @@
   "shippedFiles": [
     {
       "path": "editor/index.html",
-      "sha256": "480490c5de3b162c194f3f8e6deb00c6a6c7b45876a32a787220d813fc0a5d28"
+      "sha256": "31ec126f5f005469f29929499e132d52087b411dda0898a00e0dabd8673cdcdc"
     }
   ],
   "licenceBanners": [],
   "upstream": {
-    "version": "2.0.0",
-    "commit": "45761d66a16b487638776f626cee727b58f71d72",
-    "contentHash": "57f917a2790e29b33e35e49f77aff5a4fbb9f6fe0c4f04348f42fb2fa90888e1"
+    "version": "1.0.0",
+    "commit": "819a8c4070bb86370d616a7ca976015146820c24",
+    "contentHash": "36e8b84bc0c32754f40f98b9f1260f9a21cbab03f46db1a0da44818de94e2fb3"
   }
 }
