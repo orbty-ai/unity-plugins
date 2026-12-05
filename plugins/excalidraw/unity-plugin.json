@@ -3,7 +3,7 @@
   "id": "unity-excalidraw",
   "publisher": "orbty-ai",
   "name": "Excalidraw",
-  "version": "2.5.1-unity.1",
+  "version": "2.4.1-unity.1",
   "execution": "sandboxed-ui",
   "description": "Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Unity's editor.",
   "license": "MIT",

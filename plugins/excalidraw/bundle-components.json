@@ -16355,8 +16355,8 @@
       "sha256": "217a7cc659a8dd9f1d28313605e93a573f6c397d43dea7504e08ede1792644ce"
     },
     {
-      "path": "editor/assets/editor-SOLXL72A.js",
-      "sha256": "98f09dde8c3668885ccbd0c6332bb9d36e4d2016ba4fd17c0f72775a6bae06c3"
+      "path": "editor/assets/editor-SCJGL27E.js",
+      "sha256": "5cceb56551ea1412731b0ce0ed3a0b39c3cc010864a0ce3b3c5f0969d6ee1ab6"
     },
     {
       "path": "editor/assets/el-GR-BZB4AONW-SLGXA4F6.js",
@@ -16824,17 +16824,17 @@
     },
     {
       "path": "editor/image.html",
-      "sha256": "f9c986b849c9c18800195ca57a913ea2bbaf533b65c94734e102eabcf1ce222f"
+      "sha256": "b29f73d5719e3b42addf6ef79f85f4ceb7ebd12ae278a3bc3174c1b9383c92b9"
     },
     {
       "path": "editor/index.html",
-      "sha256": "4f16f218ea50571bc4244197ba744c654a0b12e9ba216684736c665bacd8c68c"
+      "sha256": "f992736fb382b00d34c1adf7a1ba98ccc9fee651a0aea22f3f95465aab021e09"
     }
   ],
   "licenceBanners": [],
   "upstream": {
-    "version": "2.5.0",
-    "commit": "1f6dd0176ad4fa5d134db1feb7a3f9c5053e8c86",
-    "contentHash": "3c13abd4a26359cbb5226c51ae0c9cc999470ff863325889e50b88f31c204aca"
+    "version": "2.4.0",
+    "commit": "469fa0b143d9adb9971e194b97ee36830b8d7675",
+    "contentHash": "a6ee3bf821d2b653f0e5889272c8add13a83fa8192101bc6763041464dad4d57"
   }
 }

@@ -26,7 +26,6 @@ import { syncPicture } from './picture-sync.js'
 import { SCALES, drawPicture, lookOf, rememberLook } from './picture-render.js'
 import { libraryAdapter, onLibraryStored } from './library-storage.js'
 import { canSaveFiles } from './unity-file-access.js'
-import { effectiveTheme, onThemePreferenceStored, readThemePreference, storeThemePreference } from './theme-preference.js'
 
 const EXTERNAL_LINK = /^(https?|mailto):/i
 /** Set by image.html: the document is an .excalidraw.svg or .excalidraw.png picture. */
@@ -50,8 +49,7 @@ function uiOptions(features) {
       saveToActiveFile: false,
       export: features.saveFiles ? { saveFileToDisk: true } : false,
       saveAsImage: features.saveFiles,
-      // Why: the canvas theme can differ from Unity's; the menu's Theme item and Shift+Alt+D pick it.
-      toggleTheme: true,
+      toggleTheme: false,
       changeViewBackgroundColor: true,
       clearCanvas: true
     },
@@ -81,23 +79,16 @@ function sceneVersion(elements, appState, files) {
 
 const restoreScene = (scene) => restore(scene, null, null, { repairBindings: true })
 const serialize = (scene) => serializeAsJSON(getNonDeletedElements(scene.elements), scene.appState, scene.files, 'local')
-const readUnityTheme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+const readTheme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
-/** Unity's theme, the picked preference ('light', 'dark' or 'system' for Unity's), and the theme shown. */
 function useTheme() {
-  const [unityTheme, setUnityTheme] = useState(readUnityTheme)
-  const [preference, setPreference] = useState(readThemePreference)
+  const [theme, setTheme] = useState(readTheme)
   useEffect(() => {
-    const observer = new MutationObserver(() => setUnityTheme(readUnityTheme()))
+    const observer = new MutationObserver(() => setTheme(readTheme()))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     return () => observer.disconnect()
   }, [])
-  useEffect(() => onThemePreferenceStored(setPreference), [])
-  const pick = (next) => {
-    storeThemePreference(next)
-    setPreference(next)
-  }
-  return { theme: effectiveTheme(preference, unityTheme), preference, pick }
+  return theme
 }
 
 function onLinkOpen(element, event, api, features) {
@@ -172,9 +163,7 @@ function PictureOptions({ doc, picture }) {
 }
 
 function App({ doc, picture, onApi }) {
-  const { theme, preference, pick } = useTheme()
-  // The theme Excalidraw last reported, to tell Shift+Alt+D from a change of the `theme` prop.
-  const reportedTheme = useRef(theme)
+  const theme = useTheme()
   // Read once: the session started after Unity's hello brought the locale and host methods.
   const [language] = useState(pickLanguage)
   const [features] = useState(readFeatures)
@@ -210,15 +199,6 @@ function App({ doc, picture, onApi }) {
   )
 
   const onChange = (elements, appState, files) => {
-    // Why both checks: Shift+Alt+D changes Excalidraw's theme without the menu, so keep it as the
-    // pick. After the prop changes, Excalidraw reports once more with the old theme; that is
-    // not a change from the last report, so it is not taken for a pick.
-    if (appState.theme !== reportedTheme.current) {
-      reportedTheme.current = appState.theme
-      if (appState.theme !== theme) {
-        pick(appState.theme)
-      }
-    }
     const version = appState.isLoading ? shown.current : sceneVersion(elements, appState, files)
     // Why: Excalidraw normalizes a scene as it loads; that is not an edit, so it only sets the mark.
     if (shown.current !== undefined && version !== shown.current) {
@@ -263,8 +243,6 @@ function App({ doc, picture, onApi }) {
           <MainMenu.DefaultItems.Help />
           <MainMenu.DefaultItems.ClearCanvas />
           <MainMenu.Separator />
-          {/* "System" follows Unity's theme. */}
-          <MainMenu.DefaultItems.ToggleTheme allowSystemTheme theme={preference} onSelect={pick} />
           <MainMenu.DefaultItems.ChangeCanvasBackground />
           {picture && !readOnly && <MainMenu.Separator />}
           {picture && !readOnly && <PictureOptions doc={doc} picture={picture} />}
@@ -272,7 +250,7 @@ function App({ doc, picture, onApi }) {
         <WelcomeScreen>
           <WelcomeScreen.Hints.ToolbarHint />
           <WelcomeScreen.Hints.MenuHint>
-            {features.saveFiles ? 'Export, search, help, theme and canvas background' : 'Search, help, theme and canvas background'}
+            {features.saveFiles ? 'Export, search, help and canvas background' : 'Search, help and canvas background'}
           </WelcomeScreen.Hints.MenuHint>
           <WelcomeScreen.Hints.HelpHint />
           <WelcomeScreen.Center>
