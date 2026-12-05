@@ -1,10 +1,7 @@
-# Unity Plugins
+# systemd Unit Files
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
+Highlights systemd unit files (`.service`, `.socket`, `.timer`, `.target`, `.path`, `.mount`, `.automount`, `.swap`, `.slice`, `.scope`, `.device`, `.snapshot`), systemd-networkd and related files (`.link`, `.netdev`, `.network`, `.nspawn`, `.dnssd`), and Podman Quadlet files (`.container`, `.volume`, `.kube`): sections, directives, values, specifiers and comments.
 
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+The Quadlet `.pod`, `.image` and `.build` extensions are left out because other tools use them too.
 
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+The TextMate grammar is `src/syntax/systemd.tmLanguage` from the MIT-licensed [hangxingliu/vscode-systemd](https://github.com/hangxingliu/vscode-systemd) at commit `58c74af71ac05116683d02aac6bdbf466af7ab2a`, converted from plist to JSON without other changes. Its license is in `syntaxes/systemd-LICENSE.txt`.
