@@ -21,7 +21,7 @@ export function communityMapper() {
       if (/\.(?:[cm]?[jt]sx?)$/.test(p)) text=segments(text).map(s=>s.kind==='code' ? s.text.replace(/\borca\b/g,'weunity') : s.text).join('');
       return { bytes: Buffer.from(text) };
     },
-    residuals: text => ({ found: /\b(?:window|globalThis)\.orca\b|\borca\/(?:host|testing)\b|\borca:\/\/|(?:spawn|exec|execFile)(?:Sync)?\s*\(\s*["']orca["']|\bORCA_(?:DIR|CLI_COMMAND|STATE_DIR)\b/.test(text)
+    residuals: text => ({ found: /\.orca\b|\borca\/(?:host|testing)\b|\borca:\/\/|(?:spawn|exec|execFile)(?:Sync)?\s*\(\s*["']orca["']|\bORCA_(?:DIR|CLI_COMMAND|STATE_DIR)\b/.test(text)
       ? [{ word: 'Unconverted runtime API' }] : [] }),
   };
 }

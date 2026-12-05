@@ -259,7 +259,7 @@ async function convert(plugin, release) {
   await transform(tree);
   const id = community ? plugin.id : mapper.mapText(plugin.id);
   const record = mapJSON(release);
-  const mappedPluginPath = community ? "plugins/" + plugin.id : (community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path));
+  const mappedPluginPath = community ? "plugins/" + plugin.id : mapper.mapPath(plugin.source.path);
   const artOrigins = {};
   for (const image of [
     record.images?.cover,
@@ -375,7 +375,7 @@ async function convert(plugin, release) {
     source: {
       kind: "marketplace",
       marketplace: { url: destination, ref: "main", resolvedCommit: record.commit },
-      plugin: { kind: "git", url: destination, ref: "main", path: mappedPluginPath },
+      plugin: { kind: "git", url: config.mirror, ref: "main", path: mappedPluginPath },
     },
   });
   if (!installed.ok) throw Error(installed.error);
