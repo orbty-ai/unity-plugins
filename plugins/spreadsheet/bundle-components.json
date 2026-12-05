@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "status": "UNCLEAR",
+  "gap": "Outer JS linking identified; nested prebundles, embedded fonts and WASM still require reconciliation",
+  "components": [
+    {
+      "name": "fflate",
+      "packagePath": "node_modules/fflate",
+      "version": "0.8.3",
+      "files": [
+        {
+          "path": "node_modules/fflate/esm/browser.js",
+          "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "MIT",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "xlsx",
+      "packagePath": "node_modules/xlsx",
+      "version": "0.20.3",
+      "files": [
+        {
+          "path": "node_modules/xlsx/xlsx.mjs",
+          "sha256": "1a0fb062ee9781b13f6687371b202aaefc53b6ce55b530c027e01f9c087b77db",
+          "evidence": "esbuild metafile bytesInOutput > 0"
+        }
+      ],
+      "license": "Apache-2.0",
+      "status": "NOTICE_VERIFIED",
+      "gap": null,
+      "noticeFiles": [
+        "LICENSE"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "status": "LINKED",
+      "gap": null
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.64.1",
+      "status": "UNCLEAR",
+      "gap": "Lock entry only; not proof of inclusion or exclusion from prebundled code"
+    },
+    {
+      "name": "xlsx",
+      "version": "0.20.3",
+      "status": "LINKED",
+      "gap": null
+    }
+  ],
+  "shippedFiles": [
+    {
+      "path": "editor/index.html",
+      "sha256": "785852c211c11e9b0dafe1af63096ee08fe6d2942622052cc718fb9803d64fc7"
+    }
+  ],
+  "licenceBanners": [],
+  "upstream": {
+    "version": "2.0.2",
+    "commit": "52e19db107bce5fec1bd6b4b66db9e54fee4463c",
+    "contentHash": "52474de095fd77fc9c37484e66f190e54a70568842ad27ad41ac4279370f4f3a"
+  }
+}
