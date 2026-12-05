@@ -26,6 +26,7 @@ const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 100 * 1024 * 1024 }).trim();
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "unity-plugin-sync-"));
 const report = { plugins: [], omittedImages: [], upstream: null };
+const currentCatalog = fs.existsSync("unity-catalog.json") ? read("unity-catalog.json") : { plugins: [] };
 const previous = fs.existsSync("provenance.json") ? read("provenance.json") : { releases: {} };
 const provenance = { releases: { ...previous.releases } };
 const hostVersion = read("vendor/sources.json").hostVersion;
@@ -455,15 +456,16 @@ try {
       if (r.tree) {
         // A cache revision must not move immutable pins whose converted record/bytes did not change.
         const withoutCommit = ({commit, ...record}) => record;
+        const currentRecord = currentCatalog.plugins.find(p => p.id === r.id)?.releases.find(p => p.version === r.record.version);
         const stable = Object.values(previous.releases).find(p =>
-          p.id === r.id &&
+          p.id === r.id && p.record.commit === currentRecord?.commit &&
           p.upstream?.commit === r.upstream.commit &&
           p.upstream?.contentHash === r.upstream.contentHash &&
           isDeepStrictEqual(withoutCommit(p.record), withoutCommit(r.record)));
         if (stable) {
           delete r.tree;
           delete r.catalogArt;
-          r.record = structuredClone(stable.record);
+          r.record = structuredClone(currentRecord);
           provenance.releases[r.key] = r;
           report.plugins.push(r.report);
         }
