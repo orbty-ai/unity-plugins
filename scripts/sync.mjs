@@ -490,7 +490,7 @@ try {
     for (const r of releases) {
       if (r.tree) {
         // A cache revision must not move immutable pins whose converted record/bytes did not change.
-        const withoutCommit = ({commit, ...record}) => record;
+        const withoutCommit = ({commit, images, ...record}) => record;
         const currentRecord = currentCatalog.plugins.find(p => p.id === r.id)?.releases.find(p => p.version === r.record.version);
         const stable = Object.values(previous.releases).find(p =>
           p.id === r.id && p.record.commit === currentRecord?.commit &&
@@ -500,7 +500,7 @@ try {
         if (stable) {
           delete r.tree;
           delete r.catalogArt;
-          r.record = structuredClone(currentRecord);
+          r.record = {...structuredClone(currentRecord), images: r.record.images};
           provenance.releases[r.key] = r;
           report.plugins.push(r.report);
         }
