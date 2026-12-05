@@ -25,5 +25,14 @@
     "path": "images/cover.png",
     "alt": "A crescent moon and stars over a deep blue-grey night sky, with the word Midnight and the theme palette"
   },
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Preview of the Unity Midnight theme with a file tree and highlighted TypeScript sample."
+    },
+    {
+      "path": "images/settings.png",
+      "alt": "Preview of the Unity Midnight theme with a file tree and highlighted TypeScript sample."
+    }
+  ]
 }
