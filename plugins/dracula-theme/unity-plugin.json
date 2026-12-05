@@ -27,5 +27,9 @@
       }
     ]
   },
-  "capabilities": []
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Preview of the Dracula theme with a file tree and highlighted TypeScript sample."
+  }
 }
