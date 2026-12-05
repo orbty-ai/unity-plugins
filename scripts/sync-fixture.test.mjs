@@ -44,6 +44,12 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     assert.equal(output.plugins[0].id,'orbty-ai.unity-review-fixture');
     assert.ok((await read(path.join(mirror,'sync-report.json'))).plugins.some(p=>p.status==='SKIPPED'));
     const head=git(mirror,'rev-parse','HEAD');run();assert.equal(git(mirror,'rev-parse','HEAD'),head);
+    const branch=git(upstream,'branch','--show-current');
+    git(upstream,'checkout','--orphan','rewritten');git(upstream,'add','.');git(upstream,'commit','-qm','rewritten history');
+    git(upstream,'branch','-D',branch);git(upstream,'reflog','expire','--expire=now','--all');git(upstream,'gc','--prune=now');
+    // Already verified immutable mirror pins remain installable even when the
+    // source loses historical objects; no unverified new release is admitted.
+    run();assert.deepEqual((await read(path.join(mirror,'unity-catalog.json'))).plugins,output.plugins);
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[{pluginKey:plugin.id,reason:'fixture revocation'}]});
     run();assert.equal((await read(path.join(mirror,'unity-catalog.json'))).plugins.length,0);
   } finally { await fs.rm(temp,{recursive:true,force:true}); }

@@ -35,6 +35,7 @@ const cleanError = (e) =>
 const artReview = read("image-review.json");
 const revision =
   sha(fs.readFileSync(new URL(import.meta.url))) +
+  ":" + sha(fs.readFileSync(new URL("./sandbox-build.mjs", import.meta.url))) +
   ":" +
   mapper.version +
   ":" +
