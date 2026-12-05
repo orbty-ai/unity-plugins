@@ -111,3 +111,11 @@ test("patched plugin requires a successful build, and bundle-only anchors do not
  const dir = tree({"src/a.css":"drifted","out/index.html":".x { display: none; }"});
  assert.throws(() => applySourcePatches(dir,[patch()]), /PATCH_DRIFTED/);
 });
+
+test("unrelated upstream media queries do not falsely retire the SQLite patch", () => {
+ const p = loadPatches(JSON.parse(fs.readFileSync("plugin-patches.json","utf8"))).find(p => p.id === "sqlite-browser-narrow-layout");
+ const e = p.edits[0];
+ const dir = tree({[e.file]: e.find + "@media (max-width: 1px) { .unrelated { color: red; } }"});
+ assert.equal(applySourcePatches(dir,[p]).length,1);
+ assert.ok(fs.readFileSync(path.join(dir,e.file),"utf8").includes(e.replace));
+});

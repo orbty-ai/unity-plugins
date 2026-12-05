@@ -9,9 +9,6 @@
       "upstream": "Not reported upstream (stablyai/orca-plugins is read-only for this project).",
       "reason": "In an editor narrower than about 520 px the sidebar stayed at 220 px, the grid fell to about 50 px and the toolbar (search, Export CSV) was clipped.",
       "notice": "sqlite-browser-narrow-layout: build/src/page.css gains a max-width 520px rule (narrower sidebar, flexible search, row count hidden) so the grid and Export CSV stay usable in a narrow editor; editor/index.html rebuilt.",
-      "fixedWhen": [
-        "@media (max-width"
-      ],
       "edits": [
         {
           "file": "build/src/page.css",
