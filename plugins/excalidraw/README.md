@@ -3,8 +3,8 @@
 Draw and edit `.excalidraw` diagrams in Unity's editor, with Excalidraw 0.18, and
 `.excalidraw.svg` and `.excalidraw.png` images that carry their drawing. Unity keeps the file: its
 buffer, dirty state, saving, and outside changes such as an agent writing the file. The editor
-follows Unity's language and its light or dark theme (or the one you pick in its menu), keeps its
-shape library across drawings, and saves image exports (PNG, SVG) through Unity's save dialog. Requires Unity 1.4.248 or later in the
+follows Unity's light or dark theme and language, keeps its shape library across drawings, and
+saves image exports (PNG, SVG) through Unity's save dialog. Requires Unity 1.4.248 or later in the
 desktop app; elsewhere Unity opens the file in Source.
 
 ## Saving, and drawing with an agent
@@ -24,16 +24,6 @@ agent's. When Unity can't merge them, for example when the file is open in a sec
 its file-changed banner and you pick which version to keep.
 
 The view (scroll and zoom) is not saved. A drawing opens scrolled to its content.
-
-## Theme
-
-The canvas follows Unity's light or dark theme until you pick one: open the main menu (☰) and
-choose light, dark, or system (follow Unity) under **Theme**, or press Shift+Alt+D. The pick is
-kept for every drawing and image and applies to open tabs too.
-
-The theme is only how the canvas looks to you; it is not saved in the file. In an
-`.excalidraw.svg` or `.excalidraw.png` image, whether the picture in the file is dark is set
-separately, by **Dark mode** under **Picture in this file** (see below).
 
 ## Images: `.excalidraw.svg` and `.excalidraw.png`
 
@@ -80,12 +70,6 @@ same file that you edit.
 - `templates/`: the blank drawing behind "New Excalidraw drawing". New images start empty.
 
 ## Changelog
-
-### 2.5.0
-
-- Pick the canvas theme apart from Unity's: light, dark, or system (follow Unity) under **Theme** in
-  the main menu, or Shift+Alt+D. System is the default. The pick is shared by every drawing and
-  image and applies to open tabs; an image's picture keeps its own dark mode.
 
 ### 2.4.0
 
