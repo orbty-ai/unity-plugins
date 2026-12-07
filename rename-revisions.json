@@ -1,5 +1,5 @@
 {
-  "about": "Reviewed changes of the shared rename vocabulary that change bytes of already-listed releases. A mirror revision (next-patch-unity) may differ from its base outside version and notice files only by these exact byte substitutions; the review gate checks that each changed file is its base with them applied, and that the vocabulary still holds the adaptation.",
+  "about": "Reviewed changes of the shared rename vocabulary that change bytes of already-listed releases. A mirror revision (next-patch-unity) may differ from its base outside version and notice files only by these exact byte substitutions; the review gate checks that each changed file is its base with them applied, and that the vocabulary still backs each one: a fixed-width adaptation (adaptation) that maps to exactly after, or a token exception (tokenException) that keeps after while the vocabulary without it maps after to exactly before.",
   "revisions": [
     {
       "id": "fixed-width-pending-signature",
@@ -9,6 +9,15 @@
       "issue": "https://github.com/orbty-ai/unity/issues/65",
       "date": "2026-12-05",
       "reason": "Image Markup's JPEG stand-in signature ORCA-PENDING\\0 (13 bytes) was renamed by the generic rule to UNITY-PENDING\\0 (14 bytes). The vocabulary now maps it as a fixed-width format name, UNTY-PENDING\\0, like UNTY-MARKUP\\0. A JPEG saved by an earlier mirror release with an unsaved stand-in note keeps an unknown APP9 segment and opens as a plain image (see SYNC.md, Fixed-width formats)."
+    },
+    {
+      "id": "third-party-plugin-tools-repository",
+      "tokenException": "third-party-plugin-tools-repository",
+      "before": "github.com/brennanb2025/unity-plugins",
+      "after": "github.com/brennanb2025/orca-plugins",
+      "issue": "PENDING",
+      "date": "2026-12-07",
+      "reason": "The Catppuccin and Material Icons READMEs link the build tools in their author's own repository, github.com/brennanb2025/orca-plugins. The generic rename had no exception for it and published github.com/brennanb2025/unity-plugins, which does not exist (404), in catppuccin 1.0.0 and material-icons 1.0.0, 1.1.0 and 1.2.0. The vocabulary now keeps that third-party repository's URL (token exception third-party-plugin-tools-repository); the revisions restore the author's link and change nothing else."
     }
   ]
 }
