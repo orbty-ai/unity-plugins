@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 3,
+  "executionMode": "SYNC",
+  "originIdentities": [
+    {
+      "id": "UPSTREAM",
+      "role": "UPSTREAM",
+      "visibleName": "Orca",
+      "identifierRoot": "orca",
+      "internalName": "orca",
+      "productIdentity": {
+        "name": "Orca",
+        "stateDirectory": ".orca"
+      }
+    }
+  ],
+  "destinationIdentity": {
+    "id": "CURRENT",
+    "role": "DESTINATION",
+    "visibleName": "Unity",
+    "identifierRoot": "unity",
+    "internalName": "weunity",
+    "productIdentity": {
+      "name": "Unity",
+      "stateDirectory": ".weunity"
+    }
+  },
+  "bindings": {
+    "owner": "orbty-ai",
+    "repository": "orbty-ai/unity-plugins",
+    "upstreamRepository": "stablyai/orca-plugins",
+    "upstreamRevocations": "https://orca.dev/plugins/kill-list.json",
+    "appRepository": "orbty-ai/unity",
+    "artworkHolder": "orbty-ai / ZENTEK",
+    "heavySlot": "/tmp/unity-heavy-slot"
+  }
+}

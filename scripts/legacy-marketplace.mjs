@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import c from "../vendor/contracts.cjs";
+import { names as naming } from "./identity.mjs";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 export function legacyMarketplace(catalog) {
   const registryPath = "legacy-pins.json";
@@ -34,6 +35,6 @@ export function legacyMarketplace(catalog) {
   };
   c.marketplace.pluginMarketplaceSchema.parse(document);
   fs.writeFileSync(registryPath, JSON.stringify(pins, null, 2) + "\n");
-  fs.writeFileSync("unity-marketplace.json", JSON.stringify(document, null, 2) + "\n");
+  fs.writeFileSync(naming.marketplace, JSON.stringify(document, null, 2) + "\n");
   return parents;
 }

@@ -6,18 +6,20 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { runBuild } from './sandbox-build.mjs';
-import { loadGenericRename } from '../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs';
+import { names as naming } from './identity.mjs';
+const { loadGenericRename } = await import(new URL('../'+naming.vendorRename, import.meta.url));
 import { loadRenameRevisions } from './rename-revisions.mjs';
 import { explainRevisionFile, loadPatches, patchHash } from './plugin-patches.mjs';
 const patchDefinitions=loadPatches(JSON.parse(await fs.readFile('plugin-patches.json','utf8')));
 const renameRevisions=loadRenameRevisions(JSON.parse(await fs.readFile('rename-revisions.json','utf8')),loadGenericRename());
 const renamed=[];
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});
-const catalog=JSON.parse(await fs.readFile('unity-catalog.json','utf8'));
-const baseline=JSON.parse(git('show','origin/main:unity-catalog.json'));
+const catalog=JSON.parse(await fs.readFile(naming.catalog,'utf8'));
+const baseline=JSON.parse(git('show','origin/main:'+naming.catalog));
 if (process.env.REVIEW_REQUIRE_IDENTICAL === 'true') {
   const keys=c=>c.plugins.flatMap(p=>p.releases.map(r=>p.id+'@'+r.version)).sort();
-  const expected=keys(baseline); if(!expected.includes('orbty-ai.unity-runner@1.2.4'))expected.push('orbty-ai.unity-runner@1.2.4');
+  const runnerKey=naming.pluginIdPrefix+'runner@1.2.4';
+  const expected=keys(baseline); if(!expected.includes(runnerKey))expected.push(runnerKey);
   for(const key of expected)assert.ok(keys(catalog).includes(key),'Listed release missing: '+key);
 }
 const derived=JSON.parse(await fs.readFile('derived-runner-release.json','utf8'));
@@ -31,9 +33,9 @@ const artwork=JSON.parse(await fs.readFile('image-review.json','utf8'));
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'review-evidence-'));
 const changes=[], verified=[];
 try {
-  git('clone','--quiet','https://github.com/stablyai/orca-plugins.git',path.join(temp,'upstream'));
+  git('clone','--quiet',`https://github.com/${naming.upstreamRepository}.git`,path.join(temp,'upstream'));
   for(const plugin of catalog.plugins) {
-    assert.ok(plugin.id.startsWith('orbty-ai.unity-'));
+    assert.ok(plugin.id.startsWith(naming.pluginIdPrefix));
 
     for(const release of plugin.releases) {
       for(const image of [release.images?.cover,release.images?.icon,...(release.images?.screenshots??[])].filter(Boolean)) {
@@ -51,14 +53,14 @@ try {
         const strip=({images,...rest})=>rest;
         assert.deepEqual(strip(release),strip(old),'Listed release metadata mutated');
       } else if(p.mirrorRevision) {
-        assert.equal(p.mirrorRevision.policy,'next-patch-unity');
+        assert.equal(p.mirrorRevision.policy,naming.revisionPolicy);
         const base=baseline.plugins.find(x=>x.id===plugin.id)?.releases.find(x=>x.version===p.mirrorRevision.sourceVersion);
         assert.ok(base);assert.deepEqual(base,p.mirrorRevision.base);
-        assert.match(release.version,/^\d+\.\d+\.\d+-unity\.\d+$/);
+        assert.match(release.version,new RegExp('^\\d+\\.\\d+\\.\\d+-'+naming.versionLabel+'\\.\\d+$'));
         const paths=git('diff','--name-only',base.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
         for(const name of paths) {
           const rel=name.slice(plugin.source.path.length+1);
-          if(!(rel==='unity-plugin.json' || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices)) {
+          if(!(rel===naming.manifest || rel==='bundle-components.json' || rel.endsWith('.tmLanguage.json') || rel in p.addedNotices)) {
             // Outside version and notice files, only a reviewed vocabulary change (rename-revisions.json) may differ.
             // Patches named in provenance must be the reviewed definitions, byte for byte (id and hash).
             const recorded=(p.patches??[]).map(r=>{const d=patchDefinitions.find(x=>x.id===r.id);assert.ok(d&&patchHash(d)===r.hash,'Unreviewed or changed patch: '+r.id);return d;});
@@ -67,9 +69,9 @@ try {
             renamed.push({id:plugin.id,version:release.version,path:rel,revisions:used});
             continue;
           }
-          if(rel==='unity-plugin.json' || rel.endsWith('.tmLanguage.json')) {
+          if(rel===naming.manifest || rel.endsWith('.tmLanguage.json')) {
             const before=JSON.parse(git('show',base.commit+':'+name)),after=JSON.parse(git('show',release.commit+':'+name));
-            if(rel==='unity-plugin.json'){assert.equal(after.version,release.version);delete before.version;delete after.version;}
+            if(rel===naming.manifest){assert.equal(after.version,release.version);delete before.version;delete after.version;}
             else {const stem=path.basename(rel,'.tmLanguage.json');assert.equal(after.comment,[before.comment,`Modified from the upstream grammar; see the adjacent ${stem}-LICENSE.txt for the source revision and description of changes.`].filter(Boolean).join('\n'));delete before.comment;delete after.comment;}
             assert.deepEqual(after,before,'Non-notice semantic change: '+rel);
           }
@@ -82,7 +84,7 @@ try {
         const paths=git('diff','--name-only',base.commit,release.commit,'--',plugin.source.path).toString().trim().split('\n').filter(Boolean);
         for(const changed of paths) {
           const rel=changed.slice(plugin.source.path.length+1);
-          if(rel==='unity-plugin.json') {
+          if(rel===naming.manifest) {
             const before=JSON.parse(git('show',base.commit+':'+changed)),after=JSON.parse(git('show',release.commit+':'+changed));
             assert.equal(after.version,derived.version);assert.equal(after.description,derived.description);
             delete before.version;delete before.description;delete after.version;delete after.description;
@@ -92,7 +94,7 @@ try {
             assert.ok(Object.entries(assetReplacements).some(([original,r])=>derived.assetHashes.includes(original) && r.plugin===plugin.id && r.target===rel && r.sha256===hash),'Unreviewed runtime file: '+changed);
           }
         }
-        assert.deepEqual(paths.map(p=>p.slice(plugin.source.path.length+1)).sort(),['panel/index.html','src/game.js','unity-plugin.json']);
+        assert.deepEqual(paths.map(p=>p.slice(plugin.source.path.length+1)).sort(),['panel/index.html','src/game.js',naming.manifest].sort());
         changes.push({id:plugin.id,version:release.version,before:base.contentHash,after:release.contentHash,paths});
       }
       const names=git('-C',path.join(temp,'upstream'),'ls-tree','-r','--name-only',p.upstream.commit,p.source.path).toString().trim().split('\n');
@@ -104,8 +106,8 @@ try {
         originalLegal.push([relative,original]);
         assert.deepEqual(converted,original,`${plugin.id}: ${relative}`);
       }
-      const original=JSON.parse(git('-C',path.join(temp,'upstream'),'show',`${p.upstream.commit}:${p.source.path}/orca-plugin.json`));
-      const converted=JSON.parse(git('show',`${release.commit}:${plugin.source.path}/unity-plugin.json`));
+      const original=JSON.parse(git('-C',path.join(temp,'upstream'),'show',`${p.upstream.commit}:${p.source.path}/${naming.originManifest}`));
+      const converted=JSON.parse(git('show',`${release.commit}:${plugin.source.path}/${naming.manifest}`));
       assert.deepEqual(converted.license,original.license);
       const mirrorNames=git('ls-tree','-r','--name-only',release.commit,plugin.source.path).toString().trim().split('\n').filter(Boolean);
       const entries=mirrorNames.filter(n=>/(?:licen[cs]e|notice|copying|authors|copyright)/i.test(path.basename(n))).map(n=>[n.slice(plugin.source.path.length+1),git('show',release.commit+':'+n)]);
@@ -115,8 +117,8 @@ try {
   }
   const markup=path.resolve('plugins/image-markup');
   await runBuild(markup,'node',['--test','build/test/container.test.mjs'],{cwd:markup,maxBuffer:4*1024*1024});
-  // The Image Markup release Unity installs today: its own container tests plus the fixed-width round trip.
-  const markupPlugin=catalog.plugins.find(p=>p.id==='orbty-ai.unity-image-markup');
+  // The Image Markup release the destination installs today: its own container tests plus the fixed-width round trip.
+  const markupPlugin=catalog.plugins.find(p=>p.id===naming.pluginIdPrefix+'image-markup');
   const hostVersion=JSON.parse(await fs.readFile('vendor/sources.json','utf8')).hostVersion;
   const contracts=(await import('../vendor/contracts.cjs')).default;
   const installed=contracts.catalog.selectPluginCatalogRelease(markupPlugin.releases,hostVersion);

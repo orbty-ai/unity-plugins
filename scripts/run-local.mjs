@@ -1,7 +1,8 @@
 import os from "node:os";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-const slot = "/tmp/unity-heavy-slot";
+import { names as naming } from "./identity.mjs";
+const slot = naming.bindings.heavySlot;
 if (os.loadavg()[0] >= 20) throw Error("Host load >=20; heavy run not started");
 fs.mkdirSync(slot);
 try {

@@ -79,3 +79,12 @@ Dry runs additionally exercise local upstream fixtures (new plugin/release, corr
 The service harness verifies discovery, approval and content registration. For sandboxed UI plugins, approval does not execute their editor frame; it is not an end-to-end UI activation certificate.
 
 The service harness now checks every catalog plugin concurrently. An optional third argument selects an existing dependency/toolchain checkout read-only when the independent product checkout has no dependencies installed; all profiles and generated bundles remain disposable. The recorded SERVICE_APPROVED result is not a claim that editor frames were opened.
+
+## Identities (agnostic scripts)
+
+No script names a product. `mirror-identity.json` holds the identities in the rename core's inputs contract (`schemaVersion` 3, `executionMode` `SYNC`; origin = the upstream identity converted from, destination = this product) plus `bindings` (owner, repositories, revocation URL, artwork attribution, local heavy slot). `scripts/identity.mjs` derives every file name, label, version policy, tree-format tag, state directory, notice name and message from it.
+
+- With the current identities the derived names equal the earlier literals (`scripts/identity.test.mjs`, PRESET), the vendor output is byte-identical, and a dry run reproduces main's catalog, trees and assets.
+- With the rename core's fictitious sets (`scripts/identity-fixtures/set-a.json`, `set-b.json`) every derived name comes from that set and none from the current product (FICTITIOUS).
+- The upstream verifier adapter refuses an app hash source that does not carry the destination's tree-format tag and state directory, instead of hashing like the destination.
+- A rename of the product changes `mirror-identity.json` (and the vendored contracts through the vendor queue), not the scripts. Changing either changes the conversion revision, so every release is re-verified; unchanged bytes keep their pins.

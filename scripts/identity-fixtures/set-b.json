@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "executionMode": "SYNC",
+  "originIdentities": [
+    {
+      "id": "CEDRO",
+      "role": "UPSTREAM",
+      "visibleName": "Cedro",
+      "identifierRoot": "cedro",
+      "internalName": "wcedro",
+      "productIdentity": {
+        "name": "Cedro",
+        "stateDirectory": ".wcedro"
+      }
+    },
+    {
+      "id": "CORAL",
+      "role": "HISTORICAL",
+      "visibleName": "Coral",
+      "identifierRoot": "coral",
+      "internalName": "wcoral"
+    }
+  ],
+  "destinationIdentity": {
+    "id": "CITRINO",
+    "role": "DESTINATION",
+    "visibleName": "Citrino",
+    "identifierRoot": "citrino",
+    "internalName": "wcitrino",
+    "productIdentity": {
+      "name": "Citrino",
+      "stateDirectory": ".wcitrino"
+    }
+  },
+  "bindings": {
+    "owner": "example",
+    "repository": "example/citrino-plugins",
+    "upstreamRepository": "example/cedro-plugins",
+    "upstreamRevocations": "https://cedro.invalid/plugins/kill-list.json",
+    "appRepository": "example/citrino",
+    "artworkHolder": "Example artwork holder",
+    "heavySlot": "/tmp/citrino-heavy-slot"
+  }
+}

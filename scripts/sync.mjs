@@ -17,23 +17,24 @@ import { runBuild } from "./sandbox-build.mjs";
 import c from "../vendor/contracts.cjs";
 import { legacyMarketplace } from "./legacy-marketplace.mjs";
 import upstreamHasher from "../vendor/upstream-hash.cjs";
-import {
-  loadGenericRename,
-  textOf,
-} from "../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs";
+import { names as naming } from "./identity.mjs";
+const { loadGenericRename, textOf } = await import(new URL("../" + naming.vendorRename, import.meta.url));
 const exec = promisify(execFile),
   root = process.cwd(),
   mapper = loadGenericRename();
-const official = "https://github.com/stablyai/orca-plugins.git",
-  destination = "https://github.com/orbty-ai/unity-plugins.git";
+const official = `https://github.com/${naming.upstreamRepository}.git`,
+  destination = `https://github.com/${naming.repository}.git`;
+// Fixture overrides for the sync tests: <DESTINATION>_SYNC_FIXTURE_UPSTREAM and _KILLS.
+const fixtureUpstream = naming.destination.upper + "_SYNC_FIXTURE_UPSTREAM",
+  fixtureKills = naming.destination.upper + "_SYNC_FIXTURE_KILLS";
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
 const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 100 * 1024 * 1024 }).trim();
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), "unity-plugin-sync-"));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), naming.temp("plugin-sync")));
 const report = { plugins: [], omittedImages: [], upstream: null };
-const currentCatalog = fs.existsSync("unity-catalog.json") ? read("unity-catalog.json") : { plugins: [] };
+const currentCatalog = fs.existsSync(naming.catalog) ? read(naming.catalog) : { plugins: [] };
 const previous = fs.existsSync("provenance.json") ? read("provenance.json") : { releases: {} };
 const provenance = { releases: { ...previous.releases } };
 const hostVersion = read("vendor/sources.json").hostVersion;
@@ -65,7 +66,7 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"))+":"+sha(fs.readFileSync("plugin-patches.json"))+":"+sha(fs.readFileSync("scripts/plugin-patches.mjs"));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"))+":"+sha(fs.readFileSync("plugin-patches.json"))+":"+sha(fs.readFileSync("scripts/plugin-patches.mjs"))+":"+sha(fs.readFileSync("scripts/identity.mjs"))+":"+sha(fs.readFileSync("mirror-identity.json"))+":"+sha(fs.readFileSync("mirror-identity.schema.json"));
 const legal = isLegal;
 async function files(dir) {
   return (
@@ -152,7 +153,7 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
             }).then(result => result.stdout));
           stdout = await imageTextByHash.get(digest);
         }
-        if (reviewReason || /(?:^|[^a-z])orca(?=[^a-z]|$)/i.test(stdout)) {
+        if (reviewReason || naming.originWord.test(stdout)) {
           const rel = path.relative(dir, p).replaceAll("\\", "/");
           removed.push(rel);
           report.omittedImages.push({
@@ -162,19 +163,19 @@ async function removeArt(dir, id, catalogArtPaths, artOrigins) {
               reviewReason ??
               stdout
                 .split("\n")
-                .filter((s) => /orca/i.test(s))
+                .filter((s) => naming.originSubstring.test(s))
                 .join(" / "),
           });
           await fsp.unlink(p);
         }
       }),
   );
-  const manifest = read(path.join(dir, "unity-plugin.json"));
+  const manifest = read(path.join(dir, naming.manifest));
   for (const field of ["cover", "icon"])
     if (removed.includes(manifest[field]?.path)) delete manifest[field];
   if (manifest.screenshots)
     manifest.screenshots = manifest.screenshots.filter((i) => !removed.includes(i.path));
-  write(path.join(dir, "unity-plugin.json"), manifest);
+  write(path.join(dir, naming.manifest), manifest);
   return removed.sort();
 }
 async function build(dir) {
@@ -195,7 +196,7 @@ async function build(dir) {
       if(bundlePlugins.has(path.basename(dir)) && fs.existsSync(script)) {
         const original=fs.readFileSync(script,"utf8");
         const results=[...original.matchAll(/const ([A-Za-z_$][\w$]*) = await build\(/g)].map(m=>m[1]);
-        if(results.length) {instrumented={script,original};fs.appendFileSync(script,"\nwriteFileSync(path.join(HERE, \".unity-bundle-meta.json\"), JSON.stringify({outputs:Object.assign({}, ...["+results.join(",")+"].map(r=>r.metafile?.outputs??{}))}));\n");}
+        if(results.length) {instrumented={script,original};fs.appendFileSync(script,"\nwriteFileSync(path.join(HERE, "+JSON.stringify(naming.bundleMeta)+"), JSON.stringify({outputs:Object.assign({}, ...["+results.join(",")+"].map(r=>r.metafile?.outputs??{}))}));\n");}
       }
       if (!fs.existsSync(path.join(cwd, "package-lock.json")))
         throw Error("No npm lockfile; reproducible install unavailable");
@@ -217,7 +218,7 @@ async function build(dir) {
           throw Error("Build is not reproducible: " + rel);
       if(bundlePlugins.has(path.basename(dir)))bundleAudits.set(dir,captureBundle(cwd,dir,legalBytes.get("THIRD_PARTY_NOTICES.txt")?.toString()??""));
       if(instrumented)fs.writeFileSync(instrumented.script,instrumented.original);
-      await fsp.rm(path.join(cwd,".unity-bundle-meta.json"),{force:true});
+      await fsp.rm(path.join(cwd,naming.bundleMeta),{force:true});
       await fsp.rm(path.join(cwd, "node_modules"), { recursive: true, force: true });
       for (const [rel, bytes] of legalBytes) await fsp.writeFile(path.join(dir, rel), bytes);
       results.push({ path: path.relative(dir, cwd), mode: "REBUILT_REPRODUCIBLE" });
@@ -253,7 +254,7 @@ async function convert(plugin, release, derived = null) {
       const prefix=mapper.mapPath(existing.source.path);
       const names=git("ls-tree","-r","--name-only",existing.record.commit,"--",prefix).split("\n").filter(Boolean);
       const entries=names.filter(legal).map(n=>[n.slice(prefix.length+1),execFileSync("git",["show",existing.record.commit+":"+n],{cwd:root})]);
-      const manifest=JSON.parse(git("show",existing.record.commit+":"+prefix+"/unity-plugin.json"));
+      const manifest=JSON.parse(git("show",existing.record.commit+":"+prefix+"/"+naming.manifest));
       verifyLegal(existing.legalSnapshot,entries,manifest.license,existing.addedNotices);
     }
     report.plugins.push(existing.report);
@@ -277,7 +278,7 @@ async function convert(plugin, release, derived = null) {
   const originalHash = await upstreamHasher.hashPluginTree(tree);
   if (!originalHash.ok || originalHash.hash !== release.contentHash)
     throw Error("Pinned upstream contentHash mismatch");
-  const originalLicense = read(path.join(tree, "orca-plugin.json")).license;
+  const originalLicense = read(path.join(tree, naming.originManifest)).license;
   const originalLegal = new Map(
     (await files(tree)).filter(legal).map((p) => [mapper.mapPath(path.relative(tree, p)), fs.readFileSync(p)]),
   );
@@ -292,7 +293,7 @@ async function convert(plugin, release, derived = null) {
       if(bytes) { await fsp.writeFile(path.join(tree,target),bytes); applied.push(originalHash); }
     }
     if(!isDeepStrictEqual(applied.sort(), [...derived.assetHashes].sort())) throw Error('Derived runtime assets missing or changed; owner review required');
-    const file=path.join(tree,'unity-plugin.json'), manifest=read(file);
+    const file=path.join(tree,naming.manifest), manifest=read(file);
     manifest.version=derived.version; manifest.description=derived.description; write(file,manifest);
   }
   const id = mapper.mapText(plugin.id);
@@ -335,7 +336,7 @@ async function convert(plugin, release, derived = null) {
   );
   console.log("ART", plugin.id, release.version);
   const replacedManifestArt = new Map();
-  // Only exact reviewed original hashes for this plugin may receive local Unity art.
+  // Only exact reviewed original hashes for this plugin may receive local destination art.
   for (const file of await files(tree)) {
     if (!/\.png$/i.test(file)) continue;
     const bytes = await fsp.readFile(file);
@@ -355,7 +356,7 @@ async function convert(plugin, release, derived = null) {
     }
   }
   if (replacedManifestArt.size) {
-    const manifestFile = path.join(tree, "unity-plugin.json");
+    const manifestFile = path.join(tree, naming.manifest);
     const manifest = read(manifestFile);
     for (const image of [manifest.cover, manifest.icon, ...(manifest.screenshots ?? [])].filter(Boolean)) {
       const replacement = replacedManifestArt.get(image.path);
@@ -380,11 +381,11 @@ async function convert(plugin, release, derived = null) {
     const extra=audit.additional.join("\n\n---\n\n");delete audit.additional;
     audit.shippedFiles=(await files(tree)).filter(p=>/\.(html|wasm|woff2?|js|css)$/.test(p)&&!p.includes("/build/")).map(p=>({path:path.relative(tree,p),sha256:sha(fs.readFileSync(p))}));
     audit.licenceBanners=audit.shippedFiles.filter(f=>/\.(html|js|css)$/.test(f.path)).map(f=>({path:f.path,banners:(fs.readFileSync(path.join(tree,f.path),"utf8").match(/\/\*![\s\S]*?\*\//g)??[]).map(text=>({text,sha256:sha(Buffer.from(text))}))})).filter(f=>f.banners.length);
-    if(extra) {const name="UNITY_ADDITIONAL_LICENSES.txt";if(fs.existsSync(path.join(tree,name)))throw Error("Additional licence collision");fs.writeFileSync(path.join(tree,name),extra);noticeResult.added[name]=sha(Buffer.from(extra));}
+    if(extra) {const name=naming.additionalLicenses;if(fs.existsSync(path.join(tree,name)))throw Error("Additional licence collision");fs.writeFileSync(path.join(tree,name),extra);noticeResult.added[name]=sha(Buffer.from(extra));}
     audit.upstream={version:release.version,commit:release.commit,contentHash:release.contentHash};
     write(path.join(tree,"bundle-components.json"),audit);
   }
-  const manifest = read(path.join(tree, "unity-plugin.json"));
+  const manifest = read(path.join(tree, naming.manifest));
   verifyLegal(legalEvidence,await Promise.all((await files(tree)).filter(legal).map(async p=>[path.relative(tree,p),await fsp.readFile(p)])),manifest.license,noticeResult.added);
   if (JSON.stringify(manifest.license) !== JSON.stringify(originalLicense))
     throw Error("Build changed manifest license");
@@ -420,15 +421,15 @@ async function convert(plugin, release, derived = null) {
     for(const candidate of currentCatalog.plugins.find(p=>p.id===id)?.releases??[]) {
       const evidence=Object.values(previous.releases).find(p=>p.id===id&&p.record.commit===candidate.commit&&p.record.version===candidate.version&&p.upstream.commit===release.commit&&p.upstream.contentHash===release.contentHash&&p.mirrorRevision);
       if(!evidence)continue;
-      manifest.version=candidate.version;write(path.join(tree,"unity-plugin.json"),manifest);
+      manifest.version=candidate.version;write(path.join(tree,naming.manifest),manifest);
       const candidateHash=await c.hash.hashPluginTree(tree);
       if(candidateHash.ok&&candidateHash.hash===candidate.contentHash){record.version=candidate.version;hashed=candidateHash;mirrorRevision=evidence.mirrorRevision;reused=true;break;}
     }
     if(!reused) {
       const used=allocatedVersions.get(id)??new Set(); allocatedVersions.set(id,used);
       const version=mirrorVersion(release.version,used); used.add(version);
-      mirrorRevision={sourceVersion:release.version,base:listed,policy:"next-patch-unity",noticeSetHash:sha(fs.readFileSync("added-notices.json")),mappingVersion:mapper.version,renameRevisionsHash:sha(fs.readFileSync("rename-revisions.json")),...(patchRecords.length?{patches:patchRecords.map(r=>({id:r.id,hash:r.hash}))}:{})};
-      manifest.version=version;record.version=version;write(path.join(tree,"unity-plugin.json"),manifest);
+      mirrorRevision={sourceVersion:release.version,base:listed,policy:naming.revisionPolicy,noticeSetHash:sha(fs.readFileSync("added-notices.json")),mappingVersion:mapper.version,renameRevisionsHash:sha(fs.readFileSync("rename-revisions.json")),...(patchRecords.length?{patches:patchRecords.map(r=>({id:r.id,hash:r.hash}))}:{})};
+      manifest.version=version;record.version=version;write(path.join(tree,naming.manifest),manifest);
       hashed=await c.hash.hashPluginTree(tree);
     }
   }
@@ -518,14 +519,14 @@ async function convert(plugin, release, derived = null) {
   };
 }
 try {
-  git("clone", "--quiet", process.env.UNITY_SYNC_FIXTURE_UPSTREAM ?? official, path.join(temp, "upstream"));
+  git("clone", "--quiet", process.env[fixtureUpstream] ?? official, path.join(temp, "upstream"));
   report.upstream = git("-C", path.join(temp, "upstream"), "rev-parse", "HEAD");
-  const catalog = read(path.join(temp, "upstream", "orca-catalog.json"));
-  const response = process.env.UNITY_SYNC_FIXTURE_KILLS ? null : await fetch("https://orca.dev/plugins/kill-list.json", {
+  const catalog = read(path.join(temp, "upstream", naming.originCatalog));
+  const response = process.env[fixtureKills] ? null : await fetch(naming.bindings.upstreamRevocations, {
     signal: AbortSignal.timeout(30000),
   });
   if (response && !response.ok) throw Error("Upstream revocations unavailable: " + response.status);
-  const upstreamKills = process.env.UNITY_SYNC_FIXTURE_KILLS ? read(process.env.UNITY_SYNC_FIXTURE_KILLS) : await response.json();
+  const upstreamKills = process.env[fixtureKills] ? read(process.env[fixtureKills]) : await response.json();
   if (
     upstreamKills.version !== 1 ||
     !Array.isArray(upstreamKills.plugins) ||
@@ -578,8 +579,8 @@ try {
   );
   const output = {
     catalogVersion: 2,
-    name: "Unity Official Plugins",
-    owner: "orbty-ai",
+    name: `${naming.destination.visibleName} Official Plugins`,
+    owner: naming.owner,
     plugins: [],
   };
   for (const { plugin, releases } of results) {
@@ -660,7 +661,7 @@ try {
     if(exists) {
       const names=git("-C",upstreamRepo,"ls-tree","-r","--name-only",p.upstream.commit,"--",p.source.path).split("\n").filter(Boolean);
       const entries=names.filter(legal).map(n=>[n.slice(p.source.path.length+1),execFileSync("git",["-C",upstreamRepo,"show",p.upstream.commit+":"+n],{maxBuffer:100*1024*1024})]);
-      const manifest=JSON.parse(git("-C",upstreamRepo,"show",p.upstream.commit+":"+p.source.path+"/orca-plugin.json"));
+      const manifest=JSON.parse(git("-C",upstreamRepo,"show",p.upstream.commit+":"+p.source.path+"/"+naming.originManifest));
       snapshot=legalSnapshot(entries,manifest.license);
       if(p.legalSnapshot&&!isDeepStrictEqual(snapshot,p.legalSnapshot))throw Error("Stored legal evidence differs from upstream");
       p.legalSnapshot=snapshot;
@@ -668,7 +669,7 @@ try {
     if(!snapshot)throw Error("Upstream legal evidence unavailable");
     const names=git("ls-tree","-r","--name-only",release.commit,"--",plugin.source.path).split("\n").filter(Boolean);
     const entries=names.filter(legal).map(n=>[n.slice(plugin.source.path.length+1),execFileSync("git",["show",release.commit+":"+n],{maxBuffer:100*1024*1024})]);
-    const manifest=JSON.parse(git("show",release.commit+":"+plugin.source.path+"/unity-plugin.json"));
+    const manifest=JSON.parse(git("show",release.commit+":"+plugin.source.path+"/"+naming.manifest));
     verifyLegal(snapshot,entries,manifest.license,p.addedNotices??{});
   }
   const parsed = c.catalog.pluginCatalogSchema.parse(output);
@@ -681,7 +682,7 @@ try {
     { source: { url: destination } },
     { marketplace: parsed },
   );
-  write("unity-catalog.json", output);
+  write(naming.catalog, output);
 
   write("provenance.json", provenance);
   const kills = c.kill.pluginKillListSchema.parse(mapJSON(upstreamKills));
@@ -693,7 +694,7 @@ try {
   write("kill-list.json", kills);
   const revoked = new Set(kills.plugins.map((p) => p.pluginKey));
   output.plugins = output.plugins.filter((p) => !revoked.has(p.id));
-  write("unity-catalog.json", output);
+  write(naming.catalog, output);
 
   report.omittedImages = [
     ...new Map(
@@ -718,7 +719,7 @@ try {
       if (!imagePaths.has(file.replaceAll("\\", "/"))) await fsp.unlink(file);
     git("add", "--", "assets");
   }
-  const scope="This license applies only to original orbty-ai contributions. Mirrored plugins, third-party components and artwork remain subject to their respective licenses and copyright notices. No ownership of third-party material is claimed.";
+  const scope="This license applies only to original "+naming.owner+" contributions. Mirrored plugins, third-party components and artwork remain subject to their respective licenses and copyright notices. No ownership of third-party material is claimed.";
   const rootLicense=fs.readFileSync("LICENSE","utf8");if(!rootLicense.startsWith(scope))fs.writeFileSync("LICENSE",scope+"\n\n"+rootLicense);
   write("licence-status.json",{releases:output.plugins.flatMap(plugin=>plugin.releases.map(release=>{const p=Object.values(provenance.releases).find(p=>p.id===plugin.id&&p.record.version===release.version&&p.record.commit===release.commit);return {plugin:plugin.id,version:release.version,commit:release.commit,status:p?.bundleStatus?.status??(bundlePlugins.has(path.basename(plugin.source.path))?"UNCLEAR_LEGACY_PIN":"NOT_APPLICABLE"),gap:p?.bundleStatus?.gap??(bundlePlugins.has(path.basename(plugin.source.path))?"Immutable legacy release predates bundle inventory":null)};}))});
   git("add","LICENSE","licence-status.json");
@@ -727,8 +728,8 @@ try {
   git(
     "add",
     "legacy-pins.json",
-    "unity-catalog.json",
-    "unity-marketplace.json",
+    naming.catalog,
+    naming.marketplace,
     "provenance.json",
     "kill-list.json",
     "sync-report.json",
@@ -743,10 +744,10 @@ try {
         previousHead,
         ...rootExportParents.flatMap((p) => ["-p", p]),
         "-m",
-        "Update Unity catalog and root exports",
+        `Update ${naming.destination.visibleName} catalog and root exports`,
       );
       git("update-ref", "HEAD", commit, previousHead);
-    } else git("commit", "-m", "Update Unity catalog and provenance");
+    } else git("commit", "-m", `Update ${naming.destination.visibleName} catalog and provenance`);
   }
   console.log(
     JSON.stringify({
