@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import {names} from './identity.mjs';
+import { names as naming } from './identity.mjs';
 export const isLegal = p => /licen[cs]e|notice|copying|authors|copyright/i.test(path.basename(p));
 export const digest = b => crypto.createHash('sha256').update(b).digest('hex');
-export const ownedNames = new Set(['THIRD_PARTY_NOTICES.txt', names.modificationsNotice, names.additionalLicenses]);
+export const ownedNames = new Set(['THIRD_PARTY_NOTICES.txt', naming.modificationsNotice, naming.additionalLicenses]);
 export function legalSnapshot(entries, license) {
   return {...(license===undefined?{}:{license}), files:Object.fromEntries(entries.filter(([p])=>isLegal(p)).map(([p,b])=>[p,digest(b)]))};
 }

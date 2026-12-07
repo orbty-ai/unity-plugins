@@ -6,15 +6,15 @@ import { createRequire } from "node:module";
 import { execFileSync, execFile } from "node:child_process";
 import { promisify } from "node:util";
 import c from "../vendor/contracts.cjs";
-import { names } from "./identity.mjs";
+import { names as naming } from "./identity.mjs";
 // The PNG private chunk name the shared vocabulary adapts (fixed width, four letters).
-const chunk = JSON.parse(await fs.readFile("vendor/" + names.appSyncDirectory + "port/generic-rename.json", "utf8")).formatAdaptations.find((a) => a.fixedWidth && a.from.length === 4);
+const chunk = JSON.parse(await fs.readFile("vendor/" + naming.appSyncDirectory + "port/generic-rename.json", "utf8")).formatAdaptations.find((a) => a.fixedWidth && a.from.length === 4);
 const exec = promisify(execFile);
-const product = path.resolve(process.argv[2] ?? names.appCheckoutDefault);
+const product = path.resolve(process.argv[2] ?? naming.appCheckoutDefault);
 const toolchain = path.resolve(process.argv[3] ?? product);
 const require = createRequire(path.join(toolchain, "package.json"));
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), names.temp("plugin-activation")));
-const catalog = JSON.parse(await fs.readFile(names.catalog, "utf8"));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), naming.temp("plugin-activation")));
+const catalog = JSON.parse(await fs.readFile(naming.catalog, "utf8"));
 const results = [];
 try {
   require("esbuild").buildSync({
@@ -30,7 +30,7 @@ try {
   const { PluginService } = require(path.join(temp, "service.cjs"));
   await Promise.all(
     catalog.plugins.map(async (entry) => {
-      const suffix = entry.id.replace(names.pluginIdPrefix, "");
+      const suffix = entry.id.replace(naming.pluginIdPrefix, "");
       assert.ok(entry, "Missing required sample " + suffix);
       const release = entry.releases[0],
         base = path.join(temp, suffix);
@@ -51,7 +51,7 @@ try {
         source: {
           kind: "marketplace",
           marketplace: {
-            url: `https://github.com/${names.repository}.git`,
+            url: `https://github.com/${naming.repository}.git`,
             ref: "main",
             resolvedCommit: release.commit,
           },

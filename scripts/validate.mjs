@@ -4,9 +4,9 @@ import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
 import c from "../vendor/contracts.cjs";
-import { names } from "./identity.mjs";
-const destination = `https://github.com/${names.repository}.git`;
-const raw = JSON.parse(await fs.readFile(names.catalog, "utf8"));
+import { names as naming } from "./identity.mjs";
+const destination = `https://github.com/${naming.repository}.git`;
+const raw = JSON.parse(await fs.readFile(naming.catalog, "utf8"));
 const catalog = c.catalog.pluginCatalogSchema.parse(raw);
 assert.equal(catalog.plugins.length, raw.plugins.length);
 c.provenance.validateMarketplaceProvenance(
@@ -14,10 +14,10 @@ c.provenance.validateMarketplaceProvenance(
   { marketplace: catalog },
 );
 const legacy = c.marketplace.pluginMarketplaceSchema.parse(
-  JSON.parse(await fs.readFile(names.marketplace, "utf8")),
+  JSON.parse(await fs.readFile(naming.marketplace, "utf8")),
 );
 assert.equal(legacy.plugins.length, catalog.plugins.length);
-const base = await fs.mkdtemp(path.join(os.tmpdir(), names.temp("plugin-install-test")));
+const base = await fs.mkdtemp(path.join(os.tmpdir(), naming.temp("plugin-install-test")));
 try {
   await Promise.all(
     catalog.plugins.map(async (plugin) => {

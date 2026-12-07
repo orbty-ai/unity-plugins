@@ -50,6 +50,15 @@ test("AGNOSTIC: no mirror script names a product, an organisation or an attribut
   assert.deepEqual(offenders, []);
 });
 
+test("SCOPE: no script that imports the identity redeclares its binding (a shadowed name silently reads an array)", () => {
+  for (const file of fs.readdirSync(here).filter((f) => f.endsWith(".mjs") && !f.endsWith(".test.mjs"))) {
+    const text = fs.readFileSync(path.join(here, file), "utf8");
+    const imported = /import \{\s*names as (\w+)/.exec(text)?.[1];
+    if (!imported) continue;
+    assert.ok(!new RegExp(`(?:const|let|var)\\s+${imported}\\b|\\(\\s*${imported}\\s*\\)\\s*=>|\\b${imported}\\s*=>|function\\s*\\w*\\s*\\([^)]*\\b${imported}\\s*[,)=]`).test(text), file + " redeclares " + imported);
+  }
+});
+
 test("PRESET: the current identities give exactly the names the scripts used as literals", () => {
   const n = loadMirrorNames();
   const expected = {

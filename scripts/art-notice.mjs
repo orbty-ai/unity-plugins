@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {digest} from './legal-integrity.mjs';
-import {names} from './identity.mjs';
-const product=names.destination.visibleName, holder=names.bindings.artworkHolder, icon=names.destination.upper+'_APP_ICON';
+import { names as naming } from './identity.mjs';
+const product=naming.destination.visibleName, holder=naming.bindings.artworkHolder, icon=naming.destination.upper+'_APP_ICON';
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024,stdio:['ignore','pipe','pipe']});
 export function writeArtNotice(catalog,provenance,replacements,runner,upstreamRepo) {
   const rows=new Map();
@@ -18,7 +18,7 @@ export function writeArtNotice(catalog,provenance,replacements,runner,upstreamRe
       let unchanged=false;
       const source=p.source.path+name.slice(plugin.source.path.length);
       try {unchanged=digest(git("-C",upstreamRepo,"show",p.upstream.commit+":"+source))===hash;}catch{}
-      const origin=`${known.has(hash)?names.destination.upper+"_RENDER_OR_CAPTURE":unchanged?"UPSTREAM_IDENTICAL":"UNCLEAR_ORIGIN"}: ${plugin.id}@${release.version}:${name} (mirror ${release.commit}; upstream ${p?.upstream.commit??'UNKNOWN'})`;
+      const origin=`${known.has(hash)?naming.destination.upper+"_RENDER_OR_CAPTURE":unchanged?"UPSTREAM_IDENTICAL":"UNCLEAR_ORIGIN"}: ${plugin.id}@${release.version}:${name} (mirror ${release.commit}; upstream ${p?.upstream.commit??'UNKNOWN'})`;
       const replacement=known.get(hash);
       add(hash,origin,replacement?product+' rendering; depicted third-party material belongs to its authors':'Not independently established','See plugin and component notices; no independent artwork grant established');
     }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {digest,isLegal} from './legal-integrity.mjs';
-import {names} from './identity.mjs';
+import { names as naming } from './identity.mjs';
 export function applyNotices(tree,plugin,all,table,root,patchNotes=[]) {
   const added={}, changes=[];
   const write=(name,text)=>{
@@ -13,7 +13,7 @@ export function applyNotices(tree,plugin,all,table,root,patchNotes=[]) {
   if(entry) {
     const bytes=fs.readFileSync(path.join(root,entry.path));
     if(digest(bytes)!==entry.sha256)throw Error('Added notice hash mismatch');
-    write(fs.existsSync(path.join(tree,'THIRD_PARTY_NOTICES.txt'))?names.additionalLicenses:'THIRD_PARTY_NOTICES.txt',bytes);
+    write(fs.existsSync(path.join(tree,'THIRD_PARTY_NOTICES.txt'))?naming.additionalLicenses:'THIRD_PARTY_NOTICES.txt',bytes);
   }
   for(const file of all) {
     if(!file.endsWith('.tmLanguage.json'))continue;
@@ -28,10 +28,10 @@ export function applyNotices(tree,plugin,all,table,root,patchNotes=[]) {
   const apache=all.filter(isLegal).filter(p=>fs.readFileSync(p,'utf8').includes('Apache License'));
   const sections=[];
   if(apache.length) {
-    sections.push('Modifications by the '+names.destination.visibleName+' mirror\n\nThe conversion changes product identifiers, API names and file names. The Apache-licensed components identified in the following preserved upstream notices are redistributed in modified bundled form where included in converted bundles. This does not claim ownership of those components.\n\n'+apache.map(p=>'- '+path.relative(tree,p)+': '+((fs.readFileSync(p,'utf8').match(/^.*@[^\s]+.*Apache.*$/gm)??['Component attribution and source revision preserved in this notice']).join('; '))).join('\n')+'\n');
+    sections.push('Modifications by the '+naming.destination.visibleName+' mirror\n\nThe conversion changes product identifiers, API names and file names. The Apache-licensed components identified in the following preserved upstream notices are redistributed in modified bundled form where included in converted bundles. This does not claim ownership of those components.\n\n'+apache.map(p=>'- '+path.relative(tree,p)+': '+((fs.readFileSync(p,'utf8').match(/^.*@[^\s]+.*Apache.*$/gm)??['Component attribution and source revision preserved in this notice']).join('; '))).join('\n')+'\n');
   }
   // Mirror-side source patches (plugin-patches.json): this release differs from upstream beyond the rename.
-  if(patchNotes.length) sections.push('Mirror patches by the '+names.destination.visibleName+' mirror\n\nThis release differs from the upstream release beyond the identifier rename. The following reviewed patches were applied to its source before it was rebuilt (see PATCHES.md in https://github.com/'+names.repository+'):\n\n'+patchNotes.map(n=>'- '+n).join('\n')+'\n');
-  if(sections.length) write(names.modificationsNotice,sections.join('\n'));
+  if(patchNotes.length) sections.push('Mirror patches by the '+naming.destination.visibleName+' mirror\n\nThis release differs from the upstream release beyond the identifier rename. The following reviewed patches were applied to its source before it was rebuilt (see PATCHES.md in https://github.com/'+naming.repository+'):\n\n'+patchNotes.map(n=>'- '+n).join('\n')+'\n');
+  if(sections.length) write(naming.modificationsNotice,sections.join('\n'));
   return {added,changes};
 }
