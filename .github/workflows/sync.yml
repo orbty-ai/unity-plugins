@@ -37,7 +37,7 @@ jobs:
       - name: Verify generated contracts
         run: node scripts/check-vendor.mjs
       - name: Prove build sandbox
-        run: node --test scripts/identity.test.mjs scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs scripts/legal-integrity.test.mjs scripts/mirror-version.test.mjs scripts/mirror-notices.test.mjs scripts/bundle-components.test.mjs scripts/rename-revisions.test.mjs scripts/plugin-patches.test.mjs
+        run: node --test scripts/identity.test.mjs scripts/projection.test.mjs scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs scripts/legal-integrity.test.mjs scripts/mirror-version.test.mjs scripts/mirror-notices.test.mjs scripts/bundle-components.test.mjs scripts/rename-revisions.test.mjs scripts/plugin-patches.test.mjs
       - name: Exercise sync fixtures
         if: inputs.dry_run == true
         run: node --test --test-timeout=120000 scripts/sync-fixture.test.mjs scripts/sync-patch-fixture.test.mjs

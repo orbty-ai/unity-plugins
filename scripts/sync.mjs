@@ -66,7 +66,7 @@ const revision =
   sha(fs.readFileSync("scripts/art-replacements.mjs")) + ":" +
   sha(fs.readFileSync("plugin-asset-replacements.json")) + ":" +
   sha(fs.readFileSync("derived-runner-release.json")) + ":" +
-  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"))+":"+sha(fs.readFileSync("plugin-patches.json"))+":"+sha(fs.readFileSync("scripts/plugin-patches.mjs"))+":"+sha(fs.readFileSync("scripts/identity.mjs"))+":"+sha(fs.readFileSync("mirror-identity.json"));
+  sha(fs.readFileSync("scripts/plugin-asset-replacements.mjs")) + ":" + sha(fs.readFileSync("scripts/legal-integrity.mjs"))+":"+sha(fs.readFileSync("added-notices.json"))+":"+sha(fs.readFileSync("scripts/mirror-notices.mjs"))+":"+sha(fs.readFileSync("scripts/mirror-version.mjs"))+":"+sha(fs.readFileSync("scripts/bundle-components.mjs"))+":"+sha(fs.readFileSync("rename-revisions.json"))+":"+sha(fs.readFileSync("plugin-patches.json"))+":"+sha(fs.readFileSync("scripts/plugin-patches.mjs"))+":"+sha(fs.readFileSync("scripts/identity.mjs"))+":"+sha(fs.readFileSync("mirror-identity.json"))+":"+sha(fs.readFileSync("mirror-identity.schema.json"));
 const legal = isLegal;
 async function files(dir) {
   return (
