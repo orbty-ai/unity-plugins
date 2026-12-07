@@ -81,6 +81,7 @@ const hashSource = fs
   .replaceAll("unity-plugin-tree-v1", "orca-plugin-tree-v1")
   .replaceAll("'.weunity'", "'.orca'");
 const upstreamHash = esbuild.buildSync({
+  absWorkingDir: root,
   stdin: {
     contents: hashSource,
     resolveDir: path.join(root, path.dirname(modules.hash)),
