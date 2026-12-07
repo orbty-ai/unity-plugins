@@ -15,7 +15,7 @@
       "tokenException": "third-party-plugin-tools-repository",
       "before": "github.com/brennanb2025/unity-plugins",
       "after": "github.com/brennanb2025/orca-plugins",
-      "issue": "PENDING",
+      "issue": "https://github.com/orbty-ai/unity-plugins/pull/3",
       "date": "2026-12-07",
       "reason": "The Catppuccin and Material Icons READMEs link the build tools in their author's own repository, github.com/brennanb2025/orca-plugins. The generic rename had no exception for it and published github.com/brennanb2025/unity-plugins, which does not exist (404), in catppuccin 1.0.0 and material-icons 1.0.0, 1.1.0 and 1.2.0. The vocabulary now keeps that third-party repository's URL (token exception third-party-plugin-tools-repository); the revisions restore the author's link and change nothing else."
     }
