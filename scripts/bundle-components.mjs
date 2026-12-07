@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {digest,isLegal} from './legal-integrity.mjs';
+import {names} from './identity.mjs';
 export const bundlePlugins=new Set(['excalidraw','spreadsheet','docx','sqlite-browser']);
 export function captureBundle(cwd,tree,preservedNotice) {
-  const metaPath=path.join(cwd,'.unity-bundle-meta.json');
+  const metaPath=path.join(cwd,names.bundleMeta);
   const meta=fs.existsSync(metaPath)?JSON.parse(fs.readFileSync(metaPath)):null;
   const lock=JSON.parse(fs.readFileSync(path.join(cwd,'package-lock.json')));
   const notices=preservedNotice ?? (fs.existsSync(path.join(tree,'THIRD_PARTY_NOTICES.txt'))?fs.readFileSync(path.join(tree,'THIRD_PARTY_NOTICES.txt'),'utf8'):'');

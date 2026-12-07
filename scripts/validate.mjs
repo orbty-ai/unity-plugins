@@ -4,18 +4,20 @@ import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
 import c from "../vendor/contracts.cjs";
-const raw = JSON.parse(await fs.readFile("unity-catalog.json", "utf8"));
+import { names } from "./identity.mjs";
+const destination = `https://github.com/${names.repository}.git`;
+const raw = JSON.parse(await fs.readFile(names.catalog, "utf8"));
 const catalog = c.catalog.pluginCatalogSchema.parse(raw);
 assert.equal(catalog.plugins.length, raw.plugins.length);
 c.provenance.validateMarketplaceProvenance(
-  { source: { url: "https://github.com/orbty-ai/unity-plugins.git" } },
+  { source: { url: destination } },
   { marketplace: catalog },
 );
 const legacy = c.marketplace.pluginMarketplaceSchema.parse(
-  JSON.parse(await fs.readFile("unity-marketplace.json", "utf8")),
+  JSON.parse(await fs.readFile(names.marketplace, "utf8")),
 );
 assert.equal(legacy.plugins.length, catalog.plugins.length);
-const base = await fs.mkdtemp(path.join(os.tmpdir(), "unity-plugin-install-test-"));
+const base = await fs.mkdtemp(path.join(os.tmpdir(), names.temp("plugin-install-test")));
 try {
   await Promise.all(
     catalog.plugins.map(async (plugin) => {
@@ -49,7 +51,7 @@ try {
             source: {
               kind: "marketplace",
               marketplace: {
-                url: "https://github.com/orbty-ai/unity-plugins.git",
+                url: destination,
                 ref: "main",
                 resolvedCommit: execFileSync("git", ["rev-parse", "HEAD"], {
                   encoding: "utf8",
