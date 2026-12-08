@@ -14,9 +14,10 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { names as naming } from "./identity.mjs";
+import { vendorLayout } from "./vendor-layout.mjs";
 import { branchName, checkPendingResult, checkUpstreamRecord, fetchUpstreamHead, releaseImages, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
 
-const { loadGenericRename } = await import(new URL("../" + naming.vendorRename, import.meta.url));
+const { loadGenericRename } = await import(vendorLayout().renameModule);
 const mapper = loadGenericRename();
 
 const args = process.argv.slice(2);
