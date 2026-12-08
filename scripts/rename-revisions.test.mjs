@@ -1,13 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { loadGenericRename } from "../vendor/scripts/unity/upstream-sync/port/generic-rename.mjs";
+import { vendorLayout } from "./vendor-layout.mjs";
+// Where vendor.mjs recorded the sync engine (vendor/sources.json), never a fixed product directory.
+const layout = vendorLayout();
+const { loadGenericRename } = await import(layout.renameModule);
 import { explainByRenames, loadRenameRevisions } from "./rename-revisions.mjs";
 const mapper = loadGenericRename();
 const spec = JSON.parse(fs.readFileSync("rename-revisions.json"));
 // Gate on the real vendored vocabulary: red until the vendor refresh brings each revision's entry.
 test("every rename revision is backed by its entry in the vendored vocabulary", () => {
-  const vocabulary = JSON.parse(fs.readFileSync(new URL("../vendor/scripts/unity/upstream-sync/port/generic-rename.json", import.meta.url)));
+  const vocabulary = JSON.parse(fs.readFileSync(layout.renameVocabulary));
   const revisions = loadRenameRevisions(spec, mapper, { vocabulary, load: (doc) => loadGenericRename({ spec: doc }) });
   assert.ok(revisions.some((r) => r.adaptation === "ORCA-PENDING" && r.after === "UNTY-PENDING"));
   assert.throws(() => loadRenameRevisions({ revisions: [{ ...revisions[0], after: "UNITY-PENDING" }] }, mapper), /without its vocabulary entry/);
@@ -28,7 +31,7 @@ test("the sync refuses a fixed-width identifier the mapping would widen", () => 
 // Token-exception revisions. The vendored vocabulary gains this exact entry from the application
 // (orbty-ai/unity d19887b35c, generic-rename.json tokenExceptions) through the vendor refresh; until then the
 // tests below add it to a copy of the vendored vocabulary document.
-const vocabularyFile = new URL("../vendor/scripts/unity/upstream-sync/port/generic-rename.json", import.meta.url);
+const vocabularyFile = layout.renameVocabulary;
 const vendored = JSON.parse(fs.readFileSync(vocabularyFile));
 const authorRepository = {
   id: "third-party-plugin-tools-repository",

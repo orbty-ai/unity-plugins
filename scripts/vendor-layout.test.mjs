@@ -50,7 +50,7 @@ test("renamed vendor: sync engine and product identity found where vendor.mjs re
     const { loadGenericRename, textOf } = await import(layout.renameModule);
     const mapper = loadGenericRename();
     assert.equal(typeof mapper, "object");
-    assert.equal(JSON.parse(fs.readFileSync(layout.productIdentityFile, "utf8")).name, JSON.parse(fs.readFileSync(path.join(vendor, names.appProductIdentity), "utf8")).name);
+    assert.equal(JSON.parse(fs.readFileSync(layout.productIdentityFile, "utf8")).name, JSON.parse(fs.readFileSync(vendorLayout().productIdentityFile, "utf8")).name);
     assert.equal(typeof textOf, "function");
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
@@ -82,4 +82,11 @@ test("AGNOSTIC: no script locates vendored app files through the mirror identity
     .filter((f) => f.endsWith(".mjs") && !f.endsWith(".test.mjs") && f !== "identity.mjs")
     .filter((f) => derived.test(fs.readFileSync(path.join(repo, "scripts", f), "utf8")));
   assert.deepEqual(offenders, []);
+  // Nor a fixed vendored app directory, tests included (identity.test.mjs pins the identity's own values).
+  const literal = /vendor\/(?:scripts\/[^/"'`$]+\/upstream-sync|src\/shared\/[^/"'`$]+\/branding)\//;
+  const fixed = fs
+    .readdirSync(path.join(repo, "scripts"))
+    .filter((f) => f.endsWith(".mjs") && f !== "identity.mjs" && f !== "identity.test.mjs")
+    .filter((f) => literal.test(fs.readFileSync(path.join(repo, "scripts", f), "utf8")));
+  assert.deepEqual(fixed, []);
 });
