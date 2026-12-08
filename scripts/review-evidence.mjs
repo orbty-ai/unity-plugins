@@ -10,6 +10,9 @@ import { names as naming } from './identity.mjs';
 const { loadGenericRename } = await import(new URL('../'+naming.vendorRename, import.meta.url));
 import { loadRenameRevisions } from './rename-revisions.mjs';
 import { explainRevisionFile, loadPatches, patchHash } from './plugin-patches.mjs';
+import { parseAdmit, pendingKey } from './pending-releases.mjs';
+// Only the per-release job of a run names REVIEW_ADMIT (one new upstream release); scheduled and dry runs do not.
+const reviewAdmit=parseAdmit(process.env.REVIEW_ADMIT);
 const patchDefinitions=loadPatches(JSON.parse(await fs.readFile('plugin-patches.json','utf8')));
 const renameVocabulary=JSON.parse(await fs.readFile(new URL('../'+naming.vendorRename.replace(/\.mjs$/,'.json'), import.meta.url),'utf8'));
 const renameRevisions=loadRenameRevisions(JSON.parse(await fs.readFile('rename-revisions.json','utf8')),loadGenericRename(),{vocabulary:renameVocabulary,load:(doc)=>loadGenericRename({spec:doc})});
@@ -32,7 +35,7 @@ const baselineReplacements=JSON.parse(git('show','origin/main:art-replacements.j
 const artPlugins=new Set(Object.entries(replacements).filter(([hash,entry])=>JSON.stringify(entry)!==JSON.stringify(baselineReplacements[hash])).map(([,entry])=>entry.plugin));
 const artwork=JSON.parse(await fs.readFile('image-review.json','utf8'));
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'review-evidence-'));
-const changes=[], verified=[];
+const changes=[], verified=[], admitted=[];
 try {
   git('clone','--quiet',`https://github.com/${naming.upstreamRepository}.git`,path.join(temp,'upstream'));
   for(const plugin of catalog.plugins) {
@@ -78,6 +81,13 @@ try {
           }
         }
         changes.push({id:plugin.id,version:release.version,paths,reason:renamed.some(r=>r.id===plugin.id&&r.version===release.version)?'mirror notices and reviewed vocabulary revisions or patches':'mirror notices'});
+      } else if(reviewAdmit.has(pendingKey(plugin.id,release.version))) {
+        // The one release this per-release job converts for its pull request: exactly what upstream lists.
+        assert.ok(!p.mirrorRevision,'Admitted release is a mirror revision');
+        const upstreamCatalog=JSON.parse(git('-C',path.join(temp,'upstream'),'show','HEAD:'+naming.originCatalog));
+        const listedUpstream=upstreamCatalog.plugins.find(x=>x.source?.path===p.source.path)?.releases.find(x=>x.version===release.version);
+        assert.ok(listedUpstream&&listedUpstream.commit===p.upstream.commit&&listedUpstream.contentHash===p.upstream.contentHash,'Admitted release differs from the upstream catalog');
+        admitted.push({id:plugin.id,version:release.version,upstreamCommit:p.upstream.commit,upstreamContentHash:p.upstream.contentHash});
       } else {
         assert.equal(plugin.id,derived.plugin,'Unexpected new plugin release');
         assert.equal(release.version,derived.version);
@@ -129,6 +139,8 @@ try {
   await fs.copyFile('scripts/image-markup-fixed-width.test.mjs',path.join(latest,'build/test/image-markup-fixed-width.test.mjs'));
   await runBuild(path.join(latest,'build'),'node',['--test','test/container.test.mjs','test/image-markup-fixed-width.test.mjs'],{cwd:path.join(latest,'build'),maxBuffer:4*1024*1024});
   const markupRoundTrip={version:installed.version,commit:installed.commit,result:'PASS'};
-  console.log(JSON.stringify({verified,contentChanges:changes,vocabularyRevisions:renamed,markupRoundTrip,pngRoundTrip:'PASS'},null,2));
+  console.log(JSON.stringify({verified,contentChanges:changes,admittedForReview:admitted,vocabularyRevisions:renamed,markupRoundTrip,pngRoundTrip:'PASS'},null,2));
+  if(process.env.REVIEW_EVIDENCE_OUT){const mine=x=>reviewAdmit.has(pendingKey(x.id,x.version));await fs.writeFile(process.env.REVIEW_EVIDENCE_OUT,JSON.stringify({head:git("rev-parse","HEAD").toString().trim(),mirrorReleases:catalog.plugins.flatMap(p=>p.releases.filter(r=>reviewAdmit.has(pendingKey(p.id,r.version))).map(r=>({id:p.id,source:p.source,release:r}))),admittedForReview:admitted,verified:verified.filter(v=>reviewAdmit.has(v)),contentChanges:changes.filter(mine),vocabularyRevisions:renamed.filter(mine),markupRoundTrip,pngRoundTrip:'PASS'},null,2)+'\n');}
+  for(const k of reviewAdmit)assert.ok(admitted.some(a=>pendingKey(a.id,a.version)===k),'Admitted release not in the catalog: '+k);
   if (process.env.REVIEW_REQUIRE_IDENTICAL === "true") assert.ok(changes.every(x=>x.id===derived.plugin || x.reason==='mirror notices' || x.reason==='mirror notices and reviewed vocabulary revisions or patches'),'Only approved-art plugins may change');
 } finally { await fs.rm(temp,{recursive:true,force:true}); }

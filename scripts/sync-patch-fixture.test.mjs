@@ -46,7 +46,7 @@ test('mirror patch: applies, drift and upstream fix are skipped and reported, re
     const setPatches=async patches=>{await write(path.join(mirror,'plugin-patches.json'),{about:'fixture',patches});git(mirror,'add','plugin-patches.json');git(mirror,'commit','-qm','fixture patches');};
     await setPatches([patchDef]);
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
-    const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills},timeout:120000,maxBuffer:8*1024*1024,stdio:['ignore','ignore','inherit']});
+    const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills,UNITY_SYNC_ADMIT:['0.0.1','0.0.2','0.0.3'].map(v=>'orbty-ai.unity-patch-fixture@'+v).join(',')},timeout:120000,maxBuffer:8*1024*1024,stdio:['ignore','ignore','inherit']});
     const state=async()=>({catalog:await read(path.join(mirror,'unity-catalog.json')),report:await read(path.join(mirror,'sync-report.json')),provenance:await read(path.join(mirror,'provenance.json'))});
     const shown=(commit,file)=>git(mirror,'show',`${commit}:plugins/patch-fixture/${file}`);
 

@@ -21,6 +21,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      pending: ${{ steps.pending.outputs.keys }}
+      catalog_head: ${{ steps.export.outputs.head }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -37,11 +40,13 @@ jobs:
       - name: Verify generated contracts
         run: node scripts/check-vendor.mjs
       - name: Prove build sandbox
-        run: node --test scripts/identity.test.mjs scripts/projection.test.mjs scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs scripts/legal-integrity.test.mjs scripts/mirror-version.test.mjs scripts/mirror-notices.test.mjs scripts/bundle-components.test.mjs scripts/rename-revisions.test.mjs scripts/plugin-patches.test.mjs
+        run: node --test scripts/identity.test.mjs scripts/projection.test.mjs scripts/sandbox-*.test.mjs scripts/plugin-asset-replacements.test.mjs scripts/legal-integrity.test.mjs scripts/mirror-version.test.mjs scripts/mirror-notices.test.mjs scripts/bundle-components.test.mjs scripts/rename-revisions.test.mjs scripts/plugin-patches.test.mjs scripts/pending-releases.test.mjs scripts/reviewed-releases.test.mjs
       - name: Exercise sync fixtures
         if: inputs.dry_run == true
         run: node --test --test-timeout=120000 scripts/sync-fixture.test.mjs scripts/sync-patch-fixture.test.mjs
       - name: Convert pinned releases
+        env:
+          UNITY_SYNC_PENDING_OUT: ${{ runner.temp }}/pending-releases.json
         run: node scripts/sync.mjs
       - name: Validate published pins with real Unity installer
         run: node scripts/validate.mjs
@@ -58,6 +63,16 @@ jobs:
         env:
           REVIEW_REQUIRE_IDENTICAL: ${{ inputs.dry_run }}
         run: node scripts/review-evidence.mjs
+      - name: Record new upstream releases
+        id: pending
+        run: |
+          echo "keys=$(node -e 'const r=require(process.argv[1]);process.stdout.write(JSON.stringify(r.releases.map(x=>x.key)))' "$RUNNER_TEMP/pending-releases.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.pending.outputs.keys != '[]'
+        with:
+          name: pending-records
+          path: ${{ runner.temp }}/pending-releases.json
+          retention-days: 7
       - name: Summary
         if: always()
         run: |
@@ -67,12 +82,81 @@ jobs:
             printf '\n\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Export validated history
-        run: git bundle create /tmp/catalog.bundle HEAD
+        id: export
+        run: |
+          git bundle create /tmp/catalog.bundle HEAD
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: validated-catalog
           path: /tmp/catalog.bundle
           retention-days: 3
+  # New upstream releases are never published by a run. Each is converted alone on top of the validated
+  # catalog, checked, and uploaded for its reviewed pull request (scripts/pending-release-pr.mjs, run by a
+  # person's session). This job only reads; it fails so the run shows that releases wait for review.
+  pending:
+    needs: sync
+    if: needs.sync.outputs.pending != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Configure commits
+        run: |
+          git config user.name 'Unity Plugin Sync'
+          git config user.email 'unity-plugin-sync@users.noreply.github.com'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: validated-catalog
+          path: /tmp/catalog-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pending-records
+          path: /tmp/pending-records
+      - name: Start from the validated catalog
+        run: |
+          git bundle verify /tmp/catalog-artifact/catalog.bundle
+          git fetch -q /tmp/catalog-artifact/catalog.bundle HEAD
+          git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- scripts vendor .github
+          git checkout -q --detach FETCH_HEAD
+      - name: Convert each new upstream release alone
+        env:
+          KEYS: ${{ needs.sync.outputs.pending }}
+        run: |
+          base=$(git rev-parse HEAD); out="$RUNNER_TEMP/pending-out"; mkdir -p "$out"
+          printf '| Release | Result |\n|---|---|\n' > "$RUNNER_TEMP/pending-summary.md"
+          for key in $(node -e 'for (const k of JSON.parse(process.env.KEYS)) console.log(k)'); do
+            git checkout -q --detach "$base"; git clean -qfdx -e node_modules
+            dir="$out/${key/@/-}"; mkdir -p "$dir"
+            if UNITY_SYNC_ADMIT="$key" node scripts/sync.mjs \
+              && node scripts/validate.mjs \
+              && REVIEW_ADMIT="$key" REVIEW_EVIDENCE_OUT="$dir/evidence.json" node scripts/review-evidence.mjs > "$dir/review.log" \
+              && node -e 'const [f,k,o]=process.argv.slice(1);const r=require(f).releases.find(x=>x.key===k);if(!r)process.exit(1);require("fs").writeFileSync(o,JSON.stringify(r,null,2)+"\n")' /tmp/pending-records/pending-releases.json "$key" "$dir/record.json" \
+              && git bundle create "$dir/release.bundle" HEAD; then
+              echo "| \`$key\` | ready for its pull request |" >> "$RUNNER_TEMP/pending-summary.md"
+            else
+              rm -rf "$dir"; echo "| \`$key\` | conversion or checks failed (see this step's log) |" >> "$RUNNER_TEMP/pending-summary.md"
+            fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pending-releases
+          path: ${{ runner.temp }}/pending-out
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: New upstream releases wait for review
+        run: |
+          { echo '## New upstream releases wait for review'; echo; cat "$RUNNER_TEMP/pending-summary.md"; echo; echo 'Open or update each pull request with `node scripts/pending-release-pr.mjs --run ${{ github.run_id }}` (SYNC.md, New upstream releases).'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=NEW_UPSTREAM_RELEASES_PENDING_REVIEW::$(node -e 'process.stdout.write(JSON.parse(process.env.KEYS).join(", "))')"
+          exit 1
+        env:
+          KEYS: ${{ needs.sync.outputs.pending }}
   publish:
     needs: sync
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.dry_run == false)
@@ -92,9 +176,12 @@ jobs:
       - name: Publish validated catalog
         env:
           GH_TOKEN: ${{ github.token }}
+          VALIDATED_HEAD: ${{ needs.sync.outputs.catalog_head }}
         run: |
           git bundle verify /tmp/catalog-artifact/catalog.bundle
           git fetch /tmp/catalog-artifact/catalog.bundle HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$VALIDATED_HEAD"
           git merge-base --is-ancestor HEAD FETCH_HEAD
+          node scripts/reviewed-releases.mjs HEAD FETCH_HEAD
           gh auth setup-git
           git push origin FETCH_HEAD:main
