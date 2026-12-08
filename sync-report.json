@@ -24,8 +24,9 @@
     {
       "id": "orbty-ai.unity-catppuccin-theme",
       "version": "1.1.0",
-      "status": "PENDING_REVIEW",
-      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [],
+      "omittedImages": []
     },
     {
       "id": "orbty-ai.unity-docx",
