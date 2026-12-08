@@ -79,6 +79,11 @@ export function checkPendingResult({ record, baseCatalog, headCatalog, changedPa
   const errors = [];
   const index = (cat) => new Map(cat.plugins.flatMap((p) => p.releases.map((r) => [pendingKey(p.id, r.version), { p, r }])));
   const base = index(baseCatalog), head = index(headCatalog);
+  for (const plugin of baseCatalog.plugins) {
+    const now = headCatalog.plugins.find(p => p.id === plugin.id);
+    const metadata = ({ releases, ...rest }) => rest;
+    if (!now || JSON.stringify(metadata(now)) !== JSON.stringify(metadata(plugin))) errors.push("plugin metadata changed: " + plugin.id);
+  }
   for (const [k, { r }] of base) {
     const now = head.get(k)?.r;
     if (!now) errors.push("listed release missing: " + k);
@@ -88,8 +93,9 @@ export function checkPendingResult({ record, baseCatalog, headCatalog, changedPa
   if (added.length !== 1 || added[0] !== record.key) errors.push("added releases: " + JSON.stringify(added));
   const entry = head.get(record.key);
   if (entry && entry.p.source?.path !== record.mirrorPath) errors.push("mirror path differs: " + entry.p.source?.path);
+  const assets = new Set(releaseImages(entry?.r).map(x => x.path));
   for (const f of changedPaths) {
-    if (f.startsWith(record.mirrorPath + "/") || f.startsWith("assets/") || generated.has(f)) continue;
+    if (f.startsWith(record.mirrorPath + "/") || assets.has(f) || generated.has(f)) continue;
     errors.push("change outside the release: " + f);
   }
   return { added, errors };
@@ -102,4 +108,18 @@ export function renderTemplate(template, values) {
     return String(values[name]);
   });
   return out;
+}
+
+export function releaseImages(release) {
+  return [release?.images?.cover, release?.images?.icon, ...(release?.images?.screenshots ?? [])].filter(Boolean);
+}
+
+export function checkUpstreamRecord(record, catalog, repository) {
+  validatePendingRecord(record);
+  const p = catalog.plugins.find(p => p.id === record.upstream.id);
+  const r = p?.releases.find(r => r.version === record.version);
+  if (record.upstream.repository !== repository || p?.source?.url !== repository ||
+      p?.source?.path !== record.upstream.path || !r ||
+      JSON.stringify(r) !== JSON.stringify(record.upstream.catalogEntry))
+    throw Error("REFUSED: record differs from pinned upstream catalog");
 }

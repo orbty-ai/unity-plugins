@@ -7,12 +7,14 @@
 // The run's `pending-releases` artifact holds one folder per release with record.json (pending-releases.mjs), release.bundle (the validated catalog with only that
 // release added) and evidence.json (the review gate's output for it). Only Git objects are consumed; nothing from
 // the artifact is executed. A result that does not extend the current main exactly by that release is refused.
+import crypto from "node:crypto";
+import { lockFile, releaseLock } from "./reviewed-releases.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { names as naming } from "./identity.mjs";
-import { branchName, checkPendingResult, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
+import { branchName, checkPendingResult, checkUpstreamRecord, releaseImages, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -46,11 +48,15 @@ for (const name of fs.readdirSync(dir).sort()) {
     git("bundle", "verify", "--quiet", bundle);
     const ref = "refs/pending/" + result.branch;
     git("fetch", "--quiet", "--force", bundle, "HEAD:" + ref);
-    const head = git("rev-parse", ref);
+    let head = git("rev-parse", ref);
     try { git("merge-base", "--is-ancestor", baseSha, head); }
     catch { throw Error(`STALE: built on an older ${base}; the next scheduled run rebuilds it`); }
     const show = (rev, file) => JSON.parse(git("show", `${rev}:${file}`));
     const changedPaths = git("diff", "--name-only", baseSha, head).split("\n").filter(Boolean);
+    const upstreamUrl = `https://github.com/${naming.upstreamRepository}.git`;
+    if (!record.upstream.head) throw Error("REFUSED: missing pinned upstream head");
+    git("fetch", "--quiet", upstreamUrl, record.upstream.head);
+    checkUpstreamRecord(record, show(record.upstream.head, naming.originCatalog), upstreamUrl);
     const check = checkPendingResult({ record, baseCatalog: show(baseSha, naming.catalog), headCatalog: show(head, naming.catalog), changedPaths, generated: generatedFiles(naming) });
     if (check.errors.length) throw Error("REFUSED: " + check.errors.join("; "));
     const plugin = show(head, naming.catalog).plugins.find((p) => p.releases.some((r) => `${p.id}@${r.version}` === record.key));
@@ -58,7 +64,36 @@ for (const name of fs.readdirSync(dir).sort()) {
     const prov = Object.values(show(head, "provenance.json").releases).find((x) => x.id === plugin.id && x.record.commit === release.commit && x.record.contentHash === release.contentHash);
     if (!prov || prov.mirrorRevision || prov.upstream.commit !== record.upstream.commit || prov.upstream.contentHash !== record.upstream.contentHash)
       throw Error("REFUSED: provenance does not match the record");
-    const evidence = fs.existsSync(path.join(folder, "evidence.json")) ? fs.readFileSync(path.join(folder, "evidence.json"), "utf8").trim() : "(missing)";
+    for (const asset of releaseImages(release)) {
+      if (!/^assets\/[a-f0-9]{64}\.[a-z]+$/.test(asset.path)) throw Error("REFUSED: asset path");
+      const bytes = execFileSync("git", ["show", `${head}:${asset.path}`]);
+      if (crypto.createHash("sha256").update(bytes).digest("hex") !== asset.sha256)
+        throw Error("REFUSED: asset hash mismatch");
+      if (changedPaths.includes(asset.path) && git("ls-tree", baseSha, "--", asset.path))
+        throw Error("REFUSED: existing asset changed");
+    }
+    const evidence = fs.readFileSync(path.join(folder, "evidence.json"), "utf8").trim();
+    const proof = JSON.parse(evidence);
+    if (proof.head !== head || JSON.stringify(proof.mirrorReleases) !== JSON.stringify([{id:plugin.id,source:plugin.source,release}]) ||
+        JSON.stringify(proof.verified) !== JSON.stringify([record.key]) ||
+        proof.admittedForReview?.length !== 1 || proof.admittedForReview[0].upstreamCommit !== record.upstream.commit ||
+        proof.admittedForReview[0].upstreamContentHash !== record.upstream.contentHash)
+      throw Error("REFUSED: evidence does not bind this release bundle");
+    // The reviewed PR carries an immutable source/release/tree lock. Create the commit using a
+    // private index; artifact code is never checked out or executed.
+    const locks = show(baseSha, lockFile);
+    if (JSON.stringify(show(head, lockFile)) !== JSON.stringify(locks)) throw Error("REFUSED: artifact changed locks");
+    locks[record.key] = releaseLock(plugin, release);
+    const indexDir = fs.mkdtempSync(path.join(os.tmpdir(), "pending-index-"));
+    try {
+      const env = { ...process.env, GIT_INDEX_FILE: path.join(indexDir, "index") };
+      const igit = (...a) => sh("git", a, { env });
+      igit("read-tree", head);
+      const blob = sh("git", ["hash-object", "-w", "--stdin"], { input: JSON.stringify(locks, null, 2) + "\n" });
+      igit("update-index", "--add", "--cacheinfo", `100644,${blob},${lockFile}`);
+      head = git("commit-tree", igit("write-tree"), "-p", head, "-m", `Lock reviewed release ${record.key}`);
+      changedPaths.push(lockFile);
+    } finally { fs.rmSync(indexDir, { recursive: true, force: true }); }
     const body = renderTemplate(template, {
       KEY: record.key, ID: record.id, VERSION: record.version, MIRROR_PATH: record.mirrorPath,
       UPSTREAM_ID: record.upstream.id, UPSTREAM_REPOSITORY: record.upstream.repository, UPSTREAM_PATH: record.upstream.path,

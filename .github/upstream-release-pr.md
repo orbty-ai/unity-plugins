@@ -33,6 +33,8 @@ Opened by `scripts/pending-release-pr.mjs` from the per-release artifact of a mi
 
 Checked before opening: the branch extends `{{BASE_NAME}}` exactly by this release (every listed release unchanged, no change outside its plugin tree, catalog assets and generated catalog files), and its provenance names the upstream commit and content hash above.
 
+The accompanying `reviewed-releases.json` pins the source, release metadata and Git tree hash. Publishing verifies these against the trusted merged lock before pushing any downloaded bundle.
+
 ### Changed files
 
 {{CHANGED_FILES}}

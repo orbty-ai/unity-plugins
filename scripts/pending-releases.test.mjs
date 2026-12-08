@@ -41,7 +41,7 @@ test("a per-release result must extend the base by exactly that release", () => 
   const rel = (version, commit) => ({ version, commit, contentHash: H });
   const baseCatalog = { plugins: [{ id: "mirror.catppuccin-theme", source: { path: "plugins/catppuccin-theme" }, releases: [rel("1.0.0", A)] }, { id: "mirror.other", source: { path: "plugins/other" }, releases: [rel("2.0.0", A)] }] };
   const head = structuredClone(baseCatalog); head.plugins[0].releases.unshift(rel("1.1.0", B));
-  const ok = ["plugins/catppuccin-theme/README.md", "assets/x.png", naming.catalog, "provenance.json", "art/NOTICE.md"];
+  const ok = ["plugins/catppuccin-theme/README.md", naming.catalog, "provenance.json", "art/NOTICE.md"];
   assert.deepEqual(checkPendingResult({ record: r, baseCatalog, headCatalog: head, changedPaths: ok, generated }), { added: [r.key], errors: [] });
   const errs = (headCatalog, changedPaths = ok) => checkPendingResult({ record: r, baseCatalog, headCatalog, changedPaths, generated }).errors;
   assert.match(errs(head, [...ok, "scripts/sync.mjs"]).join(), /outside the release: scripts\/sync\.mjs/);
@@ -53,6 +53,9 @@ test("a per-release result must extend the base by exactly that release", () => 
   const two = structuredClone(head); two.plugins[1].releases.unshift(rel("2.1.0", B));
   assert.match(errs(two).join(), /added releases/);
   assert.match(errs(baseCatalog).join(), /added releases: \[\]/);
+  const redirected = structuredClone(head); redirected.plugins[1].source.url = "https://evil.invalid";
+  assert.match(errs(redirected).join(), /plugin metadata changed/);
+  assert.match(errs(head, [...ok, "assets/unrelated.png"]).join(), /outside the release/);
   const moved = structuredClone(head); moved.plugins[0].source.path = "plugins/elsewhere";
   assert.match(errs(moved).join(), /mirror path differs/);
 });
