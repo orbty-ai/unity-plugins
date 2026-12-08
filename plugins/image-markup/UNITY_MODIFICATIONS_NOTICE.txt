@@ -1,5 +1,0 @@
-Mirror patches by the Unity mirror
-
-This release differs from the upstream release beyond the identifier rename. The following reviewed patches were applied to its source before it was rebuilt (see PATCHES.md in https://github.com/orbty-ai/unity-plugins):
-
-- image-markup-toolbar-no-reflow: build/src/editor.css keeps the hidden save hint's place (visibility instead of display) so the toolbar never reflows on the first stroke; editor/index.html rebuilt.
