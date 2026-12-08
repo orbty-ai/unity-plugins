@@ -127,3 +127,16 @@ export function checkUpstreamRecord(record, catalog, repository) {
       JSON.stringify(r) !== JSON.stringify(record.upstream.catalogEntry))
     throw Error("REFUSED: record differs from pinned upstream catalog");
 }
+
+/**
+ * Fetches the record's pinned upstream head. GitHub serves any commit of a fork network through the
+ * upstream URL, so the head must also be reachable from the upstream default branch.
+ */
+export function fetchUpstreamHead(git, url, head) {
+  git("fetch", "--quiet", url, head);
+  git("fetch", "--quiet", url, "HEAD");
+  const tip = git("rev-parse", "FETCH_HEAD");
+  try { git("merge-base", "--is-ancestor", head, tip); }
+  catch { throw Error("REFUSED: pinned upstream head is not on the upstream default branch"); }
+  return head;
+}

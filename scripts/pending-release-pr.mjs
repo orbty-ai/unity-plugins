@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { names as naming } from "./identity.mjs";
-import { branchName, checkPendingResult, checkUpstreamRecord, releaseImages, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
+import { branchName, checkPendingResult, checkUpstreamRecord, fetchUpstreamHead, releaseImages, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
 
 const { loadGenericRename } = await import(new URL("../" + naming.vendorRename, import.meta.url));
 const mapper = loadGenericRename();
@@ -59,7 +59,7 @@ for (const name of fs.readdirSync(dir).sort()) {
     if (mapper.mapText(record.upstream.id) !== record.id || mapper.mapPath(record.upstream.path) !== record.mirrorPath) throw Error("REFUSED: record identity mapping differs");
     const upstreamUrl = `https://github.com/${naming.upstreamRepository}.git`;
     if (!record.upstream.head) throw Error("REFUSED: missing pinned upstream head");
-    git("fetch", "--quiet", upstreamUrl, record.upstream.head);
+    fetchUpstreamHead(git, upstreamUrl, record.upstream.head);
     checkUpstreamRecord(record, show(record.upstream.head, naming.originCatalog), upstreamUrl);
     const check = checkPendingResult({ record, baseCatalog: show(baseSha, naming.catalog), headCatalog: show(head, naming.catalog), changedPaths, generated: generatedFiles(naming) });
     if (check.errors.length) throw Error("REFUSED: " + check.errors.join("; "));

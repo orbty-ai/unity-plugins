@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { names as naming } from "./identity.mjs";
-import { branchName, checkPendingResult, generatedFiles, isNewUpstreamRelease, parseAdmit, pendingKey, pendingRecord, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
+import { branchName, checkPendingResult, fetchUpstreamHead, generatedFiles, isNewUpstreamRelease, parseAdmit, pendingKey, pendingRecord, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
 
 const A = "a".repeat(40), B = "b".repeat(40), H = "1".repeat(64);
 const upstreamPlugin = { id: "upstream.catppuccin-theme", source: { kind: "git", url: "https://example.test/u.git", path: "plugins/catppuccin-theme" } };
@@ -72,4 +72,25 @@ test("the pull request template is filled completely", () => {
   const { KEY, ...partial } = values;
   assert.throws(() => renderTemplate(template, partial), /Template value missing: KEY/);
   assert.equal(pendingKey("a.b", "1.0.0"), "a.b@1.0.0");
+});
+
+test("the pinned upstream head must be on the upstream default branch, not only in its fork network", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os"), path = await import("node:path");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "upstream-head-"));
+  try {
+    const g = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } }).trim();
+    const up = path.join(root, "upstream"); fs.mkdirSync(up); g(up, "init", "-q", "-b", "main");
+    g(up, "commit", "-q", "--allow-empty", "-m", "listed");
+    const onMain = g(up, "rev-parse", "HEAD");
+    g(up, "commit", "-q", "--allow-empty", "-m", "later");
+    // A fork's commit served through the upstream URL (GitHub shares objects across a fork network).
+    g(up, "checkout", "-q", "-b", "fork", onMain); g(up, "commit", "-q", "--allow-empty", "-m", "fork-only catalog");
+    const forkOnly = g(up, "rev-parse", "HEAD"); g(up, "checkout", "-q", "main");
+    g(up, "update-ref", "refs/pull/1/head", forkOnly); g(up, "branch", "-D", "fork");
+    const local = path.join(root, "local"); fs.mkdirSync(local); g(local, "init", "-q");
+    const git = (...a) => g(local, ...a);
+    assert.equal(fetchUpstreamHead(git, up, onMain), onMain);
+    assert.throws(() => fetchUpstreamHead(git, up, forkOnly), /not on the upstream default branch/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
