@@ -3,7 +3,7 @@
   "id": "unity-catppuccin-theme",
   "publisher": "orbty-ai",
   "name": "Catppuccin for Unity",
-  "version": "1.0.0",
+  "version": "1.0.1-unity.1",
   "execution": "data",
   "description": "Soothing pastel app themes: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
   "license": "MIT",

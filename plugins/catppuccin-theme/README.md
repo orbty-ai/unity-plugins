@@ -29,7 +29,7 @@ Interface colors follow Catppuccin's style guide: base for the editor, mantle fo
 
 ## Rebuilding
 
-The app theme files are generated from Catppuccin's `palette.json` by [`catppuccin-build.py`](https://github.com/brennanb2025/unity-plugins/blob/main/tools/catppuccin-build.py), which also runs the contrast checks.
+The app theme files are generated from Catppuccin's `palette.json` by [`catppuccin-build.py`](https://github.com/brennanb2025/orca-plugins/blob/main/tools/catppuccin-build.py), which also runs the contrast checks.
 
 ## License
 
