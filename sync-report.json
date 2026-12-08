@@ -1026,8 +1026,9 @@
     {
       "id": "orbty-ai.unity-vscode-default-themes",
       "version": "1.0.2",
-      "status": "PENDING_REVIEW",
-      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
+      "status": "CONVERTED_UNTESTED_RUNTIME",
+      "builds": [],
+      "omittedImages": []
     }
   ],
   "omittedImages": [
