@@ -55,6 +55,9 @@ test("a per-release result must extend the base by exactly that release", () => 
   assert.match(errs(baseCatalog).join(), /added releases: \[\]/);
   const redirected = structuredClone(head); redirected.plugins[1].source.url = "https://evil.invalid";
   assert.match(errs(redirected).join(), /plugin metadata changed/);
+  assert.match(errs(head, [...ok, 'kill-list.json']).join(), /outside the release/);
+  const injected = structuredClone(head); injected.plugins.push({id:'unexpected',releases:[]});
+  assert.match(errs(injected).join(), /unexpected plugin/);
   assert.match(errs(head, [...ok, "assets/unrelated.png"]).join(), /outside the release/);
   const moved = structuredClone(head); moved.plugins[0].source.path = "plugins/elsewhere";
   assert.match(errs(moved).join(), /mirror path differs/);

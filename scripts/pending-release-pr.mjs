@@ -66,6 +66,23 @@ for (const name of fs.readdirSync(dir).sort()) {
     const plugin = show(head, naming.catalog).plugins.find((p) => p.releases.some((r) => `${p.id}@${r.version}` === record.key));
     if (plugin.source.url !== `https://github.com/${naming.repository}.git`) throw Error("REFUSED: mirror source repository differs");
     const release = plugin.releases.find((r) => `${plugin.id}@${r.version}` === record.key);
+    // Generated install metadata is not a blanket exemption from per-release scope.
+    const same = (a, b, file) => {
+      if (JSON.stringify(a) !== JSON.stringify(b)) throw Error('REFUSED: unrelated generated data changed: ' + file);
+    };
+    const priorProvenance = show(baseSha, 'provenance.json'), nextProvenance = show(head, 'provenance.json');
+    for (const [k, v] of Object.entries(priorProvenance.releases)) same(v, nextProvenance.releases[k], 'provenance.json');
+    for (const [k, v] of Object.entries(nextProvenance.releases))
+      if (!(k in priorProvenance.releases) && (v.id !== record.id || v.record.version !== record.version))
+        throw Error('REFUSED: unrelated generated data changed: provenance.json');
+    const oldPins = show(baseSha, 'legacy-pins.json'), newPins = show(head, 'legacy-pins.json');
+    for (const [k,v] of Object.entries(oldPins)) same(v, newPins[k], 'legacy-pins.json');
+    for (const k of Object.keys(newPins))
+      if (!(k in oldPins) && k !== `${release.commit}:${record.mirrorPath}`) throw Error('REFUSED: unrelated legacy pin');
+    const otherPlugins = doc => ({...doc, plugins:doc.plugins.filter(p => p.id !== record.id)});
+    same(otherPlugins(show(baseSha,naming.marketplace)),otherPlugins(show(head,naming.marketplace)),naming.marketplace);
+    const otherLicences = doc => ({...doc,releases:doc.releases.filter(r => !(r.plugin === record.id && r.version === record.version))});
+    same(otherLicences(show(baseSha,'licence-status.json')),otherLicences(show(head,'licence-status.json')),'licence-status.json');
     const prov = Object.values(show(head, "provenance.json").releases).find((x) => x.id === plugin.id && x.record.commit === release.commit && x.record.contentHash === release.contentHash);
     if (!prov || prov.mirrorRevision || prov.upstream.commit !== record.upstream.commit || prov.upstream.contentHash !== record.upstream.contentHash)
       throw Error("REFUSED: provenance does not match the record");

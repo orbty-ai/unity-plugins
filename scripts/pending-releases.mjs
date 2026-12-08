@@ -68,7 +68,7 @@ export const branchName = (key) => "upstream-release/" + key.replace("@", "-");
 // Files a per-release pull request may change besides the release's own plugin tree and assets.
 export const generatedFiles = (naming) => new Set([
   naming.catalog, naming.marketplace, "provenance.json", "legacy-pins.json", "licence-status.json",
-  "sync-report.json", "kill-list.json", "art/NOTICE.md",
+  "sync-report.json", "art/NOTICE.md",
 ]);
 
 /**
@@ -79,6 +79,10 @@ export function checkPendingResult({ record, baseCatalog, headCatalog, changedPa
   const errors = [];
   const index = (cat) => new Map(cat.plugins.flatMap((p) => p.releases.map((r) => [pendingKey(p.id, r.version), { p, r }])));
   const base = index(baseCatalog), head = index(headCatalog);
+  const withoutPlugins = ({plugins, ...rest}) => rest;
+  if (JSON.stringify(withoutPlugins(baseCatalog)) !== JSON.stringify(withoutPlugins(headCatalog))) errors.push('catalog metadata changed');
+  for (const p of headCatalog.plugins)
+    if (!baseCatalog.plugins.some(x => x.id === p.id) && p.id !== record.id) errors.push('unexpected plugin: ' + p.id);
   for (const plugin of baseCatalog.plugins) {
     const now = headCatalog.plugins.find(p => p.id === plugin.id);
     const metadata = ({ releases, ...rest }) => rest;
