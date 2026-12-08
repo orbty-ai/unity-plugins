@@ -1359267,6 +1359267,126 @@
         "builds": [],
         "omittedImages": []
       }
+    },
+    "stablyai.orca-catppuccin-theme:1.1.0:25ba1a7fa61d6d11398cc343a3cd3ff7c99eea36:e9eb295bcb3e13443086308d3ea87efa1291d390c1db9ec1703911b1d830b302:97895ed0ccf4904d1f2c8106cf2f5d12296fd9897201a6299404277e49913071:45bcdb8aeea1906cfe6603720c907896c77f1e929006c7f2835281cf540456a0:6a965e5aee072ae917fedac377c00c81577a2e0b2ff1f583841c0a47864e1bde:28518bae07c7922af4d343b9fbcb518801082f23d1cbfaed46e90de555fdb236:3961250b7565458d03fc9c6b3cf649f217b7a93e52c01377e62b6b2a72b6c93a:c8dee513da931cf8402cfee3d68b8d78b103e7e01e6bf8911b5a44e07cea7438:eef09549023063f8025cec73fb9b6aaadd92c04cde93d0b3bbb376b29ab60298:429043319a1a5fb1e22cd82ab5d824bd5963cb5d410ae6ec4f90ae1c7482a19b:4254250bc1f208380f24d30eb5ace727fb8fe9fc0ec54dc1c15f19220515edc3:a8ad9a4b683a68291ca68a5d7f2c3fe07f338f0297f05e020fb19275e2c084eb:5e46c56600ec5a247a7d168229c64ac8800e8809929b1de97c12b91f307c933b:b40b28acc0d07bccf8fafede8cd4d4d1115a7a8ed7dba9dd939888e69b67ae63:8242b70109fc0898c05539016fd253951b6250a6edba6b7bcfbd77fd04454304:ee93b09f7a6df1d986cab2e55865c26f46cb36fa4d7c8494dba9ab433b7afbd2:99805bd51d664d2cb1c84b1af2c48afbea45ebccf0b4e5fe0f30d89588ba59a7:5bda56214cef4833b35673ec2234a6ab45f854502d062146d8b08ad8149c8169:fec8f7487cbb986c96621ffd283248343297e1590b9112cb5e4653bcc51d9eb2:6a4591d0a9abfb924cce39a69db1fb25a830d60deb79cec8a0ae49127b8758f1:d81cc028502482e9d50ee4c0a8c8b77c4aecaf1a188523343fe363186cd23c25:d22d726bbfbbfe1c6bdebc2f80ebfe700d4fe0bf0beb3bc7c52ae9bf2e740174:c3536a91ad310f4b2c13b315278400ab54f538ed1231792787a94f992bb0dbec": {
+      "key": "stablyai.orca-catppuccin-theme:1.1.0:25ba1a7fa61d6d11398cc343a3cd3ff7c99eea36:e9eb295bcb3e13443086308d3ea87efa1291d390c1db9ec1703911b1d830b302:97895ed0ccf4904d1f2c8106cf2f5d12296fd9897201a6299404277e49913071:45bcdb8aeea1906cfe6603720c907896c77f1e929006c7f2835281cf540456a0:6a965e5aee072ae917fedac377c00c81577a2e0b2ff1f583841c0a47864e1bde:28518bae07c7922af4d343b9fbcb518801082f23d1cbfaed46e90de555fdb236:3961250b7565458d03fc9c6b3cf649f217b7a93e52c01377e62b6b2a72b6c93a:c8dee513da931cf8402cfee3d68b8d78b103e7e01e6bf8911b5a44e07cea7438:eef09549023063f8025cec73fb9b6aaadd92c04cde93d0b3bbb376b29ab60298:429043319a1a5fb1e22cd82ab5d824bd5963cb5d410ae6ec4f90ae1c7482a19b:4254250bc1f208380f24d30eb5ace727fb8fe9fc0ec54dc1c15f19220515edc3:a8ad9a4b683a68291ca68a5d7f2c3fe07f338f0297f05e020fb19275e2c084eb:5e46c56600ec5a247a7d168229c64ac8800e8809929b1de97c12b91f307c933b:b40b28acc0d07bccf8fafede8cd4d4d1115a7a8ed7dba9dd939888e69b67ae63:8242b70109fc0898c05539016fd253951b6250a6edba6b7bcfbd77fd04454304:ee93b09f7a6df1d986cab2e55865c26f46cb36fa4d7c8494dba9ab433b7afbd2:99805bd51d664d2cb1c84b1af2c48afbea45ebccf0b4e5fe0f30d89588ba59a7:5bda56214cef4833b35673ec2234a6ab45f854502d062146d8b08ad8149c8169:fec8f7487cbb986c96621ffd283248343297e1590b9112cb5e4653bcc51d9eb2:6a4591d0a9abfb924cce39a69db1fb25a830d60deb79cec8a0ae49127b8758f1:d81cc028502482e9d50ee4c0a8c8b77c4aecaf1a188523343fe363186cd23c25:d22d726bbfbbfe1c6bdebc2f80ebfe700d4fe0bf0beb3bc7c52ae9bf2e740174:c3536a91ad310f4b2c13b315278400ab54f538ed1231792787a94f992bb0dbec",
+      "legalSnapshot": {
+        "license": "MIT",
+        "files": {
+          "LICENSE": "2908581cf969bc0521137bb2ac5cb5720cba86cba4e945c81611836767371bb9"
+        }
+      },
+      "addedNotices": {},
+      "mirrorRevision": null,
+      "bundleStatus": null,
+      "id": "orbty-ai.unity-catppuccin-theme",
+      "record": {
+        "version": "1.1.0",
+        "commit": "0513cd2c7d6194cb9894d9c5c1f120c016b5d5d6",
+        "contentHash": "43e1f11cc864763aaf810da8ab59127e1930789aa82cae1598af081a2aa32236",
+        "execution": "data",
+        "minimumUnity": "1.4.245",
+        "name": "Catppuccin for Unity",
+        "contributes": [
+          {
+            "kind": "themes",
+            "name": "Catppuccin Mocha"
+          },
+          {
+            "kind": "themes",
+            "name": "Catppuccin Macchiato"
+          },
+          {
+            "kind": "themes",
+            "name": "Catppuccin Frappé"
+          },
+          {
+            "kind": "themes",
+            "name": "Catppuccin Latte"
+          },
+          {
+            "kind": "terminalThemes",
+            "name": "Catppuccin Macchiato"
+          },
+          {
+            "kind": "terminalThemes",
+            "name": "Catppuccin Frappé"
+          }
+        ],
+        "license": "MIT",
+        "changelog": "Adds Catppuccin Macchiato and Catppuccin Frappé app and terminal themes to complete all four official Catppuccin flavors.",
+        "images": {
+          "cover": {
+            "path": "assets/0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c.png",
+            "alt": "Catppuccin Mocha theme preview showing a TypeScript editor and file explorer.",
+            "sha256": "0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c",
+            "width": 1600,
+            "height": 1000
+          },
+          "screenshots": [
+            {
+              "path": "assets/7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47.png",
+              "alt": "Catppuccin Latte theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47",
+              "width": 1600,
+              "height": 1000
+            }
+          ]
+        },
+        "themePreview": [
+          {
+            "label": "Catppuccin Mocha",
+            "base": "dark",
+            "background": "#1e1e2e",
+            "foreground": "#cdd6f4",
+            "accent": "#cba6f7",
+            "surface": "#181825"
+          },
+          {
+            "label": "Catppuccin Macchiato",
+            "base": "dark",
+            "background": "#24273a",
+            "foreground": "#cad3f5",
+            "accent": "#c6a0f6",
+            "surface": "#1e2030"
+          },
+          {
+            "label": "Catppuccin Frappé",
+            "base": "dark",
+            "background": "#303446",
+            "foreground": "#c6d0f5",
+            "accent": "#ca9ee6",
+            "surface": "#292c3c"
+          },
+          {
+            "label": "Catppuccin Latte",
+            "base": "light",
+            "background": "#eff1f5",
+            "foreground": "#4c4f69",
+            "accent": "#8839ef",
+            "surface": "#e6e9ef"
+          }
+        ]
+      },
+      "omittedArt": [],
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/catppuccin-theme"
+      },
+      "upstream": {
+        "repository": "https://github.com/stablyai/orca-plugins.git",
+        "commit": "25ba1a7fa61d6d11398cc343a3cd3ff7c99eea36",
+        "contentHash": "e9eb295bcb3e13443086308d3ea87efa1291d390c1db9ec1703911b1d830b302"
+      },
+      "report": {
+        "id": "orbty-ai.unity-catppuccin-theme",
+        "version": "1.1.0",
+        "status": "CONVERTED_UNTESTED_RUNTIME",
+        "builds": [],
+        "omittedImages": []
+      }
     }
   }
 }

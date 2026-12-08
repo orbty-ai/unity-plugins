@@ -4098,6 +4098,94 @@
       ],
       "releases": [
         {
+          "version": "1.1.0",
+          "commit": "0513cd2c7d6194cb9894d9c5c1f120c016b5d5d6",
+          "contentHash": "43e1f11cc864763aaf810da8ab59127e1930789aa82cae1598af081a2aa32236",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Catppuccin for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Frappé"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Frappé"
+            }
+          ],
+          "license": "MIT",
+          "changelog": "Adds Catppuccin Macchiato and Catppuccin Frappé app and terminal themes to complete all four official Catppuccin flavors.",
+          "images": {
+            "cover": {
+              "path": "assets/0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c.png",
+              "alt": "Catppuccin Mocha theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47.png",
+                "alt": "Catppuccin Latte theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Catppuccin Mocha",
+              "base": "dark",
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "accent": "#cba6f7",
+              "surface": "#181825"
+            },
+            {
+              "label": "Catppuccin Macchiato",
+              "base": "dark",
+              "background": "#24273a",
+              "foreground": "#cad3f5",
+              "accent": "#c6a0f6",
+              "surface": "#1e2030"
+            },
+            {
+              "label": "Catppuccin Frappé",
+              "base": "dark",
+              "background": "#303446",
+              "foreground": "#c6d0f5",
+              "accent": "#ca9ee6",
+              "surface": "#292c3c"
+            },
+            {
+              "label": "Catppuccin Latte",
+              "base": "light",
+              "background": "#eff1f5",
+              "foreground": "#4c4f69",
+              "accent": "#8839ef",
+              "surface": "#e6e9ef"
+            }
+          ]
+        },
+        {
           "version": "1.0.1-unity.1",
           "commit": "509543edced9f76aaf147849df99de3fd060b732",
           "contentHash": "b6446a8eb0ec860b432ae5f25f6a90314b9510545f9c21398b133a3b560e5d9a",

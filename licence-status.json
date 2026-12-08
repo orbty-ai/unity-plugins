@@ -569,6 +569,13 @@
     },
     {
       "plugin": "orbty-ai.unity-catppuccin-theme",
+      "version": "1.1.0",
+      "commit": "0513cd2c7d6194cb9894d9c5c1f120c016b5d5d6",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-catppuccin-theme",
       "version": "1.0.1-unity.1",
       "commit": "509543edced9f76aaf147849df99de3fd060b732",
       "status": "NOT_APPLICABLE",

@@ -3,9 +3,9 @@
   "id": "unity-catppuccin-theme",
   "publisher": "orbty-ai",
   "name": "Catppuccin for Unity",
-  "version": "1.0.1-unity.1",
+  "version": "1.1.0",
   "execution": "data",
-  "description": "Soothing pastel app themes: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
+  "description": "Soothing pastel themes for Unity: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
   "license": "MIT",
   "repository": "https://github.com/orbty-ai/unity-plugins/tree/main/plugins/catppuccin-theme",
   "engines": {
@@ -19,9 +19,31 @@
         "path": "themes/mocha.json"
       },
       {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "themes/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "themes/frappe.json"
+      },
+      {
         "id": "catppuccin-latte",
         "title": "Catppuccin Latte",
         "path": "themes/latte.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "terminal/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "terminal/frappe.json"
       }
     ]
   },
