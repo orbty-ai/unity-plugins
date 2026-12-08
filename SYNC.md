@@ -68,6 +68,24 @@ A vocabulary change that alters bytes of an already-listed release produces a `n
 
 The v1 index uses immutable root-export commits (its schema forbids monorepo paths). Publication includes those commits as parents so all pins remain reachable. V2 uses normal mirror commits with source paths.
 
+## New upstream releases
+
+A release that is new upstream (its version is not listed yet; not a mirror revision of a listed version) is never published by a run. It enters only through its own pull request, reviewed and merged by a person.
+
+1. The sync converts and checks it like any release but does not list it: `sync-report.json` shows it as `PENDING_REVIEW`, and the run records its upstream catalog entry (path, version, commit, content hash, upstream head) in the `pending-records` artifact. Every other release is published as usual. A release that fails conversion stays `SKIPPED`.
+2. The read-only `pending` job converts each pending release alone on top of the run's validated catalog (`<DESTINATION>_SYNC_ADMIT=<mirror id>@<version>`), runs the real installer and the review gate for exactly that release (`REVIEW_ADMIT`: it must match the upstream catalog entry and must not be a revision), and uploads one folder per release in the `pending-releases` artifact: `record.json`, `release.bundle` (the validated catalog plus only that release) and `evidence.json`. The job then fails with `NEW_UPSTREAM_RELEASES_PENDING_REVIEW` so the run shows that releases wait.
+3. A person's session (gh signed in), never Actions, opens or updates one pull request per release from a clean clone:
+
+   ```sh
+   node scripts/pending-release-pr.mjs --run <run id>            # push upstream-release/<id>-<version>, open or update its PR
+   node scripts/pending-release-pr.mjs --run <run id> --dry-run  # write the PR bodies only
+   ```
+
+   It consumes Git objects only, refuses a result that is not built on the current main (`STALE`: the next run rebuilds it) or that changes anything besides that release's plugin tree, catalog assets and generated catalog files, checks provenance against the record, and fills `.github/upstream-release-pr.md`.
+4. The reviewer reads the upstream change and the converted result, then **merges with a merge commit** (never squash or rebase: the catalog pins commits inside the branch). From then on the release is listed on main and later runs keep its pin like any listed release.
+
+Admission is only ever by exact key; no pattern or wildcard admits a release. The review gate itself is unchanged for every other run: scheduled and dry runs never set `REVIEW_ADMIT`.
+
 ## Mirror patches
 
 A few plugins carry reviewed source patches applied after the rename and before the rebuild (`plugin-patches.json`). A patch that no longer fits a new upstream release skips that release with a reported reason; it never guesses and never publishes half-patched. See PATCHES.md for the rules, the current patches and how to retire one.

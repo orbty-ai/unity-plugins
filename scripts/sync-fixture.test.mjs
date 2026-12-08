@@ -46,8 +46,20 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     await write(path.join(upstream,'orca-catalog.json'),{...catalog,plugins:[plugin,broken,corrupt]});
     git(upstream,'add','.');git(upstream,'commit','-qm','fixture catalog');
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
-    const run=()=> (console.error("FIXTURE_SYNC"),execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills},timeout:120000,maxBuffer:8*1024*1024,stdio:"inherit"}));
+    const pendingOut=path.join(temp,'pending.json');
+    const admitted=['0.0.1','0.0.2'].map(v=>'orbty-ai.unity-review-fixture@'+v).join(',');
+    const run=(admit=admitted)=> (console.error("FIXTURE_SYNC"),execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills,UNITY_SYNC_ADMIT:admit,UNITY_SYNC_PENDING_OUT:pendingOut},timeout:120000,maxBuffer:8*1024*1024,stdio:"inherit"}));
+    // New upstream releases are converted but never listed without an explicit admission: they are reported
+    // PENDING_REVIEW and recorded for their pull requests; failing releases stay SKIPPED.
+    run('');
+    assert.equal((await read(path.join(mirror,'unity-catalog.json'))).plugins.length,0);
+    const pendingReport=(await read(path.join(mirror,'sync-report.json'))).plugins.filter(p=>p.status==='PENDING_REVIEW');
+    assert.deepEqual(pendingReport.map(p=>p.version).sort(),['0.0.1','0.0.2']);
+    const records=(await read(pendingOut)).releases;
+    assert.deepEqual(records.map(r=>r.key),['orbty-ai.unity-review-fixture@0.0.1','orbty-ai.unity-review-fixture@0.0.2']);
+    for(const r of records){const u=plugin.releases.find(x=>x.version===r.version);assert.equal(r.upstream.commit,u.commit);assert.equal(r.upstream.contentHash,u.contentHash);assert.equal(r.mirrorPath,'plugins/review-fixture');}
     run();
+    assert.deepEqual((await read(pendingOut)).releases,[]);
     const output=await read(path.join(mirror,'unity-catalog.json'));
     assert.equal(output.plugins.length,1);assert.equal(output.plugins[0].releases.length,2);
     assert.equal(output.plugins[0].id,'orbty-ai.unity-review-fixture');

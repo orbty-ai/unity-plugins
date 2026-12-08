@@ -2,6 +2,7 @@ import {bundlePlugins,captureBundle} from "./bundle-components.mjs";
 import {writeArtNotice} from "./art-notice.mjs";
 import {applyNotices} from "./mirror-notices.mjs";
 import {mirrorVersion} from "./mirror-version.mjs";
+import {PENDING_STATUS, isNewUpstreamRelease, parseAdmit, pendingKey, pendingRecord} from "./pending-releases.mjs";
 import {applySourcePatches, loadPatches, patchesFor, requirePatchedBuilds, verifyPatchedOutputs} from "./plugin-patches.mjs";
 import fs from "node:fs";
 import {isLegal, legalSnapshot, verifyLegal} from "./legal-integrity.mjs";
@@ -27,6 +28,11 @@ const official = `https://github.com/${naming.upstreamRepository}.git`,
 // Fixture overrides for the sync tests: <DESTINATION>_SYNC_FIXTURE_UPSTREAM and _KILLS.
 const fixtureUpstream = naming.destination.upper + "_SYNC_FIXTURE_UPSTREAM",
   fixtureKills = naming.destination.upper + "_SYNC_FIXTURE_KILLS";
+// New upstream releases (pending-releases.mjs): listed only when named in <DESTINATION>_SYNC_ADMIT; otherwise
+// reported PENDING_REVIEW and recorded in the file <DESTINATION>_SYNC_PENDING_OUT names (outside the checkout).
+const admit = parseAdmit(process.env[naming.destination.upper + "_SYNC_ADMIT"]),
+  pendingOut = process.env[naming.destination.upper + "_SYNC_PENDING_OUT"],
+  pending = [];
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + "\n");
@@ -551,10 +557,19 @@ try {
           report.plugins.push({id:plugin.id,version:release.version,status:'SKIPPED',reason:'New Runner source requires exact-hash mascot review and a new version'});
         return {plugin,releases};
       }
+      const mappedId = mapper.mapText(plugin.id);
+      const listedVersions = new Set((currentCatalog.plugins.find((p) => p.id === mappedId)?.releases ?? []).map((r) => r.version));
       const releases = await Promise.all(
         plugin.releases.map(async (release) => {
           try {
-            return await convert(plugin, release);
+            const converted = await convert(plugin, release);
+            if (isNewUpstreamRelease({ listedVersions, sourceVersion: release.version }) && !admit.has(pendingKey(mappedId, converted.record.version))) {
+              // Converted and checked, but not listed: a release new upstream needs its own reviewed pull request.
+              pending.push(pendingRecord({ id: mappedId, version: converted.record.version, upstreamPlugin: plugin, upstreamRelease: release, mirrorPath: mapper.mapPath(plugin.source.path), upstreamHead: report.upstream }));
+              report.plugins.push({ id: mappedId, version: converted.record.version, status: PENDING_STATUS, reason: "New upstream release: listed only after its own reviewed pull request is merged" });
+              return null;
+            }
+            return converted;
           } catch (e) {
             report.plugins.push({
               id: plugin.id,
@@ -749,8 +764,14 @@ try {
       git("update-ref", "HEAD", commit, previousHead);
     } else git("commit", "-m", `Update ${naming.destination.visibleName} catalog and provenance`);
   }
+  if (pendingOut) {
+    pending.sort((a, b) => a.key.localeCompare(b.key));
+    fs.writeFileSync(pendingOut, JSON.stringify({ schema: 1, upstreamHead: report.upstream, releases: pending }, null, 2) + "\n");
+  }
+  for (const k of admit) if (!output.plugins.some((p) => p.releases.some((r) => pendingKey(p.id, r.version) === k))) console.log("ADMITTED_NOT_LISTED", k);
   console.log(
     JSON.stringify({
+      pending: pending.map((r) => r.key),
       published: output.plugins.length,
       skipped: report.plugins.filter((p) => p.status === "SKIPPED").length,
     }),
