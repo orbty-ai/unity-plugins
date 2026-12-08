@@ -19,7 +19,8 @@ import c from "../vendor/contracts.cjs";
 import { legacyMarketplace } from "./legacy-marketplace.mjs";
 import upstreamHasher from "../vendor/upstream-hash.cjs";
 import { names as naming } from "./identity.mjs";
-const { loadGenericRename, textOf } = await import(new URL("../" + naming.vendorRename, import.meta.url));
+import { vendorLayout } from "./vendor-layout.mjs";
+const { loadGenericRename, textOf } = await import(vendorLayout().renameModule);
 const exec = promisify(execFile),
   root = process.cwd(),
   mapper = loadGenericRename();

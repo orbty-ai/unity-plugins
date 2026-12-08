@@ -7,8 +7,9 @@ import { execFileSync, execFile } from "node:child_process";
 import { promisify } from "node:util";
 import c from "../vendor/contracts.cjs";
 import { names as naming } from "./identity.mjs";
+import { vendorLayout } from "./vendor-layout.mjs";
 // The PNG private chunk name the shared vocabulary adapts (fixed width, four letters).
-const chunk = JSON.parse(await fs.readFile("vendor/" + naming.appSyncDirectory + "port/generic-rename.json", "utf8")).formatAdaptations.find((a) => a.fixedWidth && a.from.length === 4);
+const chunk = JSON.parse(await fs.readFile(vendorLayout().renameVocabulary, "utf8")).formatAdaptations.find((a) => a.fixedWidth && a.from.length === 4);
 const exec = promisify(execFile);
 const product = path.resolve(process.argv[2] ?? naming.appCheckoutDefault);
 const toolchain = path.resolve(process.argv[3] ?? product);

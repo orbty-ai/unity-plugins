@@ -7,14 +7,16 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { runBuild } from './sandbox-build.mjs';
 import { names as naming } from './identity.mjs';
-const { loadGenericRename } = await import(new URL('../'+naming.vendorRename, import.meta.url));
+import { vendorLayout } from './vendor-layout.mjs';
+const vendored=vendorLayout();
+const { loadGenericRename } = await import(vendored.renameModule);
 import { loadRenameRevisions } from './rename-revisions.mjs';
 import { explainRevisionFile, loadPatches, patchHash } from './plugin-patches.mjs';
 import { parseAdmit, pendingKey } from './pending-releases.mjs';
 // Only the per-release job of a run names REVIEW_ADMIT (one new upstream release); scheduled and dry runs do not.
 const reviewAdmit=parseAdmit(process.env.REVIEW_ADMIT);
 const patchDefinitions=loadPatches(JSON.parse(await fs.readFile('plugin-patches.json','utf8')));
-const renameVocabulary=JSON.parse(await fs.readFile(new URL('../'+naming.vendorRename.replace(/\.mjs$/,'.json'), import.meta.url),'utf8'));
+const renameVocabulary=JSON.parse(await fs.readFile(vendored.renameVocabulary,'utf8'));
 const renameRevisions=loadRenameRevisions(JSON.parse(await fs.readFile('rename-revisions.json','utf8')),loadGenericRename(),{vocabulary:renameVocabulary,load:(doc)=>loadGenericRename({spec:doc})});
 const renamed=[];
 const git=(...a)=>execFileSync('git',a,{maxBuffer:100*1024*1024});

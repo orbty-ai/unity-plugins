@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadMirrorNames, mirrorNames, names, upstreamHashSource } from "./identity.mjs";
 import { mirrorVersion } from "./mirror-version.mjs";
+import { vendorLayout } from "./vendor-layout.mjs";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const root = path.join(here, "..");
@@ -106,10 +107,10 @@ test("PRESET: the current identities give exactly the names the scripts used as 
 });
 
 test("PRESET: the destination agrees with the vendored product identity, the origin with the vendored vocabulary", () => {
-  const product = read(path.join(root, "vendor", names.appProductIdentity));
+  const product = read(vendorLayout(new URL("../vendor/", import.meta.url)).productIdentityFile);
   assert.equal(product.name, preset.destinationIdentity.productIdentity.name);
   assert.equal(product.stateDirectory, preset.destinationIdentity.productIdentity.stateDirectory);
-  const vocabulary = read(path.join(root, "vendor", names.appSyncDirectory, "port/generic-rename.json"));
+  const vocabulary = read(vendorLayout(new URL("../vendor/", import.meta.url)).renameVocabulary);
   assert.equal(vocabulary.upstreamIdentity.name, preset.originIdentities[0].visibleName);
   assert.equal(vocabulary.upstreamIdentity.sourceRepo.split("/")[0], names.upstreamRepository.split("/")[0]);
 });
