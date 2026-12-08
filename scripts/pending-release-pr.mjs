@@ -16,6 +16,9 @@ import { execFileSync } from "node:child_process";
 import { names as naming } from "./identity.mjs";
 import { branchName, checkPendingResult, checkUpstreamRecord, releaseImages, generatedFiles, renderTemplate, validatePendingRecord } from "./pending-releases.mjs";
 
+const { loadGenericRename } = await import(new URL("../" + naming.vendorRename, import.meta.url));
+const mapper = loadGenericRename();
+
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const dryRun = args.includes("--dry-run"), run = opt("--run"), base = opt("--base") ?? "main";
@@ -53,6 +56,7 @@ for (const name of fs.readdirSync(dir).sort()) {
     catch { throw Error(`STALE: built on an older ${base}; the next scheduled run rebuilds it`); }
     const show = (rev, file) => JSON.parse(git("show", `${rev}:${file}`));
     const changedPaths = git("diff", "--name-only", baseSha, head).split("\n").filter(Boolean);
+    if (mapper.mapText(record.upstream.id) !== record.id || mapper.mapPath(record.upstream.path) !== record.mirrorPath) throw Error("REFUSED: record identity mapping differs");
     const upstreamUrl = `https://github.com/${naming.upstreamRepository}.git`;
     if (!record.upstream.head) throw Error("REFUSED: missing pinned upstream head");
     git("fetch", "--quiet", upstreamUrl, record.upstream.head);
@@ -60,6 +64,7 @@ for (const name of fs.readdirSync(dir).sort()) {
     const check = checkPendingResult({ record, baseCatalog: show(baseSha, naming.catalog), headCatalog: show(head, naming.catalog), changedPaths, generated: generatedFiles(naming) });
     if (check.errors.length) throw Error("REFUSED: " + check.errors.join("; "));
     const plugin = show(head, naming.catalog).plugins.find((p) => p.releases.some((r) => `${p.id}@${r.version}` === record.key));
+    if (plugin.source.url !== `https://github.com/${naming.repository}.git`) throw Error("REFUSED: mirror source repository differs");
     const release = plugin.releases.find((r) => `${plugin.id}@${r.version}` === record.key);
     const prov = Object.values(show(head, "provenance.json").releases).find((x) => x.id === plugin.id && x.record.commit === release.commit && x.record.contentHash === release.contentHash);
     if (!prov || prov.mirrorRevision || prov.upstream.commit !== record.upstream.commit || prov.upstream.contentHash !== record.upstream.contentHash)

@@ -10,6 +10,8 @@ export function releaseLock(plugin, release) {
   return { source: plugin.source, release, tree: git('rev-parse', `${release.commit}:${plugin.source.path}`) };
 }
 export function verifyReviewedReleases(base, candidate) {
+  if (process.env.VALIDATED_HEAD !== undefined)
+    assert.equal(git('rev-parse', candidate), process.env.VALIDATED_HEAD, 'Validated bundle head differs');
   const locks = json(base, lockFile);
   assert.deepEqual(json(candidate, lockFile), locks, 'Reviewed locks changed in artifact');
   const catalog = json(candidate, names.catalog);

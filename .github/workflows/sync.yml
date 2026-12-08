@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pending: ${{ steps.pending.outputs.keys }}
+      catalog_head: ${{ steps.export.outputs.head }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -81,7 +82,10 @@ jobs:
             printf '\n\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Export validated history
-        run: git bundle create /tmp/catalog.bundle HEAD
+        id: export
+        run: |
+          git bundle create /tmp/catalog.bundle HEAD
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: validated-catalog
@@ -172,9 +176,11 @@ jobs:
       - name: Publish validated catalog
         env:
           GH_TOKEN: ${{ github.token }}
+          VALIDATED_HEAD: ${{ needs.sync.outputs.catalog_head }}
         run: |
           git bundle verify /tmp/catalog-artifact/catalog.bundle
           git fetch /tmp/catalog-artifact/catalog.bundle HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$VALIDATED_HEAD"
           git merge-base --is-ancestor HEAD FETCH_HEAD
           node scripts/reviewed-releases.mjs HEAD FETCH_HEAD
           gh auth setup-git

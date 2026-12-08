@@ -37,6 +37,9 @@ test('trusted publish verifier refuses swapped release, source, tree and locks; 
     write('provenance.json', { releases: {} }); write('derived-runner-release.json', {});
     const base = commit();
     assert.match(verify(base), /Verified reviewed releases: 1/);
+    assert.throws(() => execFileSync(process.execPath, [path.resolve('scripts/reviewed-releases.mjs'), base, 'HEAD'], {
+      cwd: tmp, env: { ...process.env, VALIDATED_HEAD: 'f'.repeat(40) }, stdio: 'pipe',
+    }), /Validated bundle head differs/);
     const cases = [
       () => { const c = structuredClone(catalog); c.plugins[0].releases.push({ ...release, version: '9.9.9' }); write(names.catalog, c); },
       () => { const c = structuredClone(catalog); c.plugins[0].releases[0].contentHash = 'f'.repeat(64); write(names.catalog, c); },
