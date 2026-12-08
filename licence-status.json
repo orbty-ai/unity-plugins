@@ -730,6 +730,13 @@
     },
     {
       "plugin": "orbty-ai.unity-vscode-default-themes",
+      "version": "1.0.2",
+      "commit": "39d25322e1f0bce8316f477948eb4a590686b6bc",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-vscode-default-themes",
       "version": "1.0.1",
       "commit": "44bb3e54e885f196496f58917509c87c1df45bb9",
       "status": "NOT_APPLICABLE",

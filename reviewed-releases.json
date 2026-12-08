@@ -95,5 +95,77 @@
       ]
     },
     "tree": "2b3a51e79c8bf816309bc0268716dbcc39ae80d4"
+  },
+  "orbty-ai.unity-vscode-default-themes@1.0.2": {
+    "source": {
+      "kind": "git",
+      "url": "https://github.com/orbty-ai/unity-plugins.git",
+      "ref": "main",
+      "path": "plugins/vscode-default-themes"
+    },
+    "release": {
+      "version": "1.0.2",
+      "commit": "39d25322e1f0bce8316f477948eb4a590686b6bc",
+      "contentHash": "395cc7caf3541854e59b24e48651a6c00480d6d6aa8b5733e2002747835a1284",
+      "execution": "data",
+      "minimumUnity": "1.4.245",
+      "name": "VS Code Default Themes for Unity",
+      "contributes": [
+        {
+          "kind": "themes",
+          "name": "VS Code Dark+"
+        },
+        {
+          "kind": "themes",
+          "name": "VS Code Dark Modern"
+        },
+        {
+          "kind": "themes",
+          "name": "VS Code Light+"
+        },
+        {
+          "kind": "themes",
+          "name": "VS Code Light Modern"
+        },
+        {
+          "kind": "terminalThemes",
+          "name": "VS Code Dark+"
+        }
+      ],
+      "license": "MIT",
+      "images": {
+        "cover": {
+          "path": "assets/a4493869620e152565664f80b340f6f96969baa5dfb0b19391e619dfb1adc2aa.png",
+          "alt": "VS Code Dark Modern theme preview showing a TypeScript editor and file explorer.",
+          "sha256": "a4493869620e152565664f80b340f6f96969baa5dfb0b19391e619dfb1adc2aa",
+          "width": 1600,
+          "height": 1000
+        },
+        "screenshots": [
+          {
+            "path": "assets/7e9c48695093006ca125efa0287e504718f53de53c379e175237bc425c49ded8.png",
+            "alt": "VS Code Light Modern theme preview showing a TypeScript editor and file explorer.",
+            "sha256": "7e9c48695093006ca125efa0287e504718f53de53c379e175237bc425c49ded8",
+            "width": 1600,
+            "height": 1000
+          },
+          {
+            "path": "assets/266f7afe1d721e8d55bfef4550b64326bf66e17aa88e8d94f826f39ddca6432d.png",
+            "alt": "VS Code Dark+ theme preview showing a TypeScript editor and file explorer.",
+            "sha256": "266f7afe1d721e8d55bfef4550b64326bf66e17aa88e8d94f826f39ddca6432d",
+            "width": 1600,
+            "height": 1000
+          },
+          {
+            "path": "assets/e3de453d8217c1ac5a1654c650eb9645f06d84a29b5435bc530efb7728d8d793.png",
+            "alt": "VS Code Light+ theme preview showing a TypeScript editor and file explorer.",
+            "sha256": "e3de453d8217c1ac5a1654c650eb9645f06d84a29b5435bc530efb7728d8d793",
+            "width": 1600,
+            "height": 1000
+          }
+        ]
+      }
+    },
+    "tree": "3e7e711117b7473b77d60f1bafa963213ffafda8"
   }
 }
