@@ -569,8 +569,36 @@
     },
     {
       "plugin": "orbty-ai.unity-catppuccin-theme",
+      "version": "1.0.1-unity.1",
+      "commit": "509543edced9f76aaf147849df99de3fd060b732",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-catppuccin-theme",
       "version": "1.0.0",
       "commit": "3ba6081231c8dc057b648151e1ddbdee1f00bb70",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-material-icons",
+      "version": "1.2.1-unity.1",
+      "commit": "d90706629089a94a77290f3a2e474a7d72904e93",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-material-icons",
+      "version": "1.1.1-unity.1",
+      "commit": "93d51757463fae00bd12ea8178d5930238f571c0",
+      "status": "NOT_APPLICABLE",
+      "gap": null
+    },
+    {
+      "plugin": "orbty-ai.unity-material-icons",
+      "version": "1.0.1-unity.1",
+      "commit": "5a2fb02359561ca2faa9ebaab92fb402d9ab9f9f",
       "status": "NOT_APPLICABLE",
       "gap": null
     },

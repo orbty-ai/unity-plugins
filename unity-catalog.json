@@ -4091,12 +4091,67 @@
         "ref": "main",
         "path": "plugins/catppuccin-theme"
       },
-      "description": "Soothing pastel app themes for Unity: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
+      "description": "Soothing pastel themes for Unity: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
       "categories": [
         "themes",
         "official"
       ],
       "releases": [
+        {
+          "version": "1.0.1-unity.1",
+          "commit": "509543edced9f76aaf147849df99de3fd060b732",
+          "contentHash": "b6446a8eb0ec860b432ae5f25f6a90314b9510545f9c21398b133a3b560e5d9a",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Catppuccin for Unity",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c.png",
+              "alt": "Catppuccin Mocha theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47.png",
+                "alt": "Catppuccin Latte theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Catppuccin Mocha",
+              "base": "dark",
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "accent": "#cba6f7",
+              "surface": "#181825"
+            },
+            {
+              "label": "Catppuccin Latte",
+              "base": "light",
+              "background": "#eff1f5",
+              "foreground": "#4c4f69",
+              "accent": "#8839ef",
+              "surface": "#e6e9ef"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "commit": "3ba6081231c8dc057b648151e1ddbdee1f00bb70",
@@ -4168,6 +4223,117 @@
         "official"
       ],
       "releases": [
+        {
+          "version": "1.2.1-unity.1",
+          "commit": "d90706629089a94a77290f3a2e474a7d72904e93",
+          "contentHash": "ce5d14830e4bd90b1a9af18653de383e7a6b685cf0374ef7f920090c4bca9bbf",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47.png",
+              "alt": "Dark file explorer preview using Material Icons icons.",
+              "sha256": "ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8.png",
+                "alt": "Light file explorer preview using Material Icons (Light) icons.",
+                "sha256": "36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        },
+        {
+          "version": "1.1.1-unity.1",
+          "commit": "93d51757463fae00bd12ea8178d5930238f571c0",
+          "contentHash": "c0ea813c68c5eb82c5130fe98475203686cd9124972ec28153eabbfcb08f652e",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47.png",
+              "alt": "Dark file explorer preview using Material Icons icons.",
+              "sha256": "ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8.png",
+                "alt": "Light file explorer preview using Material Icons (Light) icons.",
+                "sha256": "36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        },
+        {
+          "version": "1.0.1-unity.1",
+          "commit": "5a2fb02359561ca2faa9ebaab92fb402d9ab9f9f",
+          "contentHash": "d39d0584e0665ecacd66812102b9bf297770c96183309339ab33c26c5a95e8b8",
+          "execution": "data",
+          "minimumUnity": "1.4.245",
+          "name": "Material Icon Theme for Unity",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47.png",
+              "alt": "Dark file explorer preview using Material Icons icons.",
+              "sha256": "ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8.png",
+                "alt": "Light file explorer preview using Material Icons (Light) icons.",
+                "sha256": "36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        },
         {
           "version": "1.2.0",
           "commit": "6f7dcf942f0a06c362db499e2c19d7e3ad470a2b",

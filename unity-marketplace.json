@@ -438,7 +438,7 @@
     },
     {
       "id": "orbty-ai.unity-catppuccin-theme",
-      "description": "Soothing pastel app themes for Unity: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
+      "description": "Soothing pastel themes for Unity: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
       "categories": [
         "themes",
         "official"
@@ -446,7 +446,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "310ca954350c4714aad353bb74963e9a211c9187"
+        "ref": "66c88973e8af45c76173bbf4e65e01155f60773a"
       }
     },
     {
@@ -459,7 +459,7 @@
       "source": {
         "kind": "git",
         "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "1c025b1b0322a051aced66518da94d5246499f6d"
+        "ref": "8a927c49b2179f2fbdc0d0ddb31200e0dbb5d5c6"
       }
     },
     {
