@@ -79,6 +79,7 @@ test("PRESET: the current identities give exactly the names the scripts used as 
     appProductIdentity: "src/shared/unity/branding/product-identity.json",
     appCheckoutDefault: "../unity-plugin-sync",
     vendorRename: "vendor/scripts/unity/upstream-sync/port/generic-rename.mjs",
+    sourceCondition: "unity-source",
     pluginIdPrefix: "orbty-ai.unity-",
     owner: "orbty-ai",
     repository: "orbty-ai/unity-plugins",
